@@ -74,16 +74,27 @@ nav ul a{text-decoration:none;color:var(--muted);transition:.2s}nav ul a:hover{c
 .belt{position:absolute;left:0;right:0;bottom:34px;height:16px;background:#3A4C54}
 .bub{position:absolute;left:6%;right:6%;top:10px;background:#fff;border-radius:16px;padding:7px 12px;font-size:15px;font-weight:600;text-align:center;color:#1D2A2E;box-shadow:0 4px 0 rgba(0,0,0,.08)}
 .bub.pop{animation:pop .45s cubic-bezier(.3,1.8,.5,1)}
-.who{position:absolute;left:calc(42% - 33px);top:78px;width:66px;height:auto;overflow:visible}
-.who .f,.who .ph{display:none}
-.story[data-s="0"] .who .f0,.story[data-s="1"] .who .f1,.story[data-s="2"] .who .f2,.story[data-s="3"] .who .f3,.story[data-s="4"] .who .f3,.story[data-s="5"] .who .f3{display:inline}
-.story[data-s="2"] .who .ph{display:inline}
-.who{transition:transform .3s}
-.story[data-s="3"] .who,.story[data-s="4"] .who,.story[data-s="5"] .who{animation:snore 1.6s ease-in-out infinite}
-.part{position:absolute;bottom:50px;left:10%;width:44px;height:44px;border-radius:12px;background:#FFC9A8;transition:left 1.4s ease-in-out,bottom .9s ease-in,transform .9s,opacity .6s}
-.part.bad::after{content:"";position:absolute;inset:6px 15px 6px 19px;border-left:3px solid #7a2a38;transform:skewX(-22deg)}
-.part.ok{background:#8DB580;opacity:0}
-.part.ok::after{content:"\2713";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:900;font-size:24px}
+.inspector-unit{position:absolute;left:calc(42% - 29px);top:58px;display:flex;flex-direction:column;align-items:center;gap:6px;z-index:2;transition:transform .3s}
+.inspector-badge{position:relative;width:58px;height:58px;border-radius:50%;background:#162028;border:1.5px solid #283745;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,0.35)}
+.inspector-icon{width:34px;height:34px}
+.inspector-badge .zz{position:absolute;right:-10px;top:-10px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px;font-weight:700;color:#6b8696;opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s}
+.story[data-s="2"] .inspector-badge .zz{opacity:.5;transform:translateY(0)}
+.story[data-s="3"] .inspector-badge .zz,.story[data-s="4"] .inspector-badge .zz,.story[data-s="5"] .inspector-badge .zz{opacity:1;transform:translateY(-2px);animation:float-zz 1.4s ease-in-out infinite}
+.story[data-s="3"] .inspector-unit,.story[data-s="4"] .inspector-unit,.story[data-s="5"] .inspector-unit{animation:snore 1.6s ease-in-out infinite}
+.inspector-label{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:13px;letter-spacing:.04em;color:#4ea8de;font-weight:600}
+@keyframes float-zz{0%,100%{transform:translate(0,-2px)}50%{transform:translate(4px,-8px)}}
+.camera-unit{position:absolute;left:calc(42% - 26px);top:42px;display:flex;flex-direction:column;align-items:center;z-index:2}
+.camera-box{width:52px;height:52px;border-radius:4px;background:#101920;border:2px solid #38bdf8;display:grid;place-items:center;color:#38bdf8;box-shadow:0 0 16px rgba(56,189,248,0.25);transition:border-color .3s,color .3s,box-shadow .3s}
+.camera-icon{width:26px;height:26px}
+.camera-stem{width:2px;height:88px;background:#38bdf8;box-shadow:0 0 8px rgba(56,189,248,0.4);transition:background .3s,box-shadow .3s}
+.story[data-s="2"] .camera-box,.story[data-s="3"] .camera-box{border-color:#ff4757;color:#ff4757;box-shadow:0 0 22px rgba(255,71,87,0.45)}
+.story[data-s="2"] .camera-stem,.story[data-s="3"] .camera-stem{background:#ff4757;box-shadow:0 0 12px rgba(255,71,87,0.7)}
+.part{position:absolute;bottom:46px;left:10%;width:48px;height:48px;border-radius:8px;background:#1a242d;border:1px solid rgba(255,255,255,0.14);box-shadow:0 6px 16px rgba(0,0,0,0.3);display:grid;place-items:center;overflow:hidden;transition:left 1.4s ease-in-out,bottom .9s ease-in,transform .9s,opacity .6s}
+.part::before{content:"";position:absolute;width:28px;height:28px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.22);pointer-events:none}
+.part.bad .crack{position:absolute;width:22px;height:42px;stroke:#ff4757;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none;filter:drop-shadow(0 0 4px rgba(255,71,87,0.5))}
+.part.ok{opacity:0;border-color:rgba(141,181,128,0.4)}
+.part.ok::before{border-color:rgba(141,181,128,0.5)}
+.part.ok::after{content:"✓";position:absolute;font-size:22px;font-weight:900;color:#8DB580}
 #pa{left:10%}
 .story[data-s="1"] #pa{left:26%}.story[data-s="2"] #pa{left:42%}.story[data-s="3"] #pa{left:62%}.story[data-s="4"] #pa{left:82%}.story[data-s="5"] #pa{left:100%;opacity:0}
 .story[data-s="1"] #pb{left:26%}.story[data-s="2"] #pb,.story[data-s="3"] #pb{left:42%}
@@ -93,15 +104,7 @@ nav ul a{text-decoration:none;color:var(--muted);transition:.2s}nav ul a:hover{c
 .cust{position:absolute;right:5%;bottom:52px;display:flex;align-items:center;gap:6px;background:#E8556B;color:#fff;font:700 13px "Figtree",sans-serif;padding:8px 12px;border-radius:12px;opacity:0;transform:scale(0);transition:.5s cubic-bezier(.3,1.8,.5,1)}
 .cust svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round}
 .story[data-s="5"] .cust{opacity:1;transform:scale(1);animation:shake .5s .5s 4}
-.cam{position:absolute;left:calc(42% - 28px);top:44px;width:56px;height:auto}
-.cam .lens{fill:#3F6B3A;transition:fill .3s}
-.story[data-s="2"] .cam .lens,.story[data-s="3"] .cam .lens{fill:#E8556B}
-.beam{position:absolute;left:calc(42% - 60px);top:118px;width:120px;height:92px;background:linear-gradient(rgba(141,181,128,.55),rgba(141,181,128,.05));clip-path:polygon(44% 0,56% 0,100% 100%,0 100%)}
-.story[data-s="2"] .beam,.story[data-s="3"] .beam{background:linear-gradient(rgba(232,85,107,.6),rgba(232,85,107,.06))}
-.shades{position:absolute;left:calc(42% + 48px);top:54px;width:34px;height:34px;border-radius:50%;background:#3F6B3A;display:grid;place-items:center;opacity:0;transform:scale(0);transition:.5s cubic-bezier(.3,1.8,.5,1)}
-.shades svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.story[data-s="5"] .shades{opacity:1;transform:scale(1)}
-.ring{position:absolute;left:calc(42% - 9px);bottom:41px;width:62px;height:62px;border:4px solid #E8556B;border-radius:20px;opacity:0;transform:scale(2)}
+.ring{position:absolute;left:calc(42% - 11px);bottom:37px;width:70px;height:70px;border:2px dashed #ff4757;border-radius:12px;opacity:0;transform:scale(2)}
 .story[data-s="2"] .ring,.story[data-s="3"] .ring{opacity:1;transform:scale(1);transition:.4s cubic-bezier(.3,1.8,.5,1)}
 .arm{position:absolute;left:22%;bottom:65px;width:44px;height:14px;border-radius:4px;background:#5A6B72;opacity:0;transform:translateX(-30px);transition:.5s}
 .arm::after{content:"";position:absolute;right:-8px;top:-11px;width:8px;height:36px;border-radius:3px;background:#3A4C54}
@@ -287,18 +290,36 @@ nav .btn{display:none}
 <p class="lead rv">Watch the same defective part travel down two lines: one checked by a tired human, one by a camera that never blinks.</p>
 <div class="story" id="story-box" data-s="0" role="img" aria-label="Animation: a tired inspector misses a cracked part and the customer is angry, while an AI camera spots it and rejects it.">
 <div class="lane a"><div class="t">Without AI: a long, tired shift</div>
-<div class="stg"><div class="bub" id="ba"></div><svg class="who" id="wa" viewBox="0 0 80 110" aria-hidden="true">
-<path d="M12 110V84a28 28 0 0128-28 28 28 0 0128 28v26z" fill="#E8A33D"/><rect x="12" y="92" width="56" height="6" fill="#fff" opacity=".85"/>
-<circle cx="40" cy="36" r="21" fill="#F1C9A5"/><path d="M18 33a22 22 0 0144 0z" fill="#F5C242"/><rect x="14" y="31" width="52" height="6" rx="3" fill="#F5C242"/>
-<g class="f f0" fill="#2E2118" stroke="#2E2118" stroke-width="2.5" stroke-linecap="round"><circle cx="32" cy="43" r="2.4" stroke="none"/><circle cx="48" cy="43" r="2.4" stroke="none"/><path d="M33 51q7 6 14 0" fill="none"/></g>
-<g class="f f1" fill="#2E2118" stroke="#2E2118" stroke-width="2.5" stroke-linecap="round"><path d="M29 43h6M45 43h6" fill="none"/><ellipse cx="40" cy="52" rx="5" ry="6.5" stroke="none"/></g>
-<g class="f f2" fill="#2E2118" stroke="#2E2118" stroke-width="2.5" stroke-linecap="round"><circle cx="32" cy="46" r="2.4" stroke="none"/><circle cx="48" cy="46" r="2.4" stroke="none"/><path d="M35 53h10" fill="none"/></g>
-<g class="f f3" fill="#2E2118" stroke="#2E2118" stroke-width="2.5" stroke-linecap="round"><path d="M29 44q3 3 6 0M45 44q3 3 6 0M35 52h10" fill="none"/><text x="58" y="16" font-size="14" font-weight="800" stroke="none" fill="currentColor" font-family="Manrope,sans-serif">z</text><text x="67" y="7" font-size="10" font-weight="800" stroke="none" fill="currentColor" font-family="Manrope,sans-serif">z</text></g>
-<g class="ph"><rect x="44" y="66" width="20" height="34" rx="4" fill="#1D2A2E" stroke="#8DB580" stroke-width="2"/><rect x="48" y="71" width="12" height="20" rx="2" fill="#8DB580" opacity=".7"/></g>
-</svg><div class="belt"></div><div class="part bad" id="pa"></div><div class="cust"><svg viewBox="0 0 24 24"><path d="M12 6v8M12 18h.01"/></svg>Customer return</div></div>
+<div class="stg"><div class="bub" id="ba"></div>
+<div class="inspector-unit" id="wa">
+  <div class="inspector-badge">
+    <span class="zz">zz</span>
+    <svg class="inspector-icon" viewBox="0 0 36 36" fill="none">
+      <circle cx="18" cy="13" r="5" stroke="#688191" stroke-width="2.4"/>
+      <path d="M9 29c0-5 4-8.5 9-8.5s9 3.5 9 8.5" stroke="#688191" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="inspector-label">inspector</div>
+</div>
+<div class="belt"></div>
+<div class="part bad" id="pa"><svg class="crack" viewBox="0 0 24 40"><path d="M10 2 L17 14 L8 23 L16 33 L10 38"/></svg></div>
+<div class="cust"><svg viewBox="0 0 24 24"><path d="M12 6v8M12 18h.01"/></svg>Customer return</div></div>
 <div class="foot"><span class="sc" id="sa">Defects shipped: 0</span></div></div>
 <div class="lane b"><div class="t">With AI: a camera on the line</div>
-<div class="stg"><div class="bub" id="bb"></div><svg class="cam" viewBox="0 0 56 84" aria-hidden="true"><path d="M20 14C20 5 9 8 3 3M28 14C28 3 16 4 3 0" fill="none" stroke="#10181C" stroke-width="3" stroke-linecap="round"/><rect x="8" y="13" width="40" height="33" rx="5" fill="#1A2328" stroke="#5A6B72" stroke-width="1.5"/><rect x="15" y="31" width="26" height="10" rx="1.5" fill="#CBD5D8"/><path d="M18 33v6M21 33v6M24 33v6M27 33v6M30 33v6M33 33v6M36 33v6" stroke="#1B2A31" stroke-width="1.3"/><circle cx="42" cy="20" r="2.2" fill="#8DB580"/><rect x="14" y="46" width="28" height="5" rx="1.5" fill="#8A979C"/><rect x="12" y="51" width="32" height="9" rx="2" fill="#161F24"/><rect x="12" y="53" width="32" height="2" fill="#B4713A"/><rect x="10" y="60" width="36" height="13" rx="3" fill="#232F35" stroke="#4B636C"/><path d="M14 62v9M17 62v9M20 62v9M23 62v9M26 62v9M29 62v9M32 62v9M35 62v9M38 62v9M41 62v9" stroke="#3A4C54"/><ellipse cx="28" cy="77" rx="14" ry="4.6" fill="#8A979C"/><ellipse class="lens" cx="28" cy="76.5" rx="11" ry="3.6"/><ellipse cx="24" cy="75.5" rx="3.5" ry=".9" fill="#fff" opacity=".6"/></svg><div class="beam"></div><div class="shades"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="belt"></div><div class="bin">Reject</div><div class="ring"></div><div class="arm"></div><div class="part bad" id="pb"></div><div class="part ok" id="pc"></div></div>
+<div class="stg"><div class="bub" id="bb"></div>
+<div class="camera-unit">
+  <div class="camera-box">
+    <svg class="camera-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+      <circle cx="12" cy="13" r="4"/>
+    </svg>
+  </div>
+  <div class="camera-stem"></div>
+</div>
+<div class="shades"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<div class="belt"></div><div class="bin">Reject</div><div class="ring"></div><div class="arm"></div>
+<div class="part bad" id="pb"><svg class="crack" viewBox="0 0 24 40"><path d="M10 2 L17 14 L8 23 L16 33 L10 38"/></svg></div>
+<div class="part ok" id="pc"></div></div>
 <div class="foot"><span id="c0">See</span><span id="c1">Understand</span><span id="c2">Act</span><span class="sc" id="sb">Defects caught: 0</span></div></div>
 </div>
 </div></section>
@@ -520,7 +541,7 @@ g.strokeStyle='rgba(255,255,255,.4)';g.lineWidth=1.5;rr(-23.5,-23.5,47,47,6);g.s
 g.strokeStyle='rgba(0,0,0,.22)';g.lineWidth=1;g.beginPath();g.arc(0,0,16,0,6.3);g.stroke();
 g.fillStyle='#0F1A20';g.beginPath();g.arc(0,0,11,0,6.3);g.fill();g.strokeStyle='#DDE7E1';g.lineWidth=1.5;g.beginPath();g.arc(0,0,11,0,6.3);g.stroke();
 [[-17,-17],[17,-17],[-17,17],[17,17]].forEach(function(q){g.fillStyle='#2B3A41';g.beginPath();g.arc(q[0],q[1],2.4,0,6.3);g.fill();g.strokeStyle='rgba(255,255,255,.45)';g.lineWidth=1;g.beginPath();g.arc(q[0],q[1],2.4,0,6.3);g.stroke()});
-if(p.bad){g.strokeStyle='#5A1624';g.lineWidth=2.4;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(9,-24);g.lineTo(14,-9);g.lineTo(8,2);g.lineTo(17,16);g.stroke()}
+if(p.bad){g.strokeStyle='#ff4757';g.lineWidth=2.8;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(9,-24);g.lineTo(14,-9);g.lineTo(8,2);g.lineTo(17,16);g.stroke()}
 g.restore();
 if(p.bad&&p.ft>0&&p.ft<.25){g.strokeStyle='rgba(221,231,225,.6)';g.lineWidth=1.2;g.setLineDash([3,3]);g.beginPath();[-9,0,9].forEach(function(d){g.moveTo(p.x+25+d,belt);g.lineTo(p.x+25+d,y+52)});g.stroke();g.setLineDash([])}
 if(p.x>W*.34&&p.x<W*.8&&!p.ft){
