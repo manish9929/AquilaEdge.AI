@@ -12,10 +12,10 @@
   var cv = el('canvas'); cv.id = 'fx'; cv.setAttribute('aria-hidden', 'true');
   document.body.insertBefore(cv, document.body.firstChild);
   var g = cv.getContext('2d'), W = 0, H = 0, dpr = 1, pts = [];
-  var LINK = 130, REACH = 180;
+  var LINK = 130, REACH = 180, remScale = 1;
   var PAL = {
-    dark: { link: 'rgba(129,140,248,', la: .16, reach: 'rgba(34,211,238,', near: '#67E8F9', dotA: 'rgba(34,211,238,.6)', dotB: 'rgba(192,132,252,.7)' },
-    light: { link: 'rgba(79,70,229,', la: .14, reach: 'rgba(8,145,178,', near: '#0891B2', dotA: 'rgba(8,145,178,.45)', dotB: 'rgba(147,51,234,.4)' }
+    dark: { link: 'rgba(229,231,235,', la: .12, reach: 'rgba(255,255,255,', near: '#FFFFFF', dotA: 'rgba(255,255,255,.45)', dotB: 'rgba(156,163,175,.55)' },
+    light: { link: 'rgba(10,13,18,', la: .12, reach: 'rgba(10,13,18,', near: '#0A0D12', dotA: 'rgba(10,13,18,.42)', dotB: 'rgba(71,85,105,.38)' }
   };
   /* background eagle watermark reacts smoothly to pointer, scroll, and clicks */
   var eagle = { x: 0, y: 0, rx: 0, ry: 0, s: 1, glow: 0, pulse: 0, mx: -999, my: -999, left: 0, top: 0, w: 680, h: 680 };
@@ -29,9 +29,12 @@
   function resize() {
     dpr = Math.min(2, window.devicePixelRatio || 1);
     W = innerWidth; H = innerHeight;
+    remScale = Math.max(1, (parseFloat(getComputedStyle(root).fontSize) || 16) / 16);
+    LINK = 130 * remScale;
+    REACH = 180 * remScale;
     cv.width = W * dpr; cv.height = H * dpr;
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var n = Math.round(Math.min(110, Math.max(36, W * H / 15000)));
+    var n = Math.round(Math.min(140, Math.max(36, (W / remScale) * (H / remScale) / 15000)));
     while (pts.length < n) pts.push(spawn());
     pts.length = n;
     measureEagle();
@@ -40,19 +43,19 @@
     var a = Math.random() * 6.283, s = .12 + Math.random() * .25;
     return { x: Math.random() * W, y: Math.random() * H, vx: Math.cos(a) * s, vy: Math.sin(a) * s, bx: Math.cos(a) * s, by: Math.sin(a) * s, r: .8 + Math.random() * 1.6, hue: Math.random() < .6 ? 0 : 1 };
   }
-  addEventListener('resize', resize); resize();
+  addEventListener('resize', resize); addEventListener('load', measureEagle); resize();
 
   function updateEagle() {
     var maxScroll = Math.max(1, document.documentElement.scrollHeight - H);
     var scrollY = window.scrollY || document.documentElement.scrollTop || 0;
-    var scrollShift = -(scrollY / maxScroll) * 28;
+    var scrollShift = -(scrollY / maxScroll) * 28 * remScale;
     var tx = 0, ty = scrollShift, trx = 0, try_ = 0, prox = 0;
 
     if (mouse.active && W > 0 && H > 0) {
       var nx = Math.max(-1, Math.min(1, (mouse.x / W - .5) * 2));
       var ny = Math.max(-1, Math.min(1, (mouse.y / H - .5) * 2));
-      tx = nx * 26;
-      ty += ny * 20;
+      tx = nx * 26 * remScale;
+      ty += ny * 20 * remScale;
       trx = -ny * 7;
       try_ = nx * 9;
 
@@ -132,7 +135,7 @@
       p = pts[i];
       var near = mouse.active && Math.abs(p.x - mouse.x) < REACH && Math.abs(p.y - mouse.y) < REACH;
       g.fillStyle = near ? C.near : (p.hue ? C.dotB : C.dotA);
-      g.beginPath(); g.arc(p.x, p.y, near ? p.r + 1 : p.r, 0, 6.283); g.fill();
+      g.beginPath(); g.arc(p.x, p.y, (near ? p.r + 1 : p.r) * remScale, 0, 6.283); g.fill();
     }
     requestAnimationFrame(frame);
   }

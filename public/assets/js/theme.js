@@ -4,7 +4,7 @@
   function apply(t) {
     if (t === 'light') root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute('content', t === 'light' ? '#F5F7FB' : '#060A13');
+    if (m) m.setAttribute('content', t === 'light' ? '#F7F8FA' : '#090A0D');
     document.querySelectorAll('.theme').forEach(function (b) {
       b.setAttribute('aria-pressed', t === 'light' ? 'true' : 'false');
       b.setAttribute('aria-label', t === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
