@@ -1,4 +1,4 @@
-/* AquilaEdge AI: shared page behaviour (nav, reveal, tabs, story, contact form) */
+/* AquilaEdge AI: shared page behaviour (nav, reveal, tabs, contact form) */
 (function () {
   var WA_NUMBER = '917046294746';
   var EMAIL = 'dhpatel1409@gmail.com';
@@ -42,6 +42,7 @@
     var menu = function (o) { nav.classList.toggle('open', o); mb.setAttribute('aria-expanded', o); };
     mb.addEventListener('click', function () { menu(!nav.classList.contains('open')); });
     $$('ul a', nav).forEach(function (a) { a.addEventListener('click', function () { menu(false); }); });
+    document.addEventListener('click', function (e) { if (nav.classList.contains('open') && !nav.contains(e.target)) menu(false); });
     addEventListener('keydown', function (e) { if (e.key === 'Escape') menu(false); });
   }
 
@@ -84,30 +85,6 @@
     });
   }
 
-  /* two-lane story (inspection) */
-  var sb = $('#story-box');
-  if (sb) {
-    var ba = $('#ba'), bb = $('#bb'), sa = $('#sa'), sbb = $('#sb'), ST = 0, tm = null;
-    var TA = ['Part looks fine!', 'Yawn… hour nine of the shift', 'Just one quick reel…', 'Zzz… (the cracked part waves bye)', 'Zzz…', 'Customer: “It’s BROKEN!”'];
-    var TB = ['Scanning every part', 'Never blinks, never yawns', 'Crack found!', 'Rejected. Signal sent to the line', 'Next part: OK', 'No breaks, no misses'];
-    var pop = function (el, t) { el.textContent = t; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); };
-    var show = function (i) {
-      ST = i;
-      if (i === 0) { sb.classList.add('nt'); sb.dataset.s = 0; void sb.offsetWidth; setTimeout(function () { sb.classList.remove('nt'); }, 80); }
-      else sb.dataset.s = i;
-      pop(ba, TA[i]); pop(bb, TB[i]);
-      ['c0', 'c1', 'c2'].forEach(function (id, j) { $('#' + id).classList.toggle('on', [0, 0, 1, 2, 2, 2][i] == j); });
-      sa.textContent = 'Defects shipped: ' + (i >= 4 ? 1 : 0); sa.classList.toggle('hit', i >= 4);
-      sbb.textContent = 'Defects caught: ' + (i >= 3 ? 1 : 0); sbb.classList.toggle('win', i >= 3);
-    };
-    show(0);
-    if (reduced) show(5);
-    else new IntersectionObserver(function (es) {
-      if (es[0].isIntersecting) { if (!tm) tm = setInterval(function () { show((ST + 1) % 6); }, 2700); }
-      else { clearInterval(tm); tm = null; }
-    }, { threshold: .3 }).observe(sb);
-  }
-
   /* tabs */
   var tabs = $$('.tabs button'), panels = $$('.panel');
   tabs.forEach(function (b) {
@@ -125,18 +102,19 @@
 
   /* animated pipelines */
   $$('.flow').forEach(function (flow) {
-    var nodes = $$('.node', flow), chips = $$('.inner .c', flow), k = 0;
+    var nodes = $$('.node', flow), chips = $$('.inner .c', flow), k = 1;
     if (!nodes.length || reduced) return;
     setInterval(function () {
       nodes.forEach(function (n, i) { n.classList.toggle('on', i == k % nodes.length); });
       chips.forEach(function (c, i) { c.classList.toggle('on', i == k % chips.length); });
       k++;
-    }, 1100);
+    }, 1400);
   });
 
-  /* real project slideshows */
-  $('[data-shots]').forEach(function (s) {
-    var figs = $('figure', s), dots = $('.dots button', s), i = 0, timer;
+  /* real project slideshows (click dots or swipe on touch devices) */
+  $$('[data-shots]').forEach(function (s) {
+    var figs = $$('figure', s), dots = $$('.dots button', s), i = 0, timer, sx = 0, sy = 0;
+    if (!figs.length || !dots.length) return;
     function go(n) {
       figs[i].classList.remove('on'); dots[i].classList.remove('on'); dots[i].setAttribute('aria-selected', 'false');
       i = (n + figs.length) % figs.length;
@@ -146,11 +124,17 @@
     dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k); play(); }); });
     s.addEventListener('pointerenter', function () { clearInterval(timer); });
     s.addEventListener('pointerleave', play);
+    s.addEventListener('touchstart', function (e) { if (e.touches[0]) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, { passive: true });
+    s.addEventListener('touchend', function (e) {
+      var t = e.changedTouches[0]; if (!t) return;
+      var dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { go(i + (dx < 0 ? 1 : -1)); play(); }
+    }, { passive: true });
     play();
   });
 
   /* demo videos play only while on screen */
-  $('video.clip').forEach(function (v) {
+  $$('video.clip').forEach(function (v) {
     if (reduced) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; return; }
     new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });

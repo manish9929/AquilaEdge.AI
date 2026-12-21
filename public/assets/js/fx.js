@@ -1,4 +1,4 @@
-/* interactive effects: particle network, cursor spotlight + ring, card glow/tilt, magnetic buttons, click ripples */
+/* interactive effects: particle network, card glow/tilt, magnetic buttons, click ripples */
 (function () {
   var reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
   var finePointer = matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -17,15 +17,6 @@
     dark: { link: 'rgba(229,231,235,', la: .12, reach: 'rgba(255,255,255,', near: '#FFFFFF', dotA: 'rgba(255,255,255,.45)', dotB: 'rgba(156,163,175,.55)' },
     light: { link: 'rgba(10,13,18,', la: .12, reach: 'rgba(10,13,18,', near: '#0A0D12', dotA: 'rgba(10,13,18,.42)', dotB: 'rgba(71,85,105,.38)' }
   };
-  /* background eagle watermark reacts smoothly to pointer, scroll, and clicks */
-  var eagle = { x: 0, y: 0, rx: 0, ry: 0, s: 1, glow: 0, pulse: 0, mx: -999, my: -999, left: 0, top: 0, w: 680, h: 680 };
-  function measureEagle() {
-    var cs = getComputedStyle(document.body, '::after');
-    eagle.left = parseFloat(cs.left) || 0;
-    eagle.top = parseFloat(cs.top) || 0;
-    eagle.w = parseFloat(cs.width) || 680;
-    eagle.h = parseFloat(cs.height) || eagle.w;
-  }
   function resize() {
     dpr = Math.min(2, window.devicePixelRatio || 1);
     W = innerWidth; H = innerHeight;
@@ -37,69 +28,15 @@
     var n = Math.round(Math.min(140, Math.max(36, (W / remScale) * (H / remScale) / 15000)));
     while (pts.length < n) pts.push(spawn());
     pts.length = n;
-    measureEagle();
   }
   function spawn() {
     var a = Math.random() * 6.283, s = .12 + Math.random() * .25;
     return { x: Math.random() * W, y: Math.random() * H, vx: Math.cos(a) * s, vy: Math.sin(a) * s, bx: Math.cos(a) * s, by: Math.sin(a) * s, r: .8 + Math.random() * 1.6, hue: Math.random() < .6 ? 0 : 1 };
   }
-  addEventListener('resize', resize); addEventListener('load', measureEagle); resize();
-
-  function updateEagle() {
-    var maxScroll = Math.max(1, document.documentElement.scrollHeight - H);
-    var scrollY = window.scrollY || document.documentElement.scrollTop || 0;
-    var scrollShift = -(scrollY / maxScroll) * 28 * remScale;
-    var tx = 0, ty = scrollShift, trx = 0, try_ = 0, prox = 0;
-
-    if (mouse.active && W > 0 && H > 0) {
-      var nx = Math.max(-1, Math.min(1, (mouse.x / W - .5) * 2));
-      var ny = Math.max(-1, Math.min(1, (mouse.y / H - .5) * 2));
-      tx = nx * 26 * remScale;
-      ty += ny * 20 * remScale;
-      trx = -ny * 7;
-      try_ = nx * 9;
-
-      var cx = eagle.left + eagle.x + eagle.w * .5;
-      var cy = eagle.top + eagle.y + eagle.h * .5;
-      var dist = Math.hypot(mouse.x - cx, mouse.y - cy);
-      var reach = Math.max(eagle.w * 1.15, 540);
-      prox = Math.pow(Math.max(0, 1 - dist / reach), 1.3);
-
-      eagle.mx = mouse.x - (eagle.left + eagle.x);
-      eagle.my = mouse.y - (eagle.top + eagle.y);
-    }
-
-    eagle.pulse *= .92;
-    if (eagle.pulse < .005) eagle.pulse = 0;
-
-    var ts = 1 + prox * .035 + eagle.pulse * .04;
-    var tglow = Math.min(1, prox * .95 + eagle.pulse * .65);
-
-    eagle.x += (tx - eagle.x) * .1;
-    eagle.y += (ty - eagle.y) * .1;
-    eagle.rx += (trx - eagle.rx) * .1;
-    eagle.ry += (try_ - eagle.ry) * .1;
-    eagle.s += (ts - eagle.s) * .12;
-    eagle.glow += (tglow - eagle.glow) * .12;
-
-    root.style.setProperty('--ex', eagle.x.toFixed(2) + 'px');
-    root.style.setProperty('--ey', eagle.y.toFixed(2) + 'px');
-    root.style.setProperty('--erx', eagle.rx.toFixed(2) + 'deg');
-    root.style.setProperty('--ery', eagle.ry.toFixed(2) + 'deg');
-    root.style.setProperty('--es', eagle.s.toFixed(4));
-    root.style.setProperty('--eglow', eagle.glow.toFixed(3));
-    if (mouse.active || eagle.glow > .01) {
-      root.style.setProperty('--emx', eagle.mx.toFixed(1) + 'px');
-      root.style.setProperty('--emy', eagle.my.toFixed(1) + 'px');
-    } else {
-      root.style.setProperty('--emx', '-999px');
-      root.style.setProperty('--emy', '-999px');
-    }
-  }
+  addEventListener('resize', resize); resize();
 
   function frame() {
     if (document.hidden) { requestAnimationFrame(frame); return; }
-    updateEagle();
     g.clearRect(0, 0, W, H);
     var i, j, p, q, dx, dy, d;
     for (i = 0; i < pts.length; i++) {
@@ -149,10 +86,8 @@
   }, { passive: true });
   document.addEventListener('pointerleave', function () { mouse.active = false; });
   addEventListener('blur', function () { mouse.active = false; });
-  addEventListener('pointerdown', function () { eagle.pulse = 1; }, { passive: true });
-
   /* glow follows the pointer inside each surface */
-  var GLOW = '.card,.tile,.reason,.stat,.lane,.person,.panel,.flow,.faq details';
+  var GLOW = '.card,.tile,.reason,.stat,.person,.panel,.flow,.faq details';
   document.addEventListener('pointermove', function (e) {
     var t = e.target.closest && e.target.closest(GLOW);
     if (!t) return;
@@ -162,23 +97,6 @@
   }, { passive: true });
 
   if (!finePointer) return;
-
-  /* soft spotlight + cursor ring */
-  el('div', 'spot');
-  var ring = el('div', 'cur'), dot = el('div', 'cur-dot');
-  var rx = -100, ry = -100;
-  (function follow() {
-    rx += (mouse.x - rx) * .18; ry += (mouse.y - ry) * .18;
-    ring.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0)';
-    dot.style.transform = 'translate3d(' + mouse.x + 'px,' + mouse.y + 'px,0)';
-    requestAnimationFrame(follow);
-  })();
-  addEventListener('pointermove', function () { ring.classList.add('on'); dot.classList.add('on'); }, { once: true, passive: true });
-  document.addEventListener('pointerleave', function () { ring.classList.remove('on'); dot.classList.remove('on'); });
-  document.addEventListener('pointerenter', function () { ring.classList.add('on'); dot.classList.add('on'); });
-  var HOV = 'a,button,summary,select,input,textarea,[role=tab],.chips span';
-  document.addEventListener('pointerover', function (e) { if (e.target.closest(HOV)) ring.classList.add('hov'); });
-  document.addEventListener('pointerout', function (e) { if (e.target.closest(HOV) && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(HOV))) ring.classList.remove('hov'); });
 
   /* click ripple */
   addEventListener('pointerdown', function (e) {

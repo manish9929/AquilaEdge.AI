@@ -53,8 +53,8 @@
 <div class="cta"><a class="btn pri" href="#contact">Start a free pilot</a><a class="btn sec" href="/data-annotation">Data annotation services</a></div>
 </div>
 <div class="feed">
-<header><b><span class="live"></span>Live detection</b><span>Plastic recycling line</span></header>
-<video class="clip" src="/assets/video/recycling-detection.mp4?v=2" poster="/assets/video/recycling-detection.jpg?v=2" width="720" height="758" autoplay muted loop playsinline preload="metadata" aria-label="Our model detecting and classifying plastic bottles on a moving recycling conveyor"></video>
+<header><b><span class="live"></span>Live count</b><span>Fruit line</span></header>
+<canvas data-k="count" width="1280" height="960" aria-label="Apples moving on a conveyor while a camera counts each one"></canvas>
 </div>
 </div></header>
 
@@ -80,7 +80,7 @@
 <div class="blobi p"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chart-column-increasing"/></svg></div>
 <h3>Counting and tracking</h3>
 <p>Accurate counts of items, people and vehicles with no manual tally sheets.</p>
-<ul><li>Conveyor and production counts</li><li>Footfall and headcount</li><li>Truck in / out and number plates</li><li>Crop, fruit and livestock counts</li></ul>
+<ul><li>Conveyor and production counts</li><li>Footfall and headcount</li><li>Fruit and item counts on a line</li><li>Totals logged without a tally sheet</li></ul>
 <a class="link" href="#solutions" data-tab="2">See counting</a>
 </article>
 <article class="card rv hl">
@@ -94,36 +94,6 @@
 </div>
 </div></section>
 
-<section id="story" class="alt"><div class="wrap">
-<span class="eyebrow rv">Why inspection matters</span>
-<h2 class="rv">One cracked part. Two very different endings.</h2>
-<p class="lead rv">Watch the same faulty part go down two lines. A tired person checks one line and a camera checks the other.</p>
-<div class="story" id="story-box" data-s="0" role="img" aria-label="Animation: a tired inspector misses a cracked part and the customer is angry, while an AI camera spots it and rejects it.">
-<div class="lane a"><div class="t">Without AI: a long, tired shift</div>
-<div class="stg"><div class="bub" id="ba"></div>
-<div class="inspector-unit" id="wa">
-<div class="inspector-badge"><span class="zz">zz</span>
-<svg class="inspector-icon" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="13" r="5" stroke="#688191" stroke-width="2.4"/><path d="M9 29c0-5 4-8.5 9-8.5s9 3.5 9 8.5" stroke="#688191" stroke-width="2.4" stroke-linecap="round"/></svg>
-</div>
-<div class="inspector-label">inspector</div>
-</div>
-<div class="belt"></div>
-<div class="part bad" id="pa"><svg class="crack" viewBox="0 0 24 40"><path d="M10 2 L17 14 L8 23 L16 33 L10 38"/></svg></div>
-<div class="cust"><svg viewBox="0 0 24 24"><path d="M12 6v8M12 18h.01"/></svg>Customer return</div></div>
-<div class="foot"><span class="sc" id="sa">Defects shipped: 0</span></div></div>
-<div class="lane b"><div class="t">With AI: a camera on the line</div>
-<div class="stg"><div class="bub" id="bb"></div>
-<div class="camera-unit">
-<div class="camera-box"><svg class="camera-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
-<div class="camera-stem"></div>
-</div>
-<div class="belt"></div><div class="bin">Reject</div><div class="ring"></div><div class="arm"></div>
-<div class="part bad" id="pb"><svg class="crack" viewBox="0 0 24 40"><path d="M10 2 L17 14 L8 23 L16 33 L10 38"/></svg></div>
-<div class="part ok" id="pc"></div></div>
-<div class="foot"><span id="c0">See</span><span id="c1">Understand</span><span id="c2">Act</span><span class="sc" id="sb">Defects caught: 0</span></div></div>
-</div>
-</div></section>
-
 <section id="solutions"><div class="wrap">
 <span class="eyebrow rv">Inspection &amp; counting</span>
 <h2 class="rv">One camera system, many jobs</h2>
@@ -131,25 +101,22 @@
 <div class="tabs" role="tablist">
 <button role="tab" aria-selected="true" data-t="0">Quality inspection</button>
 <button role="tab" aria-selected="false" data-t="1">Safety</button>
-<button role="tab" aria-selected="false" data-t="2">Counting and gates</button>
-<button role="tab" aria-selected="false" data-t="3">Farms and security</button>
+<button role="tab" aria-selected="false" data-t="2">Counting</button>
 </div>
 <div class="panel show"><div><h3>Automated quality inspection</h3><p class="lead" style="margin-top:10px">A camera checks every part on the line, so defects are caught before they ship.</p>
 <ul><li>The same standard on every part, every shift</li><li>Defect images saved for traceability</li><li>Can trigger a reject signal to your line</li><li>Frees people from repetitive visual checks</li></ul></div><div class="scene" aria-hidden="true"><canvas data-k="inspect" width="1280" height="960"></canvas></div></div>
 <div class="panel"><div><h3>Worker safety</h3><p class="lead" style="margin-top:10px">The cameras you have today watch for unsafe situations all day.</p>
 <ul><li><b>PPE check:</b> flags a missing helmet or vest</li><li><b>Restricted zone:</b> alerts when someone enters a marked area</li><li><b>Night intrusion:</b> detects people after hours in low light</li></ul><p class="benefit">Fewer missed violations, faster response, audit-ready records.</p></div><div class="scene" aria-hidden="true"><canvas data-k="safety" width="1280" height="960"></canvas></div></div>
-<div class="panel"><div><h3>Counting, vehicles and gates</h3><p class="lead" style="margin-top:10px">Accurate numbers without manual registers.</p>
-<ul><li><b>People and items:</b> footfall, headcount and conveyor counts</li><li><b>Vehicles:</b> truck in / out logs and number plate reading at the gate</li></ul><p class="benefit">Every count is logged, so reports build themselves.</p></div><div class="scene" aria-hidden="true"><canvas data-k="count" width="1280" height="960"></canvas></div></div>
-<div class="panel"><div><h3>Farms and security</h3><p class="lead" style="margin-top:10px">Day and night coverage, with alerts sent to your phone.</p>
-<ul><li><b>Animal intrusion:</b> spot animals at night with thermal or low-light cameras</li><li><b>Crop and fruit counting:</b> count plants or fruit to estimate yield and plan harvest</li><li><b>Intruder alerts:</b> faster response, less manual patrolling</li></ul></div><div class="scene" aria-hidden="true"><canvas data-k="farm" width="1280" height="960"></canvas></div></div>
+<div class="panel"><div><h3>Counting</h3><p class="lead" style="margin-top:10px">The camera counts every item on the line, so nobody has to keep a tally.</p>
+<ul><li><b>Line counts:</b> each apple or item is counted as it passes</li><li><b>Live total:</b> the count updates on screen as the line runs</li><li><b>No manual tally:</b> the number is logged automatically</li></ul><p class="benefit">Accurate totals without someone counting by hand.</p></div><div class="scene" aria-hidden="true"><canvas data-k="count" width="1280" height="960"></canvas></div></div>
 
 <div class="flow rv">
 <h3>From camera to alert</h3>
-<div class="nodes"><span class="pk"></span><span class="pk"></span><span class="pk"></span>
-<div class="node on"><i></i><b>CCTV / IP cameras</b>Live video from the cameras you already have</div>
-<div class="node"><i></i><b>Local network</b>Your LAN or PoE switch carries the video</div>
-<div class="node"><i></i><b>AI server or edge box</b>Runs detection and tracking on every frame</div>
-<div class="node"><i></i><b>Outputs</b>Alerts, dashboard, reports and saved clips</div>
+<div class="nodes"><span class="pk" aria-hidden="true"></span>
+<div class="node on"><span class="n">01</span><b>CCTV / IP cameras</b><span>Live video from the cameras you already have</span></div>
+<div class="node"><span class="n">02</span><b>Local network</b><span>Your LAN or PoE switch carries the video</span></div>
+<div class="node"><span class="n">03</span><b>AI server or edge box</b><span>Runs detection and tracking on every frame</span></div>
+<div class="node"><span class="n">04</span><b>Outputs</b><span>Alerts, dashboard, reports and saved clips</span></div>
 </div>
 <div class="inner"><div class="l">Inside the AI server</div><span class="c on">Decode frames</span><span class="c">Detect objects</span><span class="c">Track each ID</span><span class="c">Apply rules</span><span class="c">Save and notify</span></div>
 </div>
