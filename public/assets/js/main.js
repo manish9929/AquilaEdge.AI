@@ -1,4 +1,4 @@
-/* AquilaEdge AI: shared page behaviour (nav, reveal, tabs, contact form) */
+/* AVLOKTRA: shared page behaviour (nav, reveal, tabs, contact form) */
 (function () {
   var WA_NUMBER = '917046294746';
   var EMAIL = 'dhpatel1409@gmail.com';
@@ -64,7 +64,7 @@
   var cf = $('#cf');
   if (cf) {
     var compose = function () {
-      var f = cf, parts = ['Hi AquilaEdge AI, I am ' + f.n.value.trim()];
+      var f = cf, parts = ['Hi AVLOKTRA, I am ' + f.n.value.trim()];
       if (f.c && f.c.value.trim()) parts[0] += ' from ' + f.c.value.trim();
       if (f.p.value.trim()) parts[0] += ' (' + f.p.value.trim() + ')';
       parts[0] += '.';
@@ -80,7 +80,7 @@
     var mail = $('.mail', cf);
     if (mail) mail.addEventListener('click', function () {
       if (!cf.reportValidity()) return;
-      var subj = 'Enquiry: ' + ((cf.s && cf.s.value) || 'AquilaEdge AI');
+      var subj = 'Enquiry: ' + ((cf.s && cf.s.value) || 'AVLOKTRA');
       location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(compose());
     });
   }
