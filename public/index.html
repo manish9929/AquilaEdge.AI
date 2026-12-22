@@ -25,6 +25,41 @@
 </script>
 </head>
 <body>
+<div class="intro" id="intro" role="dialog" aria-label="AVLOKTRA introduction">
+<div class="intro-bg" aria-hidden="true"></div>
+<button class="theme intro-theme" type="button" aria-label="Switch to light theme" aria-pressed="false"><svg class="ic sun" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg><svg class="ic moon" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg></button>
+<div class="intro-inner">
+<div class="intro-mark sig" aria-hidden="true">
+<svg class="sig-svg" viewBox="0 0 256 256">
+<defs>
+<filter id="sigBlur"><feGaussianBlur stdDeviation="3"/></filter>
+<mask id="sigMask" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+<g filter="url(#sigBlur)">
+<path class="m1" pathLength="1" d="M70 97 L105 45 Q128 16 150 45 L188 117"/>
+<path class="m2" pathLength="1" d="M72 196 L59 215 Q40 236 20 212 L20 186 Q34 155 66 125 Q128 74 192 126"/>
+<path class="m3" pathLength="1" d="M68 161 Q124 210 182 166 Q208 146 228 122"/>
+<path class="m5" pathLength="1" d="M207 145 L234 185 Q244 215 218 226 Q196 230 181 196"/>
+<circle class="m4" cx="228.5" cy="122" r="18"/>
+</g>
+<rect class="m-full" width="256" height="256" fill="#fff"/>
+<circle cx="127.5" cy="143" r="35" fill="#000"/>
+</mask>
+</defs>
+<image href="/assets/img/logo-mark.png" width="256" height="256" mask="url(#sigMask)"/>
+</svg>
+<span class="sig-iris"><img src="/assets/img/logo-mark.png" alt=""></span>
+</div>
+<div class="intro-name">AVLOKTRA</div>
+<div class="intro-sub">INTELLIGENT VISION SYSTEMS</div>
+<div class="intro-tag">SEE BEYOND THE VISIBLE.</div>
+<div class="intro-pillars">
+<div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg><span>Computer<br>Vision</span></div>
+<div><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#cpu"/></svg><span>Edge AI<br>Hardware</span></div>
+<div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>Intelligent<br>Analytics</span></div>
+</div>
+</div>
+<button class="intro-cue" type="button"><span>Scroll to explore</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
+</div>
 <a class="skip" href="#main">Skip to content</a>
 <div class="bar" id="bar"></div>
 <a class="fab" href="https://wa.me/917046294746?text=Hi%20AVLOKTRA%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">Chat on WhatsApp</a>

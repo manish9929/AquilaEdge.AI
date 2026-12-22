@@ -6,6 +6,101 @@
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 
+  /* startup full-screen intro: follows wheel/touch smoothly upward and lifts like a curtain */
+  var intro = $('#intro');
+  if (intro) {
+    if (reduced || location.hash || window.scrollY > 20) {
+      intro.remove();
+    } else {
+      var root = document.documentElement;
+      root.classList.add('intro-lock');
+      var done = false, ty0 = null, curP = 0, targetP = 0, rafId = 0, snapTm = null;
+      var setP = function (v) {
+        curP = Math.max(0, Math.min(1, v));
+        intro.style.setProperty('--intro-p', curP.toFixed(4));
+      };
+      var closeIntro = function () {
+        if (done) return;
+        done = true;
+        clearTimeout(snapTm);
+        cancelAnimationFrame(rafId);
+        intro.classList.add('anim', 'out');
+        removeEventListener('wheel', onWheel);
+        removeEventListener('touchstart', onTouchStart);
+        removeEventListener('touchmove', onTouchMove);
+        removeEventListener('touchend', onTouchEnd);
+        removeEventListener('scroll', onScroll);
+        removeEventListener('keydown', onKey);
+        setTimeout(function () { root.classList.remove('intro-lock'); }, 520);
+        setTimeout(function () { intro.remove(); }, 860);
+      };
+      var tick = function () {
+        if (done) return;
+        curP += (targetP - curP) * .22;
+        if (Math.abs(targetP - curP) < .002) curP = targetP;
+        intro.style.setProperty('--intro-p', curP.toFixed(4));
+        if (curP >= .18) { closeIntro(); return; }
+        if (Math.abs(targetP - curP) > .002) rafId = requestAnimationFrame(tick);
+        else rafId = 0;
+      };
+      var springBack = function () {
+        clearTimeout(snapTm);
+        snapTm = setTimeout(function () {
+          if (done) return;
+          targetP = 0;
+          if (!rafId) rafId = requestAnimationFrame(tick);
+        }, 160);
+      };
+      var onWheel = function (e) {
+        if (done) return;
+        e.preventDefault();
+        intro.classList.remove('anim');
+        targetP = Math.max(0, Math.min(1, targetP + e.deltaY / Math.max(520, innerHeight * .7)));
+        if (!rafId) rafId = requestAnimationFrame(tick);
+        if (targetP >= .16 || e.deltaY > 45) closeIntro();
+        else springBack();
+      };
+      var onTouchStart = function (e) {
+        if (done || !e.touches || !e.touches[0]) return;
+        clearTimeout(snapTm);
+        cancelAnimationFrame(rafId); rafId = 0;
+        intro.classList.remove('anim');
+        ty0 = e.touches[0].clientY;
+      };
+      var onTouchMove = function (e) {
+        if (done || ty0 === null || !e.touches || !e.touches[0]) return;
+        e.preventDefault();
+        var dy = ty0 - e.touches[0].clientY;
+        targetP = Math.max(0, Math.min(1, dy / Math.max(420, innerHeight * .65)));
+        setP(targetP);
+        if (targetP >= .22) closeIntro();
+      };
+      var onTouchEnd = function () {
+        if (done || ty0 === null) return;
+        ty0 = null;
+        if (curP >= .12) closeIntro();
+        else { targetP = 0; if (!rafId) rafId = requestAnimationFrame(tick); }
+      };
+      var onScroll = function () {
+        if (!done && window.scrollY > 4) closeIntro();
+      };
+      var onKey = function (e) {
+        if (!done && (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ' || e.key === 'Enter' || e.key === 'Escape')) {
+          e.preventDefault();
+          closeIntro();
+        }
+      };
+      addEventListener('wheel', onWheel, { passive: false });
+      addEventListener('touchstart', onTouchStart, { passive: true });
+      addEventListener('touchmove', onTouchMove, { passive: false });
+      addEventListener('touchend', onTouchEnd, { passive: true });
+      addEventListener('scroll', onScroll, { passive: true });
+      addEventListener('keydown', onKey);
+      var cue = $('.intro-cue', intro);
+      if (cue) cue.addEventListener('click', closeIntro);
+    }
+  }
+
   /* scroll reveal */
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
