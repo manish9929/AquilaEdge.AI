@@ -63,10 +63,6 @@
         d = Math.sqrt(dx * dx + dy * dy);
         if (d < LINK) { g.strokeStyle = C.link + (C.la * (1 - d / LINK)) + ')'; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(q.x, q.y); g.stroke(); }
       }
-      if (mouse.active) {
-        dx = p.x - mouse.x; dy = p.y - mouse.y; d = Math.sqrt(dx * dx + dy * dy);
-        if (d < REACH + 40) { g.strokeStyle = C.reach + (.45 * (1 - d / (REACH + 40))) + ')'; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(mouse.x, mouse.y); g.stroke(); }
-      }
     }
     for (i = 0; i < pts.length; i++) {
       p = pts[i];
