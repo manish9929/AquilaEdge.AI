@@ -409,6 +409,9 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.625
 [data-theme="light"] :is(.card,.tile,.reason,.stat,.person):hover{box-shadow:0 24px 50px -26px rgba(10,13,18,.28)}
 [data-theme="light"] .btn.pri,[data-theme="light"] .btn.acc{box-shadow:0 10px 24px -12px rgba(10,13,18,.45)}
 [data-theme="light"] .cform ::placeholder{color:#8A8A8A}
+[data-theme="light"] .brand img,[data-theme="light"] .sig-svg,[data-theme="light"] .sig-iris img{filter:invert(1)}
+[data-theme="light"] .sig:hover .sig-svg{filter:invert(1) brightness(1.06)}
+[data-theme="light"] .sig:hover .sig-iris img{filter:invert(1) brightness(1.08)}
 
 /* theme toggle */
 .theme{width:2.75rem;height:2.75rem;flex:none;display:grid;place-items:center;padding:0;border:1px solid var(--line2);border-radius:0;background:var(--soft);color:var(--ink);cursor:pointer;transition:border-color .25s,color .25s,background .25s}
