@@ -3,7 +3,7 @@
   "short_name": "AVLOKTRA",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#F6F8F3",
-  "theme_color": "#1D2A2E",
-  "icons": [{ "src": "/favicon.png", "sizes": "64x64", "type": "image/png" }]
+  "background_color": "#090A0D",
+  "theme_color": "#090A0D",
+  "icons": [{ "src": "/favicon.png", "sizes": "192x192", "type": "image/png" }]
 }

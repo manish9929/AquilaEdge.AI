@@ -1,6 +1,6 @@
 /* AVLOKTRA: shared page behaviour (nav, reveal, tabs, contact form) */
 (function () {
-  var WA_NUMBER = '917046294746';
+  var WA_NUMBER = '919828580290';
   var EMAIL = 'dhpatel1409@gmail.com';
   var reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
   function $(s, r) { return (r || document).querySelector(s); }
@@ -141,10 +141,27 @@
     addEventListener('keydown', function (e) { if (e.key === 'Escape') menu(false); });
   }
 
-  /* hide the floating WhatsApp button while the contact form is on screen */
-  var fab = $('.fab'), contact = $('#contact');
+  /* floating quick-connect menu + hide while the contact form is on screen */
+  var fab = $('.fab'), fabBtn = fab && $('.fab-btn', fab), contact = $('#contact');
+  if (fab && fabBtn) {
+    var setFab = function (o) {
+      fab.classList.toggle('open', o);
+      fabBtn.setAttribute('aria-expanded', o);
+    };
+    fabBtn.addEventListener('click', function () { setFab(!fab.classList.contains('open')); });
+    $$('.fab-menu a', fab).forEach(function (a) { a.addEventListener('click', function () { setFab(false); }); });
+    document.addEventListener('click', function (e) { if (fab.classList.contains('open') && !fab.contains(e.target)) setFab(false); });
+    addEventListener('keydown', function (e) { if (e.key === 'Escape' && fab.classList.contains('open')) setFab(false); });
+  }
   if (fab && contact) {
-    new IntersectionObserver(function (es) { fab.classList.toggle('hide', es[0].isIntersecting); }, { threshold: .1 }).observe(contact);
+    new IntersectionObserver(function (es) {
+      var hide = es[0].isIntersecting;
+      fab.classList.toggle('hide', hide);
+      if (hide && fab.classList.contains('open')) {
+        fab.classList.remove('open');
+        if (fabBtn) fabBtn.setAttribute('aria-expanded', 'false');
+      }
+    }, { threshold: .1 }).observe(contact);
   }
 
   /* preselect a service in the form from links like #contact?annotation or data-service */
