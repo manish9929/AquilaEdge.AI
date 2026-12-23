@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=3">
+<link rel="stylesheet" href="/assets/css/style.css?v=4">
 <script src="/assets/js/theme.js"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Service","name":"Data annotation and labeling","serviceType":"Data annotation","provider":{"@type":"Organization","name":"AVLOKTRA","url":"https://aquilaedge.ai/"},"areaServed":"Worldwide","description":"Image and video annotation for computer vision and AI models, with multi-stage QA."}
@@ -65,14 +65,13 @@
 </ul>
 <div class="cta"><a class="btn pri" href="#contact">Get a free sample batch</a><a class="btn sec" href="#types">See annotation types</a></div>
 </div>
-<div class="feed shots" data-shots aria-label="Real annotation work from a plastic recycling line">
-<header><b><span class="live"></span>Real project</b><span>Plastic recycling line</span></header>
+<div class="feed shots" aria-label="Interactive annotation workflow preview on synthetic data">
+<header><b><span class="live"></span>Annotation studio</b><span>Sample workflow</span></header>
 <div class="frames">
-<figure class="on"><img src="/assets/img/work/recycling-segmentation-43.jpg" width="1024" height="768" alt="Instance segmentation of plastic waste on a sorting conveyor, each item masked and classed by material"><figcaption>Instance masks · 43 items · PET, HDPE and PP</figcaption></figure>
-<figure><img src="/assets/img/work/recycling-polygon-attributes.jpg" width="782" height="708" alt="A bottle outlined with a polygon and tagged with attributes such as material, colour, grade and cap material" loading="lazy"><figcaption>Polygon + 19 attributes per object</figcaption></figure>
-<figure><img src="/assets/img/work/recycling-segmentation-24.jpg" width="1024" height="768" alt="Mixed recyclables segmented into classes including PET, PP, HDPE, aluminium foil and multilayer plastic" loading="lazy"><figcaption>Mixed stream · 8 material classes</figcaption></figure>
+<canvas data-ann="hero" width="1280" height="960" aria-label="Synthetic annotation demo cycling between instance segmentation, polygons with attributes, and video object tracking"></canvas>
+<figcaption data-ann-cap>Instance masks · synthetic sorting scene · QA pass</figcaption>
 </div>
-<div class="dots" role="tablist" aria-label="Project images"><button type="button" role="tab" aria-selected="true" aria-label="Show image 1" class="on"></button><button type="button" role="tab" aria-selected="false" aria-label="Show image 2"></button><button type="button" role="tab" aria-selected="false" aria-label="Show image 3"></button></div>
+<div class="dots" role="tablist" aria-label="Annotation sample modes"><button type="button" role="tab" aria-selected="true" aria-label="Show segmentation sample" class="on"></button><button type="button" role="tab" aria-selected="false" aria-label="Show polygon and attributes sample"></button><button type="button" role="tab" aria-selected="false" aria-label="Show video tracking sample"></button></div>
 </div>
 </div></header>
 
@@ -86,14 +85,14 @@
 </div>
 
 <section id="work"><div class="wrap">
-<span class="eyebrow rv">Our work</span>
-<h2 class="rv">Real data, labeled by our team</h2>
-<p class="lead rv">Frames from a plastic recycling project, where every item on a fast-moving sorting line is outlined and classed by material so a model can sort it automatically.</p>
+<span class="eyebrow rv">Sample deliverables</span>
+<h2 class="rv">How your labels are built and checked</h2>
+<p class="lead rv">Client project datasets stay strictly confidential under NDA. Below are synthetic samples showing the exact label structure, attributes and QA checks we deliver (private domain-matched samples available on request).</p>
 <div class="work">
-<figure class="shot wide rv"><a href="/assets/img/work/recycling-annotation-tool.jpg" target="_blank" rel="noopener"><img src="/assets/img/work/recycling-annotation-tool.jpg" width="1024" height="362" loading="lazy" alt="Annotation tool showing polygons drawn around bottles and broken items on a conveyor belt, with the object list on the right"></a><figcaption><b>Polygon labeling in CVAT</b>Every item outlined by hand, with object classes such as bottle and broken item.</figcaption></figure>
-<figure class="shot rv"><a href="/assets/img/work/recycling-polygon-attributes.jpg" target="_blank" rel="noopener"><img src="/assets/img/work/recycling-polygon-attributes.jpg" width="782" height="708" loading="lazy" alt="A bottle outlined with a polygon and tagged with attributes such as material, colour, grade and cap material"></a><figcaption><b>Rich attributes</b>Material, colour, grade, application, cap and ring material, damage and occlusion on each object.</figcaption></figure>
-<figure class="shot rv"><a href="/assets/img/work/recycling-segmentation-43.jpg" target="_blank" rel="noopener"><img src="/assets/img/work/recycling-segmentation-43.jpg" width="1024" height="768" loading="lazy" alt="Instance segmentation of plastic waste on a sorting conveyor, each item masked and classed by material"></a><figcaption><b>Dense scenes</b>Up to 40+ overlapping items per frame, split by material and colour: PET clear, HDPE blue, PP red and more.</figcaption></figure>
-<figure class="shot rv"><a href="/assets/img/work/recycling-segmentation-24.jpg" target="_blank" rel="noopener"><img src="/assets/img/work/recycling-segmentation-24.jpg" width="1024" height="768" loading="lazy" alt="Mixed recyclables segmented into classes including PET, PP, HDPE, aluminium foil and multilayer plastic"></a><figcaption><b>Hard classes</b>Aluminium foil, multilayer plastic and opaque PET labeled alongside common bottles.</figcaption></figure>
+<figure class="shot wide rv"><div class="shot-cv"><canvas data-ann="studio" width="1280" height="540" aria-label="Synthetic annotation studio view with polygon labels on the left and QA checklist on the right"></canvas></div><figcaption><b>Annotation &amp; QA studio</b>Every object is outlined to written guidelines, reviewed in a second QA pass, and exported to COCO JSON, YOLO or PNG masks.</figcaption></figure>
+<figure class="shot rv"><div class="shot-cv"><canvas data-ann="poly" width="1280" height="960" aria-label="Synthetic polygon outline with structured object attributes"></canvas></div><figcaption><b>Polygons + attributes</b>Tight vertex outlines paired with material, condition, defect and occlusion tags on every object.</figcaption></figure>
+<figure class="shot rv"><div class="shot-cv"><canvas data-ann="mask" width="1280" height="960" aria-label="Synthetic multi-object instance segmentation scene"></canvas></div><figcaption><b>Dense instance masks</b>Separate pixel masks and class IDs for cluttered or overlapping scenes.</figcaption></figure>
+<figure class="shot rv"><div class="shot-cv"><canvas data-ann="track" width="1280" height="960" aria-label="Synthetic video frame tracking with bounding boxes and persistent IDs"></canvas></div><figcaption><b>Video object tracking</b>Consistent bounding boxes and object IDs across continuous video frames.</figcaption></figure>
 </div>
 </div></section>
 
@@ -257,5 +256,6 @@
 
 <script src="/assets/js/fx.js?v=2" defer></script>
 <script src="/assets/js/main.js?v=2" defer></script>
+<script src="/assets/js/annotate.js?v=1" defer></script>
 </body>
 </html>

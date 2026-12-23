@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=3">
+<link rel="stylesheet" href="/assets/css/style.css?v=4">
 <script src="/assets/js/theme.js"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"AVLOKTRA","url":"https://aquilaedge.ai/","email":"dhpatel1409@gmail.com","telephone":"+91-7046294746","areaServed":"Worldwide","knowsAbout":["Computer vision","Automated visual inspection","Object counting","Data annotation","Image labeling"]}
@@ -173,14 +173,13 @@
 <div class="chips rv"><span>Bounding boxes</span><span>Polygons</span><span>Segmentation</span><span>Keypoints</span><span>Video tracking</span><span>Classification</span></div>
 <div class="cta rv" style="margin-top:30px;display:flex;gap:14px;flex-wrap:wrap"><a class="btn acc" href="/data-annotation">See annotation services</a><a class="btn sec" href="#contact" data-service="Data annotation">Get a free sample batch</a></div>
 </div>
-<div class="feed shots rv" data-shots aria-label="Real annotation work from a plastic recycling line">
-<header><b><span class="live"></span>Real project</b><span>Plastic recycling line</span></header>
+<div class="feed shots rv" aria-label="Interactive annotation workflow preview on synthetic data">
+<header><b><span class="live"></span>Annotation studio</b><span>Sample workflow</span></header>
 <div class="frames">
-<figure class="on"><img src="/assets/img/work/recycling-segmentation-43.jpg" width="1024" height="768" alt="Instance segmentation of plastic waste on a sorting conveyor, each item masked and classed by material"><figcaption>Instance masks · 43 items · PET, HDPE and PP</figcaption></figure>
-<figure><img src="/assets/img/work/recycling-polygon-attributes.jpg" width="782" height="708" alt="A bottle outlined with a polygon and tagged with attributes such as material, colour, grade and cap material" loading="lazy"><figcaption>Polygon + 19 attributes per object</figcaption></figure>
-<figure><img src="/assets/img/work/recycling-segmentation-24.jpg" width="1024" height="768" alt="Mixed recyclables segmented into classes including PET, PP, HDPE, aluminium foil and multilayer plastic" loading="lazy"><figcaption>Mixed stream · 8 material classes</figcaption></figure>
+<canvas data-ann="hero" width="1280" height="960" aria-label="Synthetic annotation demo cycling between instance segmentation, polygons with attributes, and video object tracking"></canvas>
+<figcaption data-ann-cap>Instance masks · synthetic sorting scene · QA pass</figcaption>
 </div>
-<div class="dots" role="tablist" aria-label="Project images"><button type="button" role="tab" aria-selected="true" aria-label="Show image 1" class="on"></button><button type="button" role="tab" aria-selected="false" aria-label="Show image 2"></button><button type="button" role="tab" aria-selected="false" aria-label="Show image 3"></button></div>
+<div class="dots" role="tablist" aria-label="Annotation sample modes"><button type="button" role="tab" aria-selected="true" aria-label="Show segmentation sample" class="on"></button><button type="button" role="tab" aria-selected="false" aria-label="Show polygon and attributes sample"></button><button type="button" role="tab" aria-selected="false" aria-label="Show video tracking sample"></button></div>
 </div>
 </div></section>
 
@@ -270,5 +269,6 @@
 <script src="/assets/js/fx.js?v=2" defer></script>
 <script src="/assets/js/main.js?v=2" defer></script>
 <script src="/assets/js/scenes.js" defer></script>
+<script src="/assets/js/annotate.js?v=1" defer></script>
 </body>
 </html>
