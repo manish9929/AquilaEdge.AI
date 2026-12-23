@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=4">
+<link rel="stylesheet" href="/assets/css/style.css?v=5">
 <script src="/assets/js/theme.js"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Service","name":"Data annotation and labeling","serviceType":"Data annotation","provider":{"@type":"Organization","name":"AVLOKTRA","url":"https://aquilaedge.ai/"},"areaServed":"Worldwide","description":"Image and video annotation for computer vision and AI models, with multi-stage QA."}
@@ -53,7 +53,7 @@
 </div></nav>
 
 <main id="main">
-<header class="hero"><div class="wrap">
+<header class="hero solo"><div class="wrap">
 <div>
 <span class="eyebrow">Data annotation services</span>
 <h1><span class="w" style="animation-delay:.1s">Training</span> <span class="w" style="animation-delay:.2s">data,</span> <span class="w rotwrap" style="animation-delay:.4s"><span class="rot" id="rot" data-words="labeled right|QA-checked|delivered on time|ready to train">labeled right</span></span><span class="w" style="animation-delay:.6s">.</span></h1>
@@ -65,14 +65,6 @@
 </ul>
 <div class="cta"><a class="btn pri" href="#contact">Get a free sample batch</a><a class="btn sec" href="#types">See annotation types</a></div>
 </div>
-<div class="feed shots" aria-label="Interactive annotation workflow preview on synthetic data">
-<header><b><span class="live"></span>Annotation studio</b><span>Sample workflow</span></header>
-<div class="frames">
-<canvas data-ann="hero" width="1280" height="960" aria-label="Synthetic annotation demo cycling between instance segmentation, polygons with attributes, and video object tracking"></canvas>
-<figcaption data-ann-cap>Instance masks · synthetic sorting scene · QA pass</figcaption>
-</div>
-<div class="dots" role="tablist" aria-label="Annotation sample modes"><button type="button" role="tab" aria-selected="true" aria-label="Show segmentation sample" class="on"></button><button type="button" role="tab" aria-selected="false" aria-label="Show polygon and attributes sample"></button><button type="button" role="tab" aria-selected="false" aria-label="Show video tracking sample"></button></div>
-</div>
 </div></header>
 
 <div class="wrap">
@@ -83,18 +75,6 @@
 <div class="stat rv"><b>NDA</b><span>signed before any data is shared</span></div>
 </div>
 </div>
-
-<section id="work"><div class="wrap">
-<span class="eyebrow rv">Sample deliverables</span>
-<h2 class="rv">How your labels are built and checked</h2>
-<p class="lead rv">Client project datasets stay strictly confidential under NDA. Below are synthetic samples showing the exact label structure, attributes and QA checks we deliver (private domain-matched samples available on request).</p>
-<div class="work">
-<figure class="shot wide rv"><div class="shot-cv"><canvas data-ann="studio" width="1280" height="540" aria-label="Synthetic annotation studio view with polygon labels on the left and QA checklist on the right"></canvas></div><figcaption><b>Annotation &amp; QA studio</b>Every object is outlined to written guidelines, reviewed in a second QA pass, and exported to COCO JSON, YOLO or PNG masks.</figcaption></figure>
-<figure class="shot rv"><div class="shot-cv"><canvas data-ann="poly" width="1280" height="960" aria-label="Synthetic polygon outline with structured object attributes"></canvas></div><figcaption><b>Polygons + attributes</b>Tight vertex outlines paired with material, condition, defect and occlusion tags on every object.</figcaption></figure>
-<figure class="shot rv"><div class="shot-cv"><canvas data-ann="mask" width="1280" height="960" aria-label="Synthetic multi-object instance segmentation scene"></canvas></div><figcaption><b>Dense instance masks</b>Separate pixel masks and class IDs for cluttered or overlapping scenes.</figcaption></figure>
-<figure class="shot rv"><div class="shot-cv"><canvas data-ann="track" width="1280" height="960" aria-label="Synthetic video frame tracking with bounding boxes and persistent IDs"></canvas></div><figcaption><b>Video object tracking</b>Consistent bounding boxes and object IDs across continuous video frames.</figcaption></figure>
-</div>
-</div></section>
 
 <section class="alt" id="types"><div class="wrap">
 <span class="eyebrow rv">Annotation types</span>
@@ -256,6 +236,5 @@
 
 <script src="/assets/js/fx.js?v=2" defer></script>
 <script src="/assets/js/main.js?v=2" defer></script>
-<script src="/assets/js/annotate.js?v=1" defer></script>
 </body>
 </html>

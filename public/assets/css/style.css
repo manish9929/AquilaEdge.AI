@@ -140,6 +140,8 @@ html.intro-lock,html.intro-lock body{overflow:hidden;height:100%}
 /* hero */
 .hero{padding:clamp(2rem,4vh,3rem) 0 clamp(2.25rem,4.5vh,3.25rem)}
 .hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(2rem,4.5vw,5rem);align-items:center}
+.hero.solo{padding-bottom:clamp(3.25rem,6vw,4.5rem)}
+.hero.solo .wrap{grid-template-columns:1fr}
 .hero .feed{width:100%;max-width:42rem;justify-self:end}
 .hero .feed.shots{max-width:44rem}
 .hero h1{font-size:clamp(2.75rem,4.6vw,5rem);line-height:1.02;letter-spacing:-.04em}
