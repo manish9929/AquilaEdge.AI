@@ -1,6 +1,6 @@
-# AquilaEdge AI website
+# AVLOKTRA website
 
-Static marketing site for AquilaEdge AI: automated visual inspection, counting and data annotation services. Plain HTML, CSS and JavaScript, with no build step.
+Static marketing site for AVLOKTRA: automated visual inspection, counting and data annotation services. Plain HTML, CSS and JavaScript, with no build step.
 
 ## Structure
 
@@ -13,8 +13,7 @@ public/                 deployable site root
   assets/js/main.js        nav, reveal, tabs, contact form (WhatsApp / email)
   assets/js/hero-feed.js   hero inspection camera animation
   assets/js/scenes.js      use-case tab animations
-  assets/js/annotate.js    labeling tool demo animation
-  favicon.svg, site.webmanifest, robots.txt, sitemap.xml
+  favicon.png, site.webmanifest, robots.txt, sitemap.xml
 netlify.toml            Netlify config
 vercel.json             Vercel config
 Dockerfile, nginx.conf  self-hosting on any VPS
@@ -41,11 +40,11 @@ Then open http://localhost:3000.
 **VPS / Docker:**
 
 ```
-docker build -t aquilaedge-web .
-docker run -d -p 80:80 --name aquilaedge-web aquilaedge-web
+docker build -t avloktra-web .
+docker run -d -p 80:80 --name avloktra-web avloktra-web
 ```
 
 ## Before going live
 
-- Replace `https://aquilaedge.ai` with your real domain in both HTML files (`canonical`, `og:url`, JSON-LD), `robots.txt` and `sitemap.xml`.
+- Replace `https://avloktra.vercel.app` with your custom domain in both HTML files (`canonical`, `og:url`, JSON-LD), `robots.txt` and `sitemap.xml`.
 - The WhatsApp number and contact email are set at the top of `public/assets/js/main.js`.
