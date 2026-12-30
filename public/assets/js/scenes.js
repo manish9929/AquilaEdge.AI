@@ -114,136 +114,131 @@
     g.font = MONO; g.fillStyle = '#F8FAFC'; g.fillText(txt, 38, 27);
   }
 
-  /* Realistic 3D modular slat-top conveyor matching reference (taupe hinged slats, green UHMW rails, star knobs, blue drive motor) */
-  function realConveyor(x0, x1, halfW, t, speed) {
+  /* Realistic 3D modular slat-top conveyor split into Back + Front layers for true depth clipping */
+  function conveyorBack(x0, x1, halfW, t, speed) {
     /* floor contact shadow */
     var s0 = iso(x0 + .1, -halfW - .2, 0), s1 = iso(x1 - .1, -halfW - .2, 0), s2 = iso(x1 - .1, halfW + .3, 0), s3 = iso(x0 + .1, halfW + .3, 0);
     poly([s0, s1, s2, s3], P.shadow);
 
-    /* stainless steel center pedestals + dark tripod base feet */
-    [2.1, 8.6].forEach(function (px) {
+    /* stainless steel pedestals + visible tripod base feet under front & rear ends */
+    [1.8, 9.0].forEach(function (px) {
       if (px < x0 || px > x1) return;
-      box3D(px - .14, -.65, 0, px + .14, .65, .09, '#1E293B', '#0F172A', '#090D16');
-      box3D(px - .12, -.12, .09, px + .12, .12, .62, '#E2E8F0', '#94A3B8', '#64748B');
+      box3D(px - .16, -.85, 0, px + .16, .85, .10, '#334155', '#1E293B', '#0F172A');
+      box3D(px - .13, -.13, .10, px + .13, .13, .72, '#E2E8F0', '#94A3B8', '#64748B');
     });
 
-    /* back-side adjuster brackets + star knobs (drawn behind belt) */
+    /* far-side adjuster brackets + solid matte-charcoal star knobs */
     [2.1, 8.6].forEach(function (kx) {
       if (kx < x0 || kx > x1) return;
-      box3D(kx - .12, -halfW - .34, .48, kx + .12, -halfW - .14, 1.24, '#1E293B', '#0F172A', '#090D16');
-      var rod = iso(kx, -halfW - .58, 1.1), rodIn = iso(kx, -halfW - .14, 1.1);
-      g.strokeStyle = '#1E293B'; g.lineWidth = 3; ln(rod[0], rod[1], rodIn[0], rodIn[1]);
-      var kn = iso(kx, -halfW - .24, 1.38);
-      g.fillStyle = '#0F172A'; g.beginPath(); g.arc(kn[0], kn[1], 5.5, 0, 6.3); g.fill();
-      g.strokeStyle = '#475569'; g.lineWidth = 1; g.stroke();
+      box3D(kx - .12, -halfW - .34, .58, kx + .12, -halfW - .14, 1.28, '#475569', '#334155', '#1E293B');
+      var rod = iso(kx, -halfW - .58, 1.14), rodIn = iso(kx, -halfW - .14, 1.14);
+      g.strokeStyle = '#334155'; g.lineWidth = 3.2; ln(rod[0], rod[1], rodIn[0], rodIn[1]);
+      box3D(kx - .13, -halfW - .35, 1.28, kx + .13, -halfW - .13, 1.44, '#334155', '#1E293B', '#0F172A', '#64748B', .8);
     });
 
-    /* aluminum frame bed + front drive roller housing */
-    box3D(x0, -halfW - .06, .56, x1, halfW + .06, .82, '#CBD5E1', '#94A3B8', '#64748B');
+    /* aluminum frame bed (raised slightly higher so pedestals are visible underneath) */
+    box3D(x0, -halfW - .06, .68, x1, halfW + .06, .92, '#CBD5E1', '#94A3B8', '#64748B');
 
     /* side-mounted aluminum gearbox + blue electric motor at front drive end */
-    box3D(x1 - .82, halfW + .06, .48, x1 - .14, halfW + .46, .92, '#CBD5E1', '#94A3B8', '#64748B');
-    box3D(x1 - .74, halfW + .12, .06, x1 - .22, halfW + .48, .48, '#2563EB', '#1D4ED8', '#1E3A8A');
+    box3D(x1 - .82, halfW + .06, .58, x1 - .14, halfW + .48, 1.02, '#CBD5E1', '#94A3B8', '#64748B');
+    box3D(x1 - .74, halfW + .12, .14, x1 - .22, halfW + .50, .58, '#2563EB', '#1D4ED8', '#1E3A8A');
 
-    /* warm grey-taupe modular slat-top belt + curved front roller slats */
-    box3D(x0 + .06, -halfW + .04, .82, x1 - .06, halfW - .04, .93, '#A69C95', '#877E77', '#6E665F');
+    /* warm grey-taupe modular slat-top belt */
+    box3D(x0 + .06, -halfW + .04, .92, x1 - .06, halfW - .04, 1.03, '#A69C95', '#877E77', '#6E665F');
+
+    /* far-side aluminum C-channel + green UHMW guide rail */
     var edgeC = HOVER ? P.sky : null;
-    /* far-side green UHMW guide rail + outer silver aluminum C-channel */
-    box3D(x0, -halfW - .14, .84, x1, -halfW - .05, 1.18, '#E2E8F0', '#94A3B8', '#64748B', edgeC, 1);
-    box3D(x0, -halfW - .05, .84, x1, -halfW + .04, 1.18, '#10B981', '#059669', '#047857');
+    box3D(x0, -halfW - .14, .94, x1, -halfW - .05, 1.26, '#E2E8F0', '#94A3B8', '#64748B', edgeC, 1);
+    box3D(x0, -halfW - .05, .94, x1, -halfW + .04, 1.26, '#10B981', '#059669', '#047857');
 
     /* moving modular slats + alternating center hinge knuckles */
     var span = x1 - x0 - .22, slats = 26;
     for (var s = 0; s < slats; s++) {
       var u = (s * (span / slats) + (t / 1000) * speed) % span;
       var sx = x0 + .12 + u;
-      var e = iso(sx, -halfW + .06, .94), f = iso(sx, halfW - .06, .94);
+      var e = iso(sx, -halfW + .06, 1.04), f = iso(sx, halfW - .06, 1.04);
       g.strokeStyle = 'rgba(42,35,30,.52)'; g.lineWidth = 1.2;
       ln(e[0], e[1], f[0], f[1]);
-      /* center hinge tab */
-      var h0 = iso(sx, -0.09, .94), h1 = iso(sx + (span / slats) * .55, 0.09, .94);
+      var h0 = iso(sx, -0.09, 1.04), h1 = iso(sx + (span / slats) * .55, 0.09, 1.04);
       g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 1.4;
       ln(h0[0], h0[1], h1[0], h1[1]);
     }
     /* front roller end slats wrapping downward */
     for (var r = 0; r < 3; r++) {
-      var rz = .86 - r * .13;
+      var rz = .96 - r * .11;
       var re = iso(x1 - .05, -halfW + .06, rz), rf = iso(x1 - .05, halfW - .06, rz);
       g.strokeStyle = 'rgba(30,25,22,.6)'; g.lineWidth = 1.5;
       ln(re[0], re[1], rf[0], rf[1]);
     }
+  }
 
-    /* near-side green UHMW guide rail + outer silver aluminum C-channel */
-    box3D(x0, halfW - .04, .84, x1, halfW + .05, 1.18, '#10B981', '#059669', '#047857');
-    box3D(x0, halfW + .05, .84, x1, halfW + .14, 1.18, '#E2E8F0', '#94A3B8', '#64748B', edgeC, 1);
+  function conveyorFront(x0, x1, halfW) {
+    var edgeC = HOVER ? P.sky : null;
+    /* near-side green UHMW guide rail + outer silver aluminum C-channel (drawn over belt items) */
+    box3D(x0, halfW - .04, .94, x1, halfW + .05, 1.26, '#10B981', '#059669', '#047857');
+    box3D(x0, halfW + .05, .94, x1, halfW + .14, 1.26, '#E2E8F0', '#94A3B8', '#64748B', edgeC, 1);
 
-    /* near-side adjuster brackets + crossbars + star knobs */
+    /* near-side adjuster brackets + crossbars + solid matte-charcoal star knobs */
     [2.1, 8.6].forEach(function (kx) {
       if (kx < x0 || kx > x1) return;
-      box3D(kx - .12, halfW + .14, .48, kx + .12, halfW + .34, 1.24, '#1E293B', '#0F172A', '#090D16');
-      var rod = iso(kx, halfW + .14, 1.1), rodOut = iso(kx, halfW + .62, 1.1);
-      g.strokeStyle = '#1E293B'; g.lineWidth = 3; ln(rod[0], rod[1], rodOut[0], rodOut[1]);
-      var kn = iso(kx, halfW + .24, 1.38);
-      g.fillStyle = '#0F172A'; g.beginPath(); g.arc(kn[0], kn[1], 5.5, 0, 6.3); g.fill();
-      g.strokeStyle = '#475569'; g.lineWidth = 1; g.stroke();
+      box3D(kx - .12, halfW + .14, .58, kx + .12, halfW + .34, 1.28, '#475569', '#334155', '#1E293B');
+      var rod = iso(kx, halfW + .14, 1.14), rodOut = iso(kx, halfW + .62, 1.14);
+      g.strokeStyle = '#334155'; g.lineWidth = 3.2; ln(rod[0], rod[1], rodOut[0], rodOut[1]);
+      box3D(kx - .13, halfW + .13, 1.28, kx + .13, halfW + .35, 1.44, '#334155', '#1E293B', '#0F172A', '#64748B', .8);
     });
   }
 
-  /* Realistic cantilevered smart vision camera (T-slot post, yellow housing, red stripe, flared black ring-light) */
-  function realGantry(cx, halfSpan, zoneX0, zoneX1, zoneY, col, flash, floorZ) {
-    var fz = floorZ || .93;
-    /* 80/20 T-slot extruded aluminum vertical mast on far side + floor base plate */
+  /* Cantilevered 80/20 T-slot mast (drawn behind conveyor) */
+  function mastBack(cx, halfSpan) {
     var postY = -halfSpan - .18;
     box3D(cx - .28, postY - .26, 0, cx + .28, postY + .26, .08, '#475569', '#334155', '#1E293B');
     box3D(cx - .18, postY - .16, .08, cx + .18, postY + .16, 4.35, '#CBD5E1', '#94A3B8', '#64748B');
-    /* vertical T-slot extrusion groove lines */
     var gr0 = iso(cx + .04, postY + .17, .12), gr1 = iso(cx + .04, postY + .17, 4.3);
     g.strokeStyle = 'rgba(15,23,42,.38)'; g.lineWidth = 1.4; ln(gr0[0], gr0[1], gr1[0], gr1[1]);
+    /* dual M12 cables cleanly hugging the front face of mast + Velcro strap */
+    var cStart = iso(cx, -.4, 3.44), cMid = iso(cx + .02, postY + .18, 3.3), cBot = iso(cx + .02, postY + .18, .2);
+    g.strokeStyle = '#0D9488'; g.lineWidth = 2.2;
+    g.beginPath(); g.moveTo(cStart[0], cStart[1]); g.quadraticCurveTo(cMid[0] + 6, cMid[1] - 10, cMid[0], cMid[1]); g.lineTo(cBot[0], cBot[1]); g.stroke();
+    g.strokeStyle = '#0F172A'; g.lineWidth = 2.2;
+    g.beginPath(); g.moveTo(cStart[0] - 3, cStart[1] + 2); g.quadraticCurveTo(cMid[0] + 3, cMid[1] - 8, cMid[0] - 3, cMid[1]); g.lineTo(cBot[0] - 3, cBot[1]); g.stroke();
+    box3D(cx - .2, postY - .18, 2.45, cx + .2, postY + .19, 2.65, '#1E293B', '#0F172A', '#020617');
+  }
 
-    /* steel pivot mounting bracket extending from mast over the conveyor */
-    box3D(cx - .12, postY + .14, 3.72, cx + .12, -.12, 3.92, '#CBD5E1', '#94A3B8', '#64748B');
-    box3D(cx - .14, -.16, 3.55, cx + .14, .12, 3.85, '#94A3B8', '#64748B', '#475569');
-
-    /* dual M12 cables (teal Ethernet + black power) strapped to mast */
-    var cStart = iso(cx, -.44, 3.44), cMid = iso(cx + .04, postY + .14, 3.25), cBot = iso(cx + .04, postY + .14, .2);
-    g.strokeStyle = '#0D9488'; g.lineWidth = 2.4;
-    g.beginPath(); g.moveTo(cStart[0], cStart[1]); g.quadraticCurveTo(cMid[0] + 6, cMid[1] - 12, cMid[0], cMid[1]); g.lineTo(cBot[0], cBot[1]); g.stroke();
-    g.strokeStyle = '#0F172A'; g.lineWidth = 2.4;
-    g.beginPath(); g.moveTo(cStart[0] - 2, cStart[1] + 2); g.quadraticCurveTo(cMid[0] + 3, cMid[1] - 10, cMid[0] - 3, cMid[1]); g.lineTo(cBot[0] - 3, cBot[1]); g.stroke();
-    /* Velcro cable strap on mast */
-    box3D(cx - .2, postY - .18, 2.55, cx + .2, postY + .2, 2.75, '#0F172A', '#090D16', '#020617');
-
-    /* smart camera: black top plate + yellow housing + thin red stripe + status LEDs */
-    box3D(cx - .38, -.42, 3.56, cx + .38, .42, 3.68, '#334155', '#1E293B', '#0F172A');
-    box3D(cx - .38, -.42, 3.24, cx + .38, .42, 3.56, '#FACC15', '#EAB308', '#CA8A04');
-    /* thin red accent stripe near bottom of yellow body */
-    var r0 = iso(cx - .38, .43, 3.28), r1 = iso(cx + .38, .43, 3.28), r2 = iso(cx + .38, -.42, 3.28);
-    g.strokeStyle = '#DC2626'; g.lineWidth = 2; ln(r0[0], r0[1], r1[0], r1[1]); ln(r1[0], r1[1], r2[0], r2[1]);
-    /* dark front indicator bar + status LED */
-    box3D(cx + .37, -.26, 3.31, cx + .4, .26, 3.52, '#1E293B', '#0F172A', '#090D16');
-    var led = iso(cx + .41, 0, 3.42);
-    g.fillStyle = col; g.beginPath(); g.arc(led[0], led[1], 2.8, 0, 6.3); g.fill();
-
-    /* flared matte-black finned ring-light shroud + clear LED diffuser window */
-    box3D(cx - .44, -.48, 2.9, cx + .44, .48, 3.24, '#334155', '#1E293B', '#0F172A');
-    /* vertical cooling ribs on black shroud */
-    g.strokeStyle = 'rgba(148,163,184,.28)'; g.lineWidth = 1.2;
-    [-.26, -.08, .1, .28].forEach(function (rx) {
-      var f0 = iso(cx + rx, .49, 2.94), f1 = iso(cx + rx, .49, 3.2);
-      ln(f0[0], f0[1], f1[0], f1[1]);
-    });
-    /* clear/frosted acrylic ring-light diffuser bottom */
-    box3D(cx - .42, -.46, 2.8, cx + .42, .46, 2.9, '#E2E8F0', '#CBD5E1', '#94A3B8');
-
-    var lens = iso(cx, 0, 2.78);
-    /* volumetric scan beam down to belt */
+  /* Overhead smart camera head + symmetrical scan cone (drawn bottom-to-top so layers never overlap backwards) */
+  function camHead(cx, halfSpan, zoneX0, zoneX1, zoneY, col, flash, floorZ) {
+    var fz = floorZ || 1.03, postY = -halfSpan - .18;
     var z0 = iso(zoneX0, -zoneY, fz), z1 = iso(zoneX1, -zoneY, fz);
     var z2 = iso(zoneX1, zoneY, fz), z3 = iso(zoneX0, zoneY, fz);
-    var bm = g.createLinearGradient(lens[0], lens[1], (z0[0] + z2[0]) / 2, (z0[1] + z2[1]) / 2);
-    bm.addColorStop(0, col === P.bad ? 'rgba(251,113,133,.34)' : (col === P.ok ? 'rgba(52,211,153,.32)' : 'rgba(255,255,255,.26)'));
-    bm.addColorStop(1, 'rgba(56,189,248,.04)');
-    poly([lens, z3, z2, z1], bm);
-    poly([z0, z1, z2, z3], flash > 0 ? (col === P.bad ? 'rgba(251,113,133,.20)' : 'rgba(52,211,153,.18)') : 'rgba(56,189,248,.10)', col, 1.3);
+    var d0 = iso(cx - .35, -.38, 2.86), d1 = iso(cx + .35, -.38, 2.86), d2 = iso(cx + .35, .38, 2.86), d3 = iso(cx - .35, .38, 2.86);
+
+    /* symmetrical volumetric light frustum */
+    var bm = g.createLinearGradient(d2[0], d2[1], (z0[0] + z2[0]) / 2, (z0[1] + z2[1]) / 2);
+    bm.addColorStop(0, col === P.bad ? 'rgba(251,113,133,.30)' : (col === P.ok ? 'rgba(52,211,153,.28)' : 'rgba(255,255,255,.22)'));
+    bm.addColorStop(1, 'rgba(56,189,248,.03)');
+    poly([d3, d2, z2, z3], bm);
+    poly([d1, d2, z2, z1], bm);
+    poly([z0, z1, z2, z3], flash > 0 ? (col === P.bad ? 'rgba(251,113,133,.18)' : 'rgba(52,211,153,.16)') : 'rgba(56,189,248,.08)', col, 1.3);
+
+    /* 1. bottom frosted clear acrylic ring-light diffuser (inset so only thin glowing rim peeks out below shroud) */
+    box3D(cx - .35, -.38, 2.86, cx + .35, .38, 2.94, '#F1F5F9', '#E2E8F0', '#CBD5E1');
+    /* 2. flared matte-black finned ring-light shroud */
+    box3D(cx - .40, -.44, 2.94, cx + .40, .44, 3.26, '#334155', '#1E293B', '#0F172A');
+    g.strokeStyle = 'rgba(148,163,184,.3)'; g.lineWidth = 1.2;
+    [-.24, -.08, .08, .24].forEach(function (rx) {
+      var f0 = iso(cx + rx, .45, 2.98), f1 = iso(cx + rx, .45, 3.22);
+      ln(f0[0], f0[1], f1[0], f1[1]);
+    });
+    /* 3. yellow anodized smart camera body + thin red stripe + status LEDs */
+    box3D(cx - .36, -.38, 3.26, cx + .36, .38, 3.58, '#FACC15', '#EAB308', '#CA8A04');
+    var r0 = iso(cx - .36, .39, 3.30), r1 = iso(cx + .36, .39, 3.30), r2 = iso(cx + .36, -.38, 3.30);
+    g.strokeStyle = '#DC2626'; g.lineWidth = 2; ln(r0[0], r0[1], r1[0], r1[1]); ln(r1[0], r1[1], r2[0], r2[1]);
+    box3D(cx + .35, -.24, 3.33, cx + .38, .24, 3.54, '#1E293B', '#0F172A', '#090D16');
+    var led = iso(cx + .39, 0, 3.44);
+    g.fillStyle = col; g.beginPath(); g.arc(led[0], led[1], 2.6, 0, 6.3); g.fill();
+    /* 4. black top mounting cap + steel pivot L-bracket back to T-slot mast */
+    box3D(cx - .36, -.38, 3.58, cx + .36, .38, 3.68, '#334155', '#1E293B', '#0F172A');
+    box3D(cx - .13, -.14, 3.68, cx + .13, .14, 3.92, '#94A3B8', '#64748B', '#475569');
+    box3D(cx - .12, postY + .14, 3.74, cx + .12, -.12, 3.94, '#CBD5E1', '#94A3B8', '#64748B');
   }
 
   /* Dark high-contrast live monitor card (looks like a real industrial HMI screen) */
@@ -286,46 +281,54 @@
     draw: function (t) {
       var m = this; pal();
       studioFloor();
-      realConveyor(0.2, 10.6, 1.15, t, 1.45);
+      var mCol = m.flash > 0 ? (m.mood === 'bad' ? P.bad : P.ok) : P.sky;
+      mastBack(5.0, 1.55);
+      conveyorBack(0.2, 10.6, 1.15, t, 1.45);
 
       /* reject steel chute + pneumatic diverter cylinder */
-      box3D(6.4, 1.15, 0.55, 8.2, 2.75, 0.78, '#334155', '#1E293B', '#0F172A', P.bad, 1);
-      box3D(6.8, -1.65, 0.85, 7.6, -1.12, 1.25, '#475569', '#334155', '#1E293B');
-      /* animated pusher rod */
-      box3D(7.05, -1.12, 0.96, 7.35, -1.12 + m.push * 1.25, 1.14, '#CBD5E1', '#94A3B8', '#64748B');
+      box3D(6.4, 1.28, 0.55, 8.2, 2.75, 0.78, '#334155', '#1E293B', '#0F172A', P.bad, 1);
+      box3D(6.8, -1.65, 0.95, 7.6, -1.18, 1.35, '#475569', '#334155', '#1E293B');
+      box3D(7.05, -1.18, 1.06, 7.35, -1.18 + m.push * 1.25, 1.24, '#CBD5E1', '#94A3B8', '#64748B');
 
-      var mCol = m.flash > 0 ? (m.mood === 'bad' ? P.bad : P.ok) : P.sky;
-      realGantry(5.0, 1.55, 4.1, 5.9, 1.05, mCol, m.flash);
-
-      var focus = null, best = 1e9;
+      var focus = null, best = 1e9, rejected = [];
       m.parts.slice().sort(function (a, b) { return a.x - b.x; }).forEach(function (p) {
-        var wy = p.ft > 0 ? Math.min(1.9, p.ft * 2.4) : 0;
-        var drop = p.ft > .45 ? (p.ft - .45) * .6 : 0;
-        var wx = p.x, z0 = 0.93 - drop;
+        if (p.ft > .1) { rejected.push(p); return; }
+        var wx = p.x, z0 = 1.04;
         if (wx < 0.25 || wx > 10.4) return;
-
-        /* machined aluminum part with center dark bore + corner bolts */
-        box3D(wx - .38, wy - .38, z0, wx + .38, wy + .38, z0 + .56,
-          '#CBD5E1', '#94A3B8', '#64748B');
-        var ctr = iso(wx, wy, z0 + .57);
+        box3D(wx - .38, -.38, z0, wx + .38, .38, z0 + .56, '#CBD5E1', '#94A3B8', '#64748B');
+        var ctr = iso(wx, 0, z0 + .57);
         g.fillStyle = '#0F172A'; g.beginPath(); g.ellipse(ctr[0], ctr[1], 7, 4, 0, 0, 6.3); g.fill();
         g.strokeStyle = '#E2E8F0'; g.lineWidth = 1; g.stroke();
         if (p.bad) {
-          var c0 = iso(wx - .2, wy - .15, z0 + .57), c1 = iso(wx + .16, wy + .08, z0 + .57), c2 = iso(wx - .04, wy + .25, z0 + .57);
+          var c0 = iso(wx - .2, -.15, z0 + .57), c1 = iso(wx + .16, .08, z0 + .57), c2 = iso(wx - .04, .25, z0 + .57);
           g.strokeStyle = '#E11D48'; g.lineWidth = 2.2;
           g.beginPath(); g.moveTo(c0[0], c0[1]); g.lineTo(c1[0], c1[1]); g.lineTo(c2[0], c2[1]); g.stroke();
         }
-        if (!p.ft && Math.abs(wx - 5.0) < 2.2) {
+        if (Math.abs(wx - 5.0) < 2.2) {
           var d = Math.abs(wx - 5.0);
           if (d < best) { best = d; focus = p; }
         }
-        if (wx > 3.6 && wx < 6.5 && !p.ft) {
+        if (wx > 3.6 && wx < 6.5) {
           var col = !p.done ? P.sky : (p.bad ? P.bad : P.ok);
-          wireBox3D(wx - .46, wy - .46, z0 - .02, wx + .46, wy + .46, z0 + .66, col, 1.7);
-          var tp = iso(wx - .4, wy - .4, z0 + .78);
+          wireBox3D(wx - .46, -.46, z0 - .02, wx + .46, .46, z0 + .66, col, 1.7);
+          var tp = iso(wx - .4, -.4, z0 + .78);
           tagUp(tp[0] - 20, tp[1], !p.done ? 'SCANNING' : (p.bad ? 'DEFECT' : 'OK 99%'), col, P.onTag);
         }
       });
+
+      conveyorFront(0.2, 10.6, 1.15);
+
+      /* rejected parts sliding onto front chute drawn over near rail */
+      rejected.forEach(function (p) {
+        var wy = Math.min(1.95, p.ft * 2.4), drop = p.ft > .4 ? (p.ft - .4) * .45 : 0;
+        var wx = p.x, z0 = 1.04 - drop;
+        box3D(wx - .38, wy - .38, z0, wx + .38, wy + .38, z0 + .56, '#CBD5E1', '#94A3B8', '#64748B', P.bad, 1);
+        var c0 = iso(wx - .2, wy - .15, z0 + .57), c1 = iso(wx + .16, wy + .08, z0 + .57), c2 = iso(wx - .04, wy + .25, z0 + .57);
+        g.strokeStyle = '#E11D48'; g.lineWidth = 2.2;
+        g.beginPath(); g.moveTo(c0[0], c0[1]); g.lineTo(c1[0], c1[1]); g.lineTo(c2[0], c2[1]); g.stroke();
+      });
+
+      camHead(5.0, 1.55, 4.1, 5.9, 1.05, mCol, m.flash, 1.04);
 
       hmiMonitor('PASSED', pad(m.ok, 4), P.ok, 'REJECTED', pad(m.bad, 4), P.bad);
       if (focus) {
@@ -388,7 +391,7 @@
       var z0 = iso(6.6, -1.1, .02), z1 = iso(9.0, -1.1, .02), z2 = iso(9.0, 1.1, .02), z3 = iso(6.6, 1.1, .02);
       poly([z0, z1, z2, z3], 'rgba(225,29,72,.18)', P.bad, 1.6);
 
-      realGantry(5.2, 1.55, 4.3, 6.1, 1.15, gl > 0 ? P.bad : P.sky, gl, .02);
+      mastBack(5.2, 1.55);
 
       var focus = null;
       m.ps.slice().sort(function (a, b) { return (a.b ? 1 : 0) - (b.b ? 1 : 0); }).forEach(function (p) {
@@ -435,6 +438,8 @@
         }
       });
 
+      camHead(5.2, 1.55, 4.3, 6.1, 1.15, gl > 0 ? P.bad : P.sky, gl, .02);
+
       hmiMonitor('WORKERS', pad(m.seen, 4), '#F8FAFC', 'ALERTS', pad(m.viol, 4), m.viol ? P.bad : P.ok);
       if (focus) {
         var colF = (!focus.h || focus.z) ? P.bad : P.ok;
@@ -470,10 +475,6 @@
     ln(cx, cy - r * .75, cx + 2, cy - r * 1.25);
     g.fillStyle = '#4ADE80';
     g.beginPath(); g.ellipse(cx + 5, cy - r * 1.1, r * .32, r * .16, -.35, 0, 6.3); g.fill();
-    if (counted) {
-      g.strokeStyle = P.ok; g.lineWidth = 1.6;
-      g.beginPath(); g.arc(cx, cy, r + 2, 0, 6.3); g.stroke();
-    }
   }
 
   var count = {
@@ -495,25 +496,28 @@
     draw: function (t) {
       var m = this; pal();
       studioFloor();
-      realConveyor(0.2, 10.6, 1.2, t, 1.25, '#253042');
-      realGantry(5.15, 1.6, 4.35, 5.95, 1.12, m.flash > 0 ? P.ok : P.sky, m.flash);
+      mastBack(5.15, 1.6);
+      conveyorBack(0.2, 10.6, 1.2, t, 1.25);
 
       /* optical count laser across conveyor */
-      var cL = iso(5.15, -1.16, .94), cR = iso(5.15, 1.16, .94);
+      var cL = iso(5.15, -1.16, 1.05), cR = iso(5.15, 1.16, 1.05);
       g.strokeStyle = m.flash > 0 ? P.ok : P.sky; g.lineWidth = 2.2;
       ln(cL[0], cL[1], cR[0], cR[1]);
 
       var inView = 0;
       m.ap.slice().sort(function (a, b) { return a.x - b.x; }).forEach(function (a) {
         if (a.x < 0.25 || a.x > 10.5) return;
-        var p = iso(a.x, a.y, 1.15);
+        var p = iso(a.x, a.y, 1.26);
         drawApple(p[0], p[1], 10.5, a.counted, a.tint);
         if (a.x > 4.2 && a.x < 6.1) {
           inView++;
           var col = a.counted ? P.ok : P.sky;
-          wireBox3D(a.x - .28, a.y - .28, .93, a.x + .28, a.y + .28, 1.56, col, 1.5);
+          wireBox3D(a.x - .28, a.y - .28, 1.04, a.x + .28, a.y + .28, 1.66, col, 1.5);
         }
       });
+
+      conveyorFront(0.2, 10.6, 1.2);
+      camHead(5.15, 1.6, 4.35, 5.95, 1.12, m.flash > 0 ? P.ok : P.sky, m.flash, 1.04);
 
       hmiMonitor('COUNTED', pad(m.total, 4), P.ok, 'IN ZONE', pad(inView, 2), P.sky);
       drawApple(56, 344, 11, true, 1);
