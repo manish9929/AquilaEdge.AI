@@ -52,10 +52,10 @@ section{padding:clamp(4.25rem,6.5vw,5.75rem) 0;position:relative}
 .bg-layer{position:absolute;inset:0;background:center center / cover no-repeat;opacity:0;transform:scale(1.01);transition:opacity 1.8s ease;will-change:transform,opacity}
 .bg-layer.on{opacity:1;animation:bgdrift 18s ease-in-out infinite alternate}
 @keyframes bgdrift{0%{transform:scale(1.01) translate3d(-.6%,-0.4%,0)}100%{transform:scale(1.06) translate3d(.8%,.6%,0)}}
-.earth-bg{display:none;position:fixed;left:50%;bottom:0;z-index:-2;pointer-events:none;width:max(122vw,960px);height:max(122vw,960px);transform:translate(-50%,82%) rotate(var(--earth-rot,0deg));will-change:transform}
+.earth-bg{display:none;position:fixed;left:50%;bottom:0;z-index:-2;pointer-events:none;width:max(122vw,960px);height:max(122vw,960px);transform:translate(-50%,78%) rotate(var(--earth-rot,0deg))}
 .earth-bg img{display:block;width:100%;height:100%;object-fit:contain;user-select:none}
 @media (max-width:760px),(orientation:portrait){
-  .earth-bg{width:max(185vw,720px);height:max(185vw,720px);transform:translate(-50%,82%) rotate(var(--earth-rot,0deg))}
+  .earth-bg{width:max(185vw,720px);height:max(185vw,720px);transform:translate(-50%,80%) rotate(var(--earth-rot,0deg))}
 }
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:var(--fxop)}
 .spot{display:none}
@@ -446,7 +446,7 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.625
 }
 [data-theme="light"] body{background:transparent}
 [data-theme="light"] body::before{background:var(--bg)}
-[data-theme="light"] body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#F7F6F2 0%,rgba(247,246,242,.92) 48%,rgba(247,246,242,.38) 78%,rgba(247,246,242,.12) 100%)}
+[data-theme="light"] body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#F7F6F2 0%,rgba(247,246,242,.88) 34%,rgba(247,246,242,.16) 54%,rgba(247,246,242,0) 70%)}
 [data-theme="light"] .lead{color:#27272A}
 [data-theme="light"] .bg-stage{display:none}
 [data-theme="light"] .earth-bg{display:block}

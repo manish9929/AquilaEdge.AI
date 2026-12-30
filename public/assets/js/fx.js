@@ -17,7 +17,7 @@
   document.body.insertBefore(stage, document.body.firstChild);
   var bgA = el('div', 'bg-layer on', stage), bgB = el('div', 'bg-layer', stage);
   var earthEl = el('div', 'earth-bg'); earthEl.setAttribute('aria-hidden', 'true');
-  earthEl.innerHTML = '<img src="/assets/img/bg/earth-light.webp?v=1" alt="">';
+  earthEl.innerHTML = '<img src="/assets/img/bg/earth-light.webp?v=3" alt="" decoding="async">';
   document.body.insertBefore(earthEl, stage.nextSibling);
   var activeLayer = bgA, backLayer = bgB, bgList = pickList(), bgIdx = 0, bx = 0, by = 0, erot = 0;
 
@@ -115,7 +115,7 @@
     bx += (tx - bx) * .06; by += (ty - by) * .06;
     stage.style.transform = 'translate3d(' + bx.toFixed(2) + 'px,' + by.toFixed(2) + 'px,0)';
     if (root.getAttribute('data-theme') === 'light') {
-      var targetRot = (window.scrollY || 0) * .035;
+      var targetRot = (window.scrollY || 0) * .012;
       erot += (targetRot - erot) * .1;
       earthEl.style.setProperty('--earth-rot', erot.toFixed(3) + 'deg');
     }
