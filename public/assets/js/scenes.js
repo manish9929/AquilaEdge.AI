@@ -248,8 +248,8 @@
       g.fillText('AVLOKTRA', 50, 32);
       g.fillStyle = '#94A3B8'; g.font = '600 7.5px "JetBrains Mono",monospace';
       g.fillText('JETSON EDGE AI', 50, 48);
-      g.fillStyle = '#22C55E'; g.beginPath(); g.arc(20, 62, 3.2, 0, 6.3); g.fill();
-      g.fillStyle = '#38BDF8'; g.beginPath(); g.arc(31, 62, 3.2, 0, 6.3); g.fill();
+      g.fillStyle = '#22C55E'; g.beginPath(); g.arc(20, 62, 2.4, 0, 6.3); g.fill();
+      g.fillStyle = '#38BDF8'; g.beginPath(); g.arc(29, 62, 2.4, 0, 6.3); g.fill();
       g.fillStyle = '#334155'; g.fillRect(52, 59, 34, 2.5); g.fillRect(52, 64, 34, 2.5);
       g.restore();
       /* conduit cable from top of AVLOKTRA enclosure up to camera plate */
@@ -269,50 +269,58 @@
     box3D(cx - .26, postY + .16, plateZ0, cx + .26, postY + .24, plateZ1, '#1E293B', '#0F172A', '#090D16');
     [[-.14, plateZ0 + .16], [.14, plateZ0 + .16], [-.14, plateZ1 - .16], [.14, plateZ1 - .16]].forEach(function (b) {
       var bp = iso(cx + b[0], postY + .26, b[1]);
-      g.fillStyle = '#E2E8F0'; g.beginPath(); g.arc(bp[0], bp[1], 2.4 * ZOOM, 0, 6.3); g.fill();
-      g.strokeStyle = '#475569'; g.lineWidth = .8; g.stroke();
+      g.fillStyle = '#E2E8F0'; g.beginPath(); g.arc(bp[0], bp[1], 1.05 * ZOOM, 0, 6.3); g.fill();
+      g.strokeStyle = '#475569'; g.lineWidth = .6; g.stroke();
     });
   }
 
-  /* Compact matte-black machine-vision camera with stepped C-mount lens & articulated ball-joint arm */
-  function camHead(cx, halfSpan, zoneX0, zoneX1, zoneY, col, flash, floorZ, topZ) {
-    var fz = floorZ || BELT_Z, tz = topZ || 5.15, postY = -halfSpan - .18;
+  /* Volumetric scan cone from C-mount lens down to belt (drawn before near-side mast/rails so it never overlaps the AVLOKTRA box) */
+  function camBeam(cx, zoneX0, zoneX1, zoneY, col, flash, floorZ, topZ) {
+    var fz = floorZ || BELT_Z, tz = topZ || 5.15;
     var camZ = tz - 1.05;
     var z0 = iso(zoneX0, -zoneY, fz), z1 = iso(zoneX1, -zoneY, fz);
     var z2 = iso(zoneX1, zoneY, fz), z3 = iso(zoneX0, zoneY, fz);
     var lensTip = iso(cx, 0, camZ - .48);
 
-    /* volumetric scan cone from C-mount lens down to belt */
     var bm = g.createLinearGradient(lensTip[0], lensTip[1], (z0[0] + z2[0]) / 2, (z0[1] + z2[1]) / 2);
-    bm.addColorStop(0, col === P.bad ? 'rgba(251,113,133,.32)' : (col === P.ok ? 'rgba(52,211,153,.30)' : 'rgba(56,189,248,.26)'));
-    bm.addColorStop(1, 'rgba(56,189,248,.03)');
+    bm.addColorStop(0, col === P.bad ? 'rgba(251,113,133,.28)' : (col === P.ok ? 'rgba(52,211,153,.26)' : 'rgba(56,189,248,.24)'));
+    bm.addColorStop(1, 'rgba(56,189,248,.02)');
     poly([lensTip, z3, z2, z1], bm);
     poly([lensTip, z0, z3], bm);
-    poly([z0, z1, z2, z3], flash > 0 ? (col === P.bad ? 'rgba(251,113,133,.16)' : 'rgba(52,211,153,.14)') : 'rgba(56,189,248,.07)');
+    poly([z0, z1, z2, z3], flash > 0 ? (col === P.bad ? 'rgba(251,113,133,.15)' : 'rgba(52,211,153,.13)') : 'rgba(56,189,248,.06)');
+  }
+
+  /* Compact matte-black machine-vision camera with stepped C-mount lens & articulated ball-joint arm */
+  function camHead(cx, halfSpan, col, topZ) {
+    var tz = topZ || 5.15, postY = -halfSpan - .18, camZ = tz - 1.05;
+    var fx = Math.cos(YAW) + Math.sin(YAW);
+    var lensTip = iso(cx, 0, camZ - .48);
 
     /* articulated 2-segment ball-joint arm from mast plate to camera rear */
     var jBase = iso(cx, postY + .24, tz - .72);
     var jMid = iso(cx, (postY + .24) * .54, tz - .56);
     var jCam = iso(cx, -.28, camZ + .22);
-    g.strokeStyle = '#334155'; g.lineWidth = 5.2 * ZOOM;
+    g.strokeStyle = '#334155'; g.lineWidth = 4.6 * ZOOM;
     ln(jBase[0], jBase[1], jMid[0], jMid[1]);
     ln(jMid[0], jMid[1], jCam[0], jCam[1]);
-    /* central circular locking knuckle joint */
-    g.fillStyle = '#0F172A'; g.beginPath(); g.arc(jMid[0], jMid[1], 6.5 * ZOOM, 0, 6.3); g.fill();
-    g.strokeStyle = '#64748B'; g.lineWidth = 1.2; g.stroke();
-    g.fillStyle = '#94A3B8'; g.beginPath(); g.arc(jMid[0], jMid[1], 2.2 * ZOOM, 0, 6.3); g.fill();
+    /* compact locking knuckle joint */
+    g.fillStyle = '#0F172A'; g.beginPath(); g.arc(jMid[0], jMid[1], 3.6 * ZOOM, 0, 6.3); g.fill();
+    g.strokeStyle = '#64748B'; g.lineWidth = 1; g.stroke();
+    g.fillStyle = '#94A3B8'; g.beginPath(); g.arc(jMid[0], jMid[1], 1.1 * ZOOM, 0, 6.3); g.fill();
 
     /* 1. stepped matte-black C-mount manual lens barrel (bottom-to-top) */
     box3D(cx - .16, -.16, camZ - .48, cx + .16, .16, camZ - .30, '#1E293B', '#0F172A', '#020617', '#475569', .8);
     box3D(cx - .19, -.19, camZ - .30, cx + .19, .19, camZ - .14, '#334155', '#1E293B', '#0F172A', '#475569', .8);
     box3D(cx - .15, -.15, camZ - .14, cx + .15, .15, camZ, '#1E293B', '#0F172A', '#020617');
-    /* optic lens glow ring */
-    g.fillStyle = col; g.globalAlpha = .75; g.beginPath(); g.arc(lensTip[0], lensTip[1], 3.2 * ZOOM, 0, 6.3); g.fill(); g.globalAlpha = 1;
+    /* subtle optic ring dot */
+    g.fillStyle = col; g.globalAlpha = .55; g.beginPath(); g.arc(lensTip[0], lensTip[1], 1.35 * ZOOM, 0, 6.3); g.fill(); g.globalAlpha = 1;
 
-    /* 2. compact matte-black cube camera body + silver top connector detail */
+    /* 2. compact matte-black cube camera body + crisp green & blue micro-LEDs */
     box3D(cx - .28, -.28, camZ, cx + .28, .28, camZ + .50, '#334155', '#1E293B', '#0F172A', '#475569', .9);
-    var led = iso(cx + .29, 0, camZ + .28);
-    g.fillStyle = col; g.beginPath(); g.arc(led[0], led[1], 2.3 * ZOOM, 0, 6.3); g.fill();
+    var ledX = fx >= 0 ? cx + .29 : cx - .29;
+    var ledG = iso(ledX, -.08, camZ + .34), ledB = iso(ledX, .08, camZ + .34);
+    g.fillStyle = '#22C55E'; g.beginPath(); g.arc(ledG[0], ledG[1], 1.0 * ZOOM, 0, 6.3); g.fill();
+    g.fillStyle = '#38BDF8'; g.beginPath(); g.arc(ledB[0], ledB[1], 1.0 * ZOOM, 0, 6.3); g.fill();
 
     /* 3. thick black GigE cable + strain-relief boot curving neatly behind camera to T-slot mast */
     var cTop = iso(cx, -.06, camZ + .50), cArc = iso(cx, postY * .52, camZ + .74), cMast = iso(cx, postY + .16, tz - .25);
@@ -459,6 +467,7 @@
         }
       });
 
+      camBeam(5.0, 4.1, 5.9, 1.05, mCol, m.flash, BELT_Z + .01, 6.15);
       if (fy >= 0) {
         drawRejectLip();
         conveyorRail(0.2, 10.6, 1.15, 1);
@@ -473,7 +482,7 @@
       drawEndLip();
       if (fx >= 0) drawEndBin();
 
-      camHead(5.0, 1.55, 4.1, 5.9, 1.05, mCol, m.flash, BELT_Z + .01, 6.15);
+      camHead(5.0, 1.55, mCol, 6.15);
       callouts.forEach(function (c) {
         g.strokeStyle = c.col; g.lineWidth = 1.2; ln(c.sx, c.sy, c.tx, c.ty);
         tag(c.x, c.y, c.txt, c.col, P.onTag);
@@ -580,8 +589,9 @@
         }
       });
 
+      camBeam(5.2, 4.3, 6.1, 1.15, gl > 0 ? P.bad : P.sky, gl, .02, 4.45);
       if (fy < 0) mastBack(5.2, 1.55, 4.45);
-      camHead(5.2, 1.55, 4.3, 6.1, 1.15, gl > 0 ? P.bad : P.sky, gl, .02, 4.45);
+      camHead(5.2, 1.55, gl > 0 ? P.bad : P.sky, 4.45);
       sTags.forEach(function (c) { tagUp(c.x, c.y, c.txt, c.col, P.onTag); });
 
       hmiMonitor('WORKERS', pad(m.seen, 4), '#F8FAFC', 'ALERTS', pad(m.viol, 4), m.viol ? P.bad : P.ok);
@@ -673,11 +683,12 @@
         if (a.x > 4.2 && a.x < 6.1) inView++;
       });
 
+      camBeam(5.15, 4.35, 5.95, 1.12, m.flash > 0 ? P.ok : P.sky, m.flash, BELT_Z + .01, 6.15);
       if (fy >= 0) conveyorRail(0.2, 10.6, 1.2, 1);
       else { conveyorRail(0.2, 10.6, 1.2, -1); mastBack(5.15, 1.6, 6.15); }
       box3D(10.56, -.86, 3.05, 10.98, .86, 3.24, '#94A3B8', '#64748B', '#475569');
       if (fx >= 0) drawHarvestBin();
-      camHead(5.15, 1.6, 4.35, 5.95, 1.12, m.flash > 0 ? P.ok : P.sky, m.flash, BELT_Z + .01, 6.15);
+      camHead(5.15, 1.6, m.flash > 0 ? P.ok : P.sky, 6.15);
 
       hmiMonitor('COUNTED', pad(m.total, 4), P.ok, 'IN ZONE', pad(inView, 2), P.sky);
       drawApple(52, 368, 10.5, 1);
