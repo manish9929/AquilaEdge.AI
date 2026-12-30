@@ -22,9 +22,9 @@ html{font-size:clamp(16px,.85vw,64px);scroll-behavior:smooth;scroll-padding-top:
 body{margin:0;background:transparent;
   color:var(--ink);font:400 1.0625rem/1.7 "Inter",system-ui,sans-serif;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
-  background:var(--bg) url("/assets/img/bg/bg-desktop.jpg?v=1") center center / cover no-repeat}
+  background:var(--bg) url("/assets/img/bg/bg-desktop.jpg?v=2") center center / cover no-repeat}
 @media (max-width:760px),(orientation:portrait){
-  body::before{background-image:url("/assets/img/bg/bg-mobile.jpg?v=1")}
+  body::before{background-image:url("/assets/img/bg/bg-mobile.jpg?v=2")}
 }
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:linear-gradient(180deg,rgba(10,10,11,.56) 0%,rgba(10,10,11,.44) 48%,rgba(10,10,11,.74) 100%)}

@@ -10,8 +10,8 @@
 
   /* dynamic responsive background stage: cycles & drifts horizontal images on desktop, vertical on mobile, with pointer/scroll parallax */
   var mqMob = matchMedia('(max-width:760px),(orientation:portrait)');
-  var DESK = ['/assets/img/bg/bg-desktop.jpg?v=1', '/assets/img/bg/bg-desktop-2.jpg?v=1'];
-  var MOB = ['/assets/img/bg/bg-mobile.jpg?v=1', '/assets/img/bg/bg-mobile-2.jpg?v=1', '/assets/img/bg/bg-mobile-3.jpg?v=1'];
+  var DESK = ['/assets/img/bg/bg-desktop.jpg?v=2', '/assets/img/bg/bg-desktop-2.jpg?v=2'];
+  var MOB = ['/assets/img/bg/bg-mobile.jpg?v=2', '/assets/img/bg/bg-mobile-2.jpg?v=2', '/assets/img/bg/bg-mobile-3.jpg?v=2'];
   var stage = el('div', 'bg-stage'); stage.setAttribute('aria-hidden', 'true');
   document.body.insertBefore(stage, document.body.firstChild);
   var bgA = el('div', 'bg-layer on', stage), bgB = el('div', 'bg-layer', stage);
