@@ -354,10 +354,12 @@
     g.fillStyle = P.monIn; g.fillRect(x + 8, y + 8, 112, sh - 16);
     g.strokeStyle = '#1E293B'; g.lineWidth = 1; g.strokeRect(x + 8.5, y + 8.5, 111, sh - 17);
 
-    g.font = MONO; g.fillStyle = '#94A3B8'; g.fillText(lbl1, 136, y + 26);
-    g.font = BIG; g.fillStyle = col1; g.fillText(val1, 136, y + 47);
-    g.font = MONO; g.fillStyle = '#94A3B8'; g.fillText(lbl2, 136, y + 70);
-    g.font = BIG; g.fillStyle = col2; g.fillText(val2, 136, y + 91);
+    var kx = x + 136; /* 154: 16px clean gap from live pane right edge (138) */
+    g.font = MONO; g.fillStyle = '#94A3B8'; g.fillText(lbl1, kx, y + 24);
+    g.font = BIG; g.fillStyle = col1; g.fillText(val1, kx, y + 46);
+    g.strokeStyle = '#1E293B'; g.lineWidth = 1; ln(kx, y + 57, x + w - 14, y + 57);
+    g.font = MONO; g.fillStyle = '#94A3B8'; g.fillText(lbl2, kx, y + 73);
+    g.font = BIG; g.fillStyle = col2; g.fillText(val2, kx, y + 95);
   }
 
   /* 1. Quality Inspection */
@@ -491,23 +493,25 @@
       });
 
       hmiMonitor('PASSED', pad(m.ok, 4), P.ok, 'REJECTED', pad(m.bad, 4), P.bad);
+      g.save(); g.textAlign = 'center';
       if (focus) {
         var colF = !focus.done ? P.sky : (focus.bad ? P.bad : P.ok);
-        var pg = g.createLinearGradient(50, 340, 102, 388);
+        var pg = g.createLinearGradient(58, 340, 110, 388);
         pg.addColorStop(0, '#E2E8F0'); pg.addColorStop(1, '#64748B');
-        g.fillStyle = pg; g.fillRect(50, 340, 48, 46);
-        g.fillStyle = '#0F172A'; g.beginPath(); g.arc(74, 363, 10, 0, 6.3); g.fill();
+        g.fillStyle = pg; g.fillRect(58, 340, 48, 46);
+        g.fillStyle = '#0F172A'; g.beginPath(); g.arc(82, 363, 10, 0, 6.3); g.fill();
         g.strokeStyle = '#E2E8F0'; g.lineWidth = 1.5; g.stroke();
         if (focus.bad) {
           g.strokeStyle = '#FB7185'; g.lineWidth = 2.4;
-          g.beginPath(); g.moveTo(80, 342); g.lineTo(88, 357); g.lineTo(78, 369); g.lineTo(90, 382); g.stroke();
+          g.beginPath(); g.moveTo(88, 342); g.lineTo(96, 357); g.lineTo(86, 369); g.lineTo(98, 382); g.stroke();
         }
-        g.strokeStyle = colF; g.lineWidth = 2; brk(40, 334, 68, 58, 10);
+        g.strokeStyle = colF; g.lineWidth = 2; brk(48, 334, 68, 58, 10);
         g.font = MONO; g.fillStyle = colF;
-        g.fillText(!focus.done ? 'ANALYSING' : (focus.bad ? 'CRACK FOUND' : 'PART OK'), 36, 412);
+        g.fillText(!focus.done ? 'ANALYSING' : (focus.bad ? 'CRACK FOUND' : 'PART OK'), 82, 412);
       } else {
-        g.font = MONO; g.fillStyle = '#64748B'; g.fillText('WAITING', 50, 382);
+        g.font = MONO; g.fillStyle = '#64748B'; g.fillText('WAITING', 82, 378);
       }
+      g.restore();
       headerCap('CAM-01  ·  LINE INSPECTION');
     }
   };
@@ -597,19 +601,21 @@
       sTags.forEach(function (c) { tagUp(c.x, c.y, c.txt, c.col, P.onTag); });
 
       hmiMonitor('WORKERS', pad(m.seen, 4), '#F8FAFC', 'ALERTS', pad(m.viol, 4), m.viol ? P.bad : P.ok);
+      g.save(); g.textAlign = 'center';
       if (focus) {
         var colF = (!focus.h || focus.z) ? P.bad : P.ok;
-        g.fillStyle = '#F97316'; g.fillRect(59, 368, 32, 27);
-        g.fillStyle = '#F8FAFC'; g.fillRect(59, 377, 32, 4);
-        g.fillStyle = '#E2B088'; g.beginPath(); g.arc(75, 356, 11, 0, 6.3); g.fill();
-        if (focus.h) { g.fillStyle = '#FACC15'; g.beginPath(); g.arc(75, 354, 12.5, Math.PI, 0); g.fill(); g.fillRect(61, 353, 28, 4); }
-        else { g.fillStyle = '#1E293B'; g.beginPath(); g.arc(75, 354, 11.2, Math.PI, 0); g.fill(); }
-        g.strokeStyle = colF; g.lineWidth = 2; brk(43, 336, 64, 62, 9);
+        g.fillStyle = '#F97316'; g.fillRect(66, 368, 32, 27);
+        g.fillStyle = '#F8FAFC'; g.fillRect(66, 377, 32, 4);
+        g.fillStyle = '#E2B088'; g.beginPath(); g.arc(82, 356, 11, 0, 6.3); g.fill();
+        if (focus.h) { g.fillStyle = '#FACC15'; g.beginPath(); g.arc(82, 354, 12.5, Math.PI, 0); g.fill(); g.fillRect(68, 353, 28, 4); }
+        else { g.fillStyle = '#1E293B'; g.beginPath(); g.arc(82, 354, 11.2, Math.PI, 0); g.fill(); }
+        g.strokeStyle = colF; g.lineWidth = 2; brk(50, 336, 64, 62, 9);
         g.font = MONO; g.fillStyle = colF;
-        g.fillText(!focus.h ? 'NO HELMET' : (focus.z ? 'ZONE BREACH' : 'PPE OK'), 40, 414);
+        g.fillText(!focus.h ? 'NO HELMET' : (focus.z ? 'ZONE BREACH' : 'PPE OK'), 82, 413);
       } else {
-        g.font = MONO; g.fillStyle = '#64748B'; g.fillText('MONITORING', 40, 382);
+        g.font = MONO; g.fillStyle = '#64748B'; g.fillText('MONITORING', 82, 378);
       }
+      g.restore();
       if (m.alert > 0) tag(W - 140, 44, '! ALERT SENT', P.bad, P.onTag);
       headerCap('CAM-02  ·  PPE & ZONE SAFETY');
     }
@@ -693,10 +699,12 @@
       camHead(5.15, 1.6, m.flash > 0 ? P.ok : P.sky, 6.85);
 
       hmiMonitor('COUNTED', pad(m.total, 4), P.ok, 'IN ZONE', pad(inView, 2), P.sky);
-      drawApple(52, 368, 10.5, 1);
-      drawApple(78, 354, 9.5, 2);
-      drawApple(100, 372, 10.5, 0);
-      g.font = MONO; g.fillStyle = P.ok; g.fillText('LIVE STREAM', 36, 412);
+      drawApple(56, 368, 10.5, 1);
+      drawApple(82, 354, 9.5, 2);
+      drawApple(106, 372, 10.5, 0);
+      g.save(); g.textAlign = 'center';
+      g.font = MONO; g.fillStyle = P.ok; g.fillText('LIVE STREAM', 82, 412);
+      g.restore();
       headerCap('CAM-03  ·  FRUIT LINE COUNT');
     }
   };
