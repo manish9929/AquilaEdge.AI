@@ -189,33 +189,58 @@
     });
   }
 
-  /* Realistic overhead industrial camera rig + volumetric light beam */
+  /* Realistic cantilevered smart vision camera (T-slot post, yellow housing, red stripe, flared black ring-light) */
   function realGantry(cx, halfSpan, zoneX0, zoneX1, zoneY, col, flash, floorZ) {
     var fz = floorZ || .93;
-    /* steel gantry legs + crossbar */
-    box3D(cx - .16, -halfSpan - .2, 0, cx + .16, -halfSpan, 3.85, P.railTop, P.railSide, P.railDark);
-    box3D(cx - .16, halfSpan, 0, cx + .16, halfSpan + .2, 3.85, P.railTop, P.railSide, P.railDark);
-    box3D(cx - .18, -halfSpan - .24, 3.85, cx + .18, halfSpan + .24, 4.18, P.railTop, P.railSide, P.railDark);
+    /* 80/20 T-slot extruded aluminum vertical mast on far side + floor base plate */
+    var postY = -halfSpan - .18;
+    box3D(cx - .28, postY - .26, 0, cx + .28, postY + .26, .08, '#475569', '#334155', '#1E293B');
+    box3D(cx - .18, postY - .16, .08, cx + .18, postY + .16, 4.35, '#CBD5E1', '#94A3B8', '#64748B');
+    /* vertical T-slot extrusion groove lines */
+    var gr0 = iso(cx + .04, postY + .17, .12), gr1 = iso(cx + .04, postY + .17, 4.3);
+    g.strokeStyle = 'rgba(15,23,42,.38)'; g.lineWidth = 1.4; ln(gr0[0], gr0[1], gr1[0], gr1[1]);
 
-    /* braided camera cable */
-    var cb0 = iso(cx - .2, -.35, 3.7), cb1 = iso(cx - .35, -halfSpan + .1, 3.9);
+    /* steel pivot mounting bracket extending from mast over the conveyor */
+    box3D(cx - .12, postY + .14, 3.72, cx + .12, -.12, 3.92, '#CBD5E1', '#94A3B8', '#64748B');
+    box3D(cx - .14, -.16, 3.55, cx + .14, .12, 3.85, '#94A3B8', '#64748B', '#475569');
+
+    /* dual M12 cables (teal Ethernet + black power) strapped to mast */
+    var cStart = iso(cx, -.44, 3.44), cMid = iso(cx + .04, postY + .14, 3.25), cBot = iso(cx + .04, postY + .14, .2);
+    g.strokeStyle = '#0D9488'; g.lineWidth = 2.4;
+    g.beginPath(); g.moveTo(cStart[0], cStart[1]); g.quadraticCurveTo(cMid[0] + 6, cMid[1] - 12, cMid[0], cMid[1]); g.lineTo(cBot[0], cBot[1]); g.stroke();
     g.strokeStyle = '#0F172A'; g.lineWidth = 2.4;
-    g.beginPath(); g.moveTo(cb0[0], cb0[1]); g.quadraticCurveTo(cb0[0] - 12, cb0[1] - 18, cb1[0], cb1[1]); g.stroke();
+    g.beginPath(); g.moveTo(cStart[0] - 2, cStart[1] + 2); g.quadraticCurveTo(cMid[0] + 3, cMid[1] - 10, cMid[0] - 3, cMid[1]); g.lineTo(cBot[0] - 3, cBot[1]); g.stroke();
+    /* Velcro cable strap on mast */
+    box3D(cx - .2, postY - .18, 2.55, cx + .2, postY + .2, 2.75, '#0F172A', '#090D16', '#020617');
 
-    /* anodized camera housing + status LED + lens barrel */
-    box3D(cx - .34, -.3, 3.25, cx + .34, .3, 3.85, '#334155', '#1E293B', '#0F172A');
-    box3D(cx - .22, -.22, 2.98, cx + .22, .22, 3.25, '#475569', '#334155', '#1E293B');
-    var led = iso(cx + .35, .15, 3.65);
-    g.fillStyle = col; g.beginPath(); g.arc(led[0], led[1], 3, 0, 6.3); g.fill();
-    var lens = iso(cx, 0, 2.96);
-    g.fillStyle = '#090D16'; g.beginPath(); g.arc(lens[0], lens[1], 6, 0, 6.3); g.fill();
-    g.fillStyle = col; g.globalAlpha = .75; g.beginPath(); g.arc(lens[0], lens[1], 3.4, 0, 6.3); g.fill(); g.globalAlpha = 1;
+    /* smart camera: black top plate + yellow housing + thin red stripe + status LEDs */
+    box3D(cx - .38, -.42, 3.56, cx + .38, .42, 3.68, '#334155', '#1E293B', '#0F172A');
+    box3D(cx - .38, -.42, 3.24, cx + .38, .42, 3.56, '#FACC15', '#EAB308', '#CA8A04');
+    /* thin red accent stripe near bottom of yellow body */
+    var r0 = iso(cx - .38, .43, 3.28), r1 = iso(cx + .38, .43, 3.28), r2 = iso(cx + .38, -.42, 3.28);
+    g.strokeStyle = '#DC2626'; g.lineWidth = 2; ln(r0[0], r0[1], r1[0], r1[1]); ln(r1[0], r1[1], r2[0], r2[1]);
+    /* dark front indicator bar + status LED */
+    box3D(cx + .37, -.26, 3.31, cx + .4, .26, 3.52, '#1E293B', '#0F172A', '#090D16');
+    var led = iso(cx + .41, 0, 3.42);
+    g.fillStyle = col; g.beginPath(); g.arc(led[0], led[1], 2.8, 0, 6.3); g.fill();
 
+    /* flared matte-black finned ring-light shroud + clear LED diffuser window */
+    box3D(cx - .44, -.48, 2.9, cx + .44, .48, 3.24, '#334155', '#1E293B', '#0F172A');
+    /* vertical cooling ribs on black shroud */
+    g.strokeStyle = 'rgba(148,163,184,.28)'; g.lineWidth = 1.2;
+    [-.26, -.08, .1, .28].forEach(function (rx) {
+      var f0 = iso(cx + rx, .49, 2.94), f1 = iso(cx + rx, .49, 3.2);
+      ln(f0[0], f0[1], f1[0], f1[1]);
+    });
+    /* clear/frosted acrylic ring-light diffuser bottom */
+    box3D(cx - .42, -.46, 2.8, cx + .42, .46, 2.9, '#E2E8F0', '#CBD5E1', '#94A3B8');
+
+    var lens = iso(cx, 0, 2.78);
     /* volumetric scan beam down to belt */
     var z0 = iso(zoneX0, -zoneY, fz), z1 = iso(zoneX1, -zoneY, fz);
     var z2 = iso(zoneX1, zoneY, fz), z3 = iso(zoneX0, zoneY, fz);
     var bm = g.createLinearGradient(lens[0], lens[1], (z0[0] + z2[0]) / 2, (z0[1] + z2[1]) / 2);
-    bm.addColorStop(0, col === P.bad ? 'rgba(251,113,133,.34)' : (col === P.ok ? 'rgba(52,211,153,.32)' : 'rgba(56,189,248,.28)'));
+    bm.addColorStop(0, col === P.bad ? 'rgba(251,113,133,.34)' : (col === P.ok ? 'rgba(52,211,153,.32)' : 'rgba(255,255,255,.26)'));
     bm.addColorStop(1, 'rgba(56,189,248,.04)');
     poly([lens, z3, z2, z1], bm);
     poly([z0, z1, z2, z3], flash > 0 ? (col === P.bad ? 'rgba(251,113,133,.20)' : 'rgba(52,211,153,.18)') : 'rgba(56,189,248,.10)', col, 1.3);
