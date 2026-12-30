@@ -3,7 +3,7 @@
   var cvs = document.querySelectorAll('.scene canvas,.feed canvas[data-k]');
   if (!cvs.length) return;
 
-  var W = 640, H = 480, g, FS = 1, MONO, BIG;
+  var W = 640, H = 480, g, FS = 1, MONO, BIG, YAW = 0, PITCH = 0, HOVER = false;
   var rm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   var P = {};
 
@@ -77,9 +77,13 @@
     };
   }
 
-  /* 3D isometric projection centered cleanly on the canvas */
+  /* 3D isometric projection with smooth pointer-driven 3D orbit around belt center */
   function iso(x, y, z) {
-    return [246 + (x - y) * 28, 92 + (x + y) * 16 - (z || 0) * 26];
+    var dx = x - 5.4, dy = y, ca = Math.cos(YAW), sa = Math.sin(YAW);
+    var rx = dx * ca - dy * sa, ry = dx * sa + dy * ca;
+    var gx = 5.4 + rx, gy = ry;
+    var kx = 16 + PITCH * 22, kz = 26 - PITCH * 18;
+    return [246 + (gx - gy) * 28, 92 + (gx + gy) * kx - (z || 0) * kz];
   }
 
   function ln(a, b, c, d) { g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke(); }
@@ -183,12 +187,13 @@
 
   /* 3D sketched conveyor belt with rollers & side rails */
   function conveyor3D(x0, x1, halfW, t, speed) {
-    box3D(x0, -halfW, 0, x1, halfW, .24, P.beltTop, P.beltLeft, P.beltRight, P.edge, 1.2);
+    var edgeC = HOVER ? P.sky : P.edge;
+    box3D(x0, -halfW, 0, x1, halfW, .24, P.beltTop, P.beltLeft, P.beltRight, edgeC, HOVER ? 1.5 : 1.2);
     /* side guide rails */
     box3D(x0, -halfW - .1, .24, x1, -halfW, .38, P.gantryTop, P.gantry, P.right, P.edgeSoft, .9);
     box3D(x0, halfW, .24, x1, halfW + .1, .38, P.gantryTop, P.gantry, P.right, P.edgeSoft, .9);
     /* moving tread ribs */
-    g.strokeStyle = P.edgeSoft; g.lineWidth = 1;
+    g.strokeStyle = HOVER ? P.sky : P.edgeSoft; g.lineWidth = 1;
     var span = x1 - x0 - .4;
     for (var s = 0; s < 16; s++) {
       var u = (s * (span / 16) + (t / 1000) * speed) % span;
@@ -446,13 +451,34 @@
     var sc = c.closest('.feed') && c.dataset.k === 'count' ? freshCount() : S[c.dataset.k];
     if (!sc) return;
     c.sc = sc; c.g = c.getContext('2d'); c.g.scale(2, 2);
-    g = c.g; pal();
+    c.yaw = 0; c.pitch = 0; c.ty = 0; c.tp = 0; c.hv = false;
+    c.addEventListener('pointermove', function (e) {
+      var r = c.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      var nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+      var ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+      c.ty = nx * 0.34;
+      c.tp = ny * 0.16;
+      c.hv = true;
+      if (rm) {
+        g = c.g; setFs(c); pal(); YAW = c.ty; PITCH = c.tp; HOVER = true;
+        c.sc.draw(performance.now());
+      }
+    });
+    c.addEventListener('pointerleave', function () {
+      c.ty = 0; c.tp = 0; c.hv = false;
+      if (rm) {
+        g = c.g; setFs(c); pal(); YAW = 0; PITCH = 0; HOVER = false;
+        c.sc.draw(performance.now());
+      }
+    });
+    g = c.g; pal(); YAW = 0; PITCH = 0; HOVER = false;
     for (var i = 0; i < 180; i++) sc.step(.03);
     sc.draw(0);
     c.vis = false;
     new IntersectionObserver(function (es) {
       c.vis = es[0].isIntersecting;
-      if (c.vis) { g = c.g; setFs(c); pal(); c.sc.draw(performance.now()); }
+      if (c.vis) { g = c.g; setFs(c); pal(); YAW = c.yaw; PITCH = c.pitch; HOVER = c.hv; c.sc.draw(performance.now()); }
     }, { threshold: 0 }).observe(c);
   });
 
@@ -464,8 +490,11 @@
       cvs.forEach(function (c) {
         var panel = c.closest('.panel');
         if (c.sc && c.vis && (!panel || panel.classList.contains('show'))) {
+          c.yaw += (c.ty - c.yaw) * .12;
+          c.pitch += (c.tp - c.pitch) * .12;
+          YAW = c.yaw; PITCH = c.pitch; HOVER = c.hv;
           g = c.g; setFs(c); pal();
-          c.sc.step(dt); c.sc.draw(ts);
+          c.sc.step(dt * (c.hv ? 1.25 : 1)); c.sc.draw(ts);
         }
       });
       requestAnimationFrame(f);
@@ -475,7 +504,7 @@
   new MutationObserver(function () {
     pal();
     cvs.forEach(function (c) {
-      if (c.sc && c.vis) { g = c.g; setFs(c); c.sc.draw(performance.now()); }
+      if (c.sc && c.vis) { g = c.g; setFs(c); YAW = c.yaw; PITCH = c.pitch; HOVER = c.hv; c.sc.draw(performance.now()); }
     });
   }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 })();
