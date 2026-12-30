@@ -11,17 +11,17 @@
       <stop offset="100%" stop-color="#0F766E"/>
     </radialGradient>
     <clipPath id="eye70-clip">
-      <path d="M51 56 L78.5 42.5 A14 14 0 1 1 51 56 Z"/>
+      <path d="M35 69.5 L103.5 33.5 L103.5 95 L35 95 Z"/>
     </clipPath>
     <style>
       .lid70 {
         animation: eyeblink70 5.4s ease-in-out infinite;
-        transform: translateY(-28px);
+        transform: translateY(-34px);
       }
       @keyframes eyeblink70 {
-        0%, 80%, 100% { transform: translateY(-28px); }
+        0%, 80%, 100% { transform: translateY(-34px); }
         88% { transform: translateY(0px); }
-        95% { transform: translateY(-28px); }
+        95% { transform: translateY(-34px); }
       }
       @media (prefers-reduced-motion: reduce) {
         .lid70 { animation: none; }
