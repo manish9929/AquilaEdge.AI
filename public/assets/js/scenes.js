@@ -560,13 +560,18 @@
 
     var ctrl = document.createElement('div');
     ctrl.className = 'cv-ctrl';
-    ctrl.innerHTML = '<button type="button" data-act="in" aria-label="Zoom in">+</button><button type="button" data-act="out" aria-label="Zoom out">−</button><button type="button" data-act="rst" aria-label="Reset 3D view">⟲</button>';
+    ctrl.innerHTML = '<button type="button" data-act="out" aria-label="Zoom out">−</button><span class="cv-zoom">100%</span><button type="button" data-act="in" aria-label="Zoom in">+</button><button type="button" data-act="rst" aria-label="Reset 3D view">⟲</button><button type="button" data-act="exp" aria-label="Increase view size">⤢</button>';
     wrap.appendChild(ctrl);
+    var zLabel = ctrl.querySelector('.cv-zoom'), expBtn = ctrl.querySelector('[data-act="exp"]');
 
     var hint = document.createElement('span');
     hint.className = 'cv-hint';
-    hint.textContent = 'Drag to rotate · Click + scroll or +/- to zoom';
+    hint.textContent = 'Drag to rotate · Scroll / pinch to zoom';
     wrap.appendChild(hint);
+
+    function updateZoomLabel() {
+      if (zLabel) zLabel.textContent = Math.round(c.tz * 100) + '%';
+    }
 
     function clampView() {
       c.ty = Math.max(-0.95, Math.min(0.95, c.ty));
@@ -574,24 +579,52 @@
       c.tz = Math.max(0.65, Math.min(2.3, c.tz));
       c.tpx = Math.max(-180, Math.min(180, c.tpx));
       c.tpy = Math.max(-140, Math.min(140, c.tpy));
+      updateZoomLabel();
     }
+
+    var placeholder = document.createComment('cv-slot'), backdrop = null;
+    function setExpanded(open) {
+      if (open && !wrap.classList.contains('big')) {
+        wrap.parentNode.insertBefore(placeholder, wrap);
+        backdrop = document.createElement('div');
+        backdrop.className = 'cv-backdrop';
+        backdrop.addEventListener('click', function () { setExpanded(false); });
+        document.body.appendChild(backdrop);
+        document.body.appendChild(wrap);
+        wrap.classList.add('big');
+        expBtn.textContent = '✕';
+        expBtn.setAttribute('aria-label', 'Close expanded view');
+        c.vis = true;
+      } else if (!open && wrap.classList.contains('big')) {
+        wrap.classList.remove('big');
+        if (placeholder.parentNode) {
+          placeholder.parentNode.insertBefore(wrap, placeholder);
+          placeholder.remove();
+        }
+        if (backdrop) { backdrop.remove(); backdrop = null; }
+        expBtn.textContent = '⤢';
+        expBtn.setAttribute('aria-label', 'Increase view size');
+      }
+      renderOne(c, performance.now());
+    }
+    addEventListener('keydown', function (e) { if (e.key === 'Escape' && wrap.classList.contains('big')) setExpanded(false); });
 
     ctrl.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       var act = b.dataset.act;
-      if (act === 'in') c.tz += 0.25;
-      else if (act === 'out') c.tz -= 0.25;
+      if (act === 'in') c.tz += 0.2;
+      else if (act === 'out') c.tz -= 0.2;
       else if (act === 'rst') { c.ty = 0; c.tp = 0; c.tz = 1; c.tpx = 0; c.tpy = 0; }
+      else if (act === 'exp') { setExpanded(!wrap.classList.contains('big')); return; }
       clampView();
       if (rm) { syncGlobals(c); c.yaw = c.ty; c.pitch = c.tp; c.zoom = c.tz; c.px = c.tpx; c.py = c.tpy; renderOne(c, performance.now()); }
     });
 
-    /* Full mouse + touch (1-finger orbit, 2-finger pinch zoom & pan, double-click reset) */
+    /* Full mouse + touch (1-finger orbit, 2-finger pinch zoom & pan, hover wheel zoom, double-click reset) */
     var ptrs = new Map(), pinch0 = 0, zoom0 = 1, mid0 = null, pan0 = null, dragging = false, sx = 0, sy = 0, yaw0 = 0, pitch0 = 0;
     c.addEventListener('pointerdown', function (e) {
       c.setPointerCapture(e.pointerId);
       ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      c.activeWheel = true;
       c.hv = true;
       if (ptrs.size === 1) {
         dragging = true; c.classList.add('dragging');
@@ -639,15 +672,16 @@
     }
     c.addEventListener('pointerup', endPtr);
     c.addEventListener('pointercancel', endPtr);
-    c.addEventListener('pointerleave', function () { c.hv = false; c.activeWheel = false; });
+    c.addEventListener('pointerleave', function () { c.hv = false; });
     c.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     c.addEventListener('dblclick', function () {
       c.ty = 0; c.tp = 0; c.tz = 1; c.tpx = 0; c.tpy = 0;
+      updateZoomLabel();
       if (rm) { c.yaw = 0; c.pitch = 0; c.zoom = 1; c.px = 0; c.py = 0; renderOne(c, performance.now()); }
     });
     c.addEventListener('wheel', function (e) {
-      if (!c.activeWheel && !e.ctrlKey) return;
       e.preventDefault();
+      c.hv = true;
       c.tz += (e.deltaY < 0 ? 0.14 : -0.14);
       clampView();
       if (rm) { c.zoom = c.tz; renderOne(c, performance.now()); }
