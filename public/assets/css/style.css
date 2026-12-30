@@ -315,7 +315,8 @@ a.rotwrap:hover::after{opacity:1;height:.11em}
 [data-theme="light"] .scene{background:transparent}
 .scene canvas{display:block;width:100%;height:100%}
 .cv-wrap{position:relative}
-.scene canvas,.cv-wrap canvas{cursor:grab;touch-action:none;user-select:none}
+.feed,.scene,.cv-wrap,.cv-ctrl,.cv-ctrl button,.cv-hint{user-select:none;-webkit-user-select:none}
+.scene canvas,.cv-wrap canvas{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .scene canvas.dragging,.cv-wrap canvas.dragging{cursor:grabbing}
 .scene canvas.pan-mode,.cv-wrap canvas.pan-mode{cursor:move}
 .scene canvas.zooming,.cv-wrap canvas.zooming{cursor:ns-resize}

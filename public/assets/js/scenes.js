@@ -863,6 +863,9 @@
     }
 
     c.addEventListener('pointerdown', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (window.getSelection) window.getSelection().removeAllRanges();
       c.setPointerCapture(e.pointerId);
       ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
       c.hv = true;
@@ -946,9 +949,16 @@
     c.addEventListener('pointerup', endPtr);
     c.addEventListener('pointercancel', endPtr);
     c.addEventListener('pointerleave', function () { c.hv = false; });
-    c.addEventListener('mousedown', function (e) { if (e.button === 1) e.preventDefault(); });
+    c.addEventListener('mousedown', function (e) { e.preventDefault(); e.stopPropagation(); });
+    c.addEventListener('selectstart', function (e) { e.preventDefault(); });
+    wrap.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    wrap.addEventListener('selectstart', function (e) { e.preventDefault(); });
     c.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-    c.addEventListener('dblclick', function () { resetView(); snapNow(); });
+    c.addEventListener('dblclick', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      if (window.getSelection) window.getSelection().removeAllRanges();
+      resetView(); snapNow();
+    });
     c.addEventListener('wheel', function (e) {
       e.preventDefault();
       c.hv = true;
