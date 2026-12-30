@@ -222,13 +222,47 @@
     }
   }
 
-  /* Cantilevered 80/20 T-slot aluminum mast + square mounting plate + 4 silver bolts */
+  /* Cantilevered 80/20 T-slot aluminum mast + AVLOKTRA Jetson/PSU enclosure + mounting plate */
   function mastBack(cx, halfSpan, topZ) {
     var tz = topZ || 5.15, postY = -halfSpan - .18;
+    var fx = Math.cos(YAW) + Math.sin(YAW), fy = Math.cos(YAW) - Math.sin(YAW);
+
+    /* AVLOKTRA industrial NEMA enclosure mounted on mast side (NVIDIA Jetson + PSU + PoE) */
+    var bx0 = cx + .18, bx1 = cx + 1.62, by0 = postY - .26, by1 = postY + .24;
+    var bz1 = tz - 1.24, bz0 = bz1 - 1.16;
+    var drawEdgeBox = function () {
+      box3D(cx + .16, postY - .14, bz0 + .18, cx + .22, postY + .14, bz1 - .18, '#334155', '#1E293B', '#0F172A');
+      box3D(bx0, by0, bz0, bx1, by1, bz1, '#334155', '#1E293B', '#0F172A', '#475569', .8);
+      /* recessed front/rear control panel + AVLOKTRA label + Jetson power/status LEDs */
+      var pY = fy >= 0 ? by1 : by0;
+      var pO = fy >= 0 ? iso(bx0, pY, bz1) : iso(bx1, pY, bz1);
+      var pU = fy >= 0 ? iso(bx1, pY, bz1) : iso(bx0, pY, bz1);
+      var pV = fy >= 0 ? iso(bx0, pY, bz0) : iso(bx1, pY, bz0);
+      var wL = 100, hL = 80;
+      g.save();
+      g.transform((pU[0] - pO[0]) / wL, (pU[1] - pO[1]) / wL, (pV[0] - pO[0]) / hL, (pV[1] - pO[1]) / hL, pO[0], pO[1]);
+      g.fillStyle = '#0B1220'; g.fillRect(6, 8, 88, 64);
+      g.fillStyle = '#38BDF8'; g.fillRect(6, 8, 88, 6);
+      g.fillStyle = '#F8FAFC'; g.font = '700 13px "JetBrains Mono",monospace';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText('AVLOKTRA', 50, 32);
+      g.fillStyle = '#94A3B8'; g.font = '600 7.5px "JetBrains Mono",monospace';
+      g.fillText('JETSON EDGE AI', 50, 48);
+      g.fillStyle = '#22C55E'; g.beginPath(); g.arc(20, 62, 3.2, 0, 6.3); g.fill();
+      g.fillStyle = '#38BDF8'; g.beginPath(); g.arc(31, 62, 3.2, 0, 6.3); g.fill();
+      g.fillStyle = '#334155'; g.fillRect(52, 59, 34, 2.5); g.fillRect(52, 64, 34, 2.5);
+      g.restore();
+      /* conduit cable from top of AVLOKTRA enclosure up to camera plate */
+      var cb0 = iso(cx + .45, postY, bz1), cb1 = iso(cx + .18, postY + .1, tz - .85);
+      g.strokeStyle = '#0F172A'; g.lineWidth = 2.4 * ZOOM; ln(cb0[0], cb0[1], cb1[0], cb1[1]);
+    };
+
+    if (fx < 0) drawEdgeBox();
     box3D(cx - .28, postY - .26, 0, cx + .28, postY + .26, .09, '#475569', '#334155', '#1E293B');
     box3D(cx - .18, postY - .16, .09, cx + .18, postY + .16, tz, '#CBD5E1', '#94A3B8', '#64748B');
     var gr0 = iso(cx + .04, postY + .17, .14), gr1 = iso(cx + .04, postY + .17, tz - .05);
     g.strokeStyle = 'rgba(15,23,42,.38)'; g.lineWidth = 1.4; ln(gr0[0], gr0[1], gr1[0], gr1[1]);
+    if (fx >= 0) drawEdgeBox();
 
     /* black square mounting plate on T-slot mast with 4 silver socket-head bolts */
     var plateZ0 = tz - 1.12, plateZ1 = tz - .32;
