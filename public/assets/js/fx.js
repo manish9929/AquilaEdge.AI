@@ -12,16 +12,14 @@
   var mqMob = matchMedia('(max-width:760px),(orientation:portrait)');
   var DESK = ['/assets/img/bg/bg-desktop.jpg?v=3'];
   var MOB = ['/assets/img/bg/bg-mobile.jpg?v=3', '/assets/img/bg/bg-mobile-2.jpg?v=3'];
-  var L_DESK = ['/assets/img/bg/bg-light-desktop.jpg?v=1'];
-  var L_MOB = ['/assets/img/bg/bg-light-mobile.jpg?v=1'];
-  function pickList() {
-    var l = root.getAttribute('data-theme') === 'light';
-    return l ? (mqMob.matches ? L_MOB : L_DESK) : (mqMob.matches ? MOB : DESK);
-  }
+  function pickList() { return mqMob.matches ? MOB : DESK; }
   var stage = el('div', 'bg-stage'); stage.setAttribute('aria-hidden', 'true');
   document.body.insertBefore(stage, document.body.firstChild);
   var bgA = el('div', 'bg-layer on', stage), bgB = el('div', 'bg-layer', stage);
-  var activeLayer = bgA, backLayer = bgB, bgList = pickList(), bgIdx = 0, bx = 0, by = 0;
+  var earthEl = el('div', 'earth-bg'); earthEl.setAttribute('aria-hidden', 'true');
+  earthEl.innerHTML = '<img src="/assets/img/bg/earth-light.webp?v=1" alt="">';
+  document.body.insertBefore(earthEl, stage.nextSibling);
+  var activeLayer = bgA, backLayer = bgB, bgList = pickList(), bgIdx = 0, bx = 0, by = 0, erot = 0;
 
   function showBg(url, instant) {
     if (instant) { activeLayer.style.backgroundImage = 'url("' + url + '")'; activeLayer.classList.add('on'); return; }
@@ -116,6 +114,11 @@
     var ty = (mouse.active ? ((mouse.y / (H || 1)) - .5) * -20 : 0) - Math.min(48, (window.scrollY || 0) * .045);
     bx += (tx - bx) * .06; by += (ty - by) * .06;
     stage.style.transform = 'translate3d(' + bx.toFixed(2) + 'px,' + by.toFixed(2) + 'px,0)';
+    if (root.getAttribute('data-theme') === 'light') {
+      var targetRot = (window.scrollY || 0) * .035;
+      erot += (targetRot - erot) * .1;
+      earthEl.style.setProperty('--earth-rot', erot.toFixed(3) + 'deg');
+    }
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);

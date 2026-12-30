@@ -52,6 +52,11 @@ section{padding:clamp(4.25rem,6.5vw,5.75rem) 0;position:relative}
 .bg-layer{position:absolute;inset:0;background:center center / cover no-repeat;opacity:0;transform:scale(1.01);transition:opacity 1.8s ease;will-change:transform,opacity}
 .bg-layer.on{opacity:1;animation:bgdrift 18s ease-in-out infinite alternate}
 @keyframes bgdrift{0%{transform:scale(1.01) translate3d(-.6%,-0.4%,0)}100%{transform:scale(1.06) translate3d(.8%,.6%,0)}}
+.earth-bg{display:none;position:fixed;left:50%;bottom:0;z-index:-2;pointer-events:none;width:max(142vw,1120px);height:max(142vw,1120px);transform:translate(-50%,76%) rotate(var(--earth-rot,0deg));will-change:transform}
+.earth-bg img{display:block;width:100%;height:100%;object-fit:contain;user-select:none}
+@media (max-width:760px),(orientation:portrait){
+  .earth-bg{width:max(210vw,780px);height:max(210vw,780px);transform:translate(-50%,78%) rotate(var(--earth-rot,0deg))}
+}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:var(--fxop)}
 .spot{display:none}
 .cur,.cur-dot{display:none}
@@ -440,10 +445,9 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.625
   color-scheme:light
 }
 [data-theme="light"] body{background:transparent}
-[data-theme="light"] body::before{background:var(--bg) url("/assets/img/bg/bg-light-desktop.jpg?v=1") center bottom / cover no-repeat}
-@media (max-width:760px),(orientation:portrait){
-  [data-theme="light"] body::before{background-image:url("/assets/img/bg/bg-light-mobile.jpg?v=1")}
-}
+[data-theme="light"] body::before{background:var(--bg)}
+[data-theme="light"] .bg-stage{display:none}
+[data-theme="light"] .earth-bg{display:block}
 [data-theme="light"] :is(.card,.tile,.reason,.stat,.panel,.flow,.person,.faq details,.feed){box-shadow:0 2px 6px rgba(15,23,42,.05)}
 [data-theme="light"] :is(.card,.tile,.reason,.stat,.person):hover{box-shadow:0 14px 30px -16px rgba(15,23,42,.18)}
 [data-theme="light"] .btn.pri,[data-theme="light"] .btn.acc{box-shadow:0 10px 24px -12px rgba(10,13,18,.45)}
