@@ -126,11 +126,12 @@
     b.addEventListener('pointerleave', function () { b.style.transform = ''; });
   });
 
-  /* hero demo window leans toward the cursor */
+  /* hero demo window leans toward the cursor (skipped on interactive 3D canvas containers) */
   document.querySelectorAll('.feed').forEach(function (f) {
     var ready = function () { f.style.animation = 'none'; f.style.opacity = 1; };
     f.addEventListener('animationend', ready);
     if (getComputedStyle(f).animationName === 'none') ready();
+    if (f.querySelector('canvas[data-k]')) return;
     var host = f.closest('.hero,.band,section') || f;
     host.addEventListener('pointermove', function (e) {
       if (f.style.animation !== 'none') return;
