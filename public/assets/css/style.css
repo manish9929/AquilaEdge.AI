@@ -433,13 +433,17 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.625
   --glow:0 12px 28px -14px rgba(11,11,13,.16);
   --surf:#FFFFFF;--surf2:#FFFFFF;
   --soft:#EFECE5;--soft2:#E5E2D9;
-  --navbg:#F7F6F2;--navbg2:#F7F6F2;--footbg:rgba(239,236,229,.90);--inbg:#FFFFFF;
-  --altbg:rgba(255,255,255,.78);--trustbg:rgba(255,255,255,.86);--bandbg:rgba(239,236,229,.76);
+  --navbg:#F7F6F2;--navbg2:#F7F6F2;--footbg:#EFECE5;--inbg:#FFFFFF;
+  --altbg:transparent;--trustbg:transparent;--bandbg:transparent;
   --ac-soft:#FFF1EB;--ac-mid:#FED7C3;--ac-bd:#FDBA8C;--ac-sh:rgba(11,11,13,.14);--ac-spot:#FFF1EB;--ac-cur:#EA580C;--ac-g1:#FF5C1A;--ac-g2:#EA580C;
   --fxop:.45;
   color-scheme:light
 }
-[data-theme="light"] body{background:var(--bg)}
+[data-theme="light"] body{background:transparent}
+[data-theme="light"] body::before{background:var(--bg) url("/assets/img/bg/bg-light-desktop.jpg?v=1") center bottom / cover no-repeat}
+@media (max-width:760px),(orientation:portrait){
+  [data-theme="light"] body::before{background-image:url("/assets/img/bg/bg-light-mobile.jpg?v=1")}
+}
 [data-theme="light"] :is(.card,.tile,.reason,.stat,.panel,.flow,.person,.faq details,.feed){box-shadow:0 2px 6px rgba(15,23,42,.05)}
 [data-theme="light"] :is(.card,.tile,.reason,.stat,.person):hover{box-shadow:0 14px 30px -16px rgba(15,23,42,.18)}
 [data-theme="light"] .btn.pri,[data-theme="light"] .btn.acc{box-shadow:0 10px 24px -12px rgba(10,13,18,.45)}
