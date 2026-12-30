@@ -95,15 +95,12 @@
 
   function studioFloor() {
     g.lineCap = 'round'; g.lineJoin = 'round'; g.setLineDash([]); g.globalAlpha = 1;
-    var fg = g.createRadialGradient(340, 210, 30, 340, 220, 420);
-    fg.addColorStop(0, P.bg2); fg.addColorStop(1, P.bg);
-    g.fillStyle = fg; g.fillRect(0, 0, W, H);
+    g.clearRect(0, 0, W, H);
   }
 
   function headerCap(txt) {
-    g.fillStyle = 'rgba(7,11,20,.72)'; g.fillRect(14, 10, 232, 26);
-    g.fillStyle = P.ok; g.beginPath(); g.arc(27, 23, 3.6, 0, 6.3); g.fill();
-    g.font = MONO; g.fillStyle = '#F8FAFC'; g.fillText(txt, 38, 27);
+    g.fillStyle = P.ok; g.beginPath(); g.arc(20, 22, 3.6, 0, 6.3); g.fill();
+    g.font = MONO; g.fillStyle = P.ink; g.fillText(txt, 32, 26);
   }
 
   /* Blender-style interactive 3D Axis Orientation Gizmo (X=Red, Y=Green, Z=Blue) */
