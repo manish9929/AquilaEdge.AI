@@ -719,7 +719,6 @@
   function renderOne(c, ts) {
     g = c.g; setFs(c); pal(); syncGlobals(c);
     c.sc.draw(ts);
-    axisGizmo(c);
   }
 
   cvs.forEach(function (c) {
@@ -742,22 +741,22 @@
     var ctrl = document.createElement('div');
     ctrl.className = 'cv-ctrl';
     ctrl.innerHTML =
-      '<button type="button" class="on" data-act="orbit" title="Orbit view (Drag / Middle Mouse)" aria-label="Orbit view">↻</button>' +
-      '<button type="button" data-act="pan" title="Move / Pan view (Shift+Drag / Right Mouse / G)" aria-label="Move view">✋</button>' +
+      '<button type="button" class="on cv-txt" data-act="orbit" title="Drag to rotate view" aria-label="Rotate view">Rotate</button>' +
+      '<button type="button" class="cv-txt" data-act="pan" title="Drag to move view" aria-label="Move view">Move</button>' +
       '<span class="cv-sep"></span>' +
-      '<button type="button" data-act="out" title="Zoom out (-)" aria-label="Zoom out">−</button>' +
+      '<button type="button" data-act="out" title="Zoom out" aria-label="Zoom out">−</button>' +
       '<span class="cv-zoom">100%</span>' +
-      '<button type="button" data-act="in" title="Zoom in (+)" aria-label="Zoom in">+</button>' +
+      '<button type="button" data-act="in" title="Zoom in" aria-label="Zoom in">+</button>' +
       '<span class="cv-sep"></span>' +
-      '<button type="button" data-act="rst" title="Reset / Frame view (Double-click / 0)" aria-label="Reset 3D view">⌖</button>' +
-      '<button type="button" data-act="exp" title="Expand view size" aria-label="Increase view size">⤢</button>';
+      '<button type="button" class="cv-txt" data-act="rst" title="Reset view (Double-click)" aria-label="Reset view">Reset</button>' +
+      '<button type="button" class="cv-txt" data-act="exp" title="Expand view" aria-label="Expand view">Expand</button>';
     wrap.appendChild(ctrl);
     var zLabel = ctrl.querySelector('.cv-zoom'), expBtn = ctrl.querySelector('[data-act="exp"]');
     var orbBtn = ctrl.querySelector('[data-act="orbit"]'), panBtn = ctrl.querySelector('[data-act="pan"]');
 
     var hint = document.createElement('span');
     hint.className = 'cv-hint';
-    hint.textContent = 'MMB/Drag: Orbit · Shift+Drag/RMB: Move · Scroll: Zoom · 1/3/7/0';
+    hint.textContent = 'Drag to rotate · Scroll to zoom · Double-click to reset';
     wrap.appendChild(hint);
 
     function setTool(t) {
@@ -811,7 +810,7 @@
         document.body.appendChild(backdrop);
         document.body.appendChild(wrap);
         wrap.classList.add('big');
-        expBtn.textContent = '✕';
+        expBtn.textContent = 'Close';
         expBtn.setAttribute('aria-label', 'Close expanded view');
         c.vis = true;
       } else if (!open && wrap.classList.contains('big')) {
@@ -821,8 +820,8 @@
           placeholder.remove();
         }
         if (backdrop) { backdrop.remove(); backdrop = null; }
-        expBtn.textContent = '⤢';
-        expBtn.setAttribute('aria-label', 'Increase view size');
+        expBtn.textContent = 'Expand';
+        expBtn.setAttribute('aria-label', 'Expand view');
       }
       renderOne(c, performance.now());
     }
@@ -984,7 +983,6 @@
           c.py += (c.tpy - c.py) * .22;
           g = c.g; setFs(c); pal(); syncGlobals(c);
           c.sc.step(dt * (c.hv ? 1.2 : 1)); c.sc.draw(ts);
-          axisGizmo(c);
         }
       });
       requestAnimationFrame(f);
