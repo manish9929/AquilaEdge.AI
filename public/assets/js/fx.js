@@ -14,8 +14,8 @@
   var g = cv.getContext('2d'), W = 0, H = 0, dpr = 1, pts = [];
   var LINK = 130, REACH = 180, remScale = 1;
   var PAL = {
-    dark: { link: 'rgba(229,231,235,', la: .12, reach: 'rgba(255,255,255,', near: '#FFFFFF', dotA: 'rgba(255,255,255,.45)', dotB: 'rgba(156,163,175,.55)' },
-    light: { link: 'rgba(10,13,18,', la: .12, reach: 'rgba(10,13,18,', near: '#0A0D12', dotA: 'rgba(10,13,18,.42)', dotB: 'rgba(71,85,105,.38)' }
+    dark: { link: 'rgba(250,250,250,', la: .10, reach: 'rgba(255,92,26,', near: '#FF5C1A', dotA: 'rgba(250,250,250,.42)', dotB: 'rgba(255,92,26,.45)' },
+    light: { link: 'rgba(11,11,13,', la: .10, reach: 'rgba(234,88,12,', near: '#EA580C', dotA: 'rgba(11,11,13,.38)', dotB: 'rgba(234,88,12,.42)' }
   };
   function resize() {
     dpr = Math.min(2, window.devicePixelRatio || 1);

@@ -19,21 +19,21 @@
   function pal() {
     var L = isLight();
     P = L ? {
-      bg: '#E8EEF5', bg2: '#DDE5EF', floorLine: 'rgba(15,23,42,.06)',
-      ink: '#0F172A', muted: '#475569',
+      bg: '#EAE7DF', bg2: '#F4F1EA', floorLine: 'rgba(11,11,13,.06)',
+      ink: '#0B0B0D', muted: '#52525B',
       railTop: '#CBD5E1', railSide: '#94A3B8', railDark: '#64748B',
-      walkway: '#D5DEE8', walkwaySide: '#94A3B8',
-      sky: '#0284C7', ok: '#059669', bad: '#E11D48',
-      monBg: '#0F172A', monIn: '#182235', monEdge: '#334155',
-      shadow: 'rgba(15,23,42,.26)', onTag: '#FFFFFF'
+      walkway: '#D5D2CA', walkwaySide: '#A19E95',
+      sky: '#EA580C', ok: '#059669', bad: '#E11D48',
+      monBg: '#0B0B0E', monIn: '#151519', monEdge: '#2A2A32',
+      shadow: 'rgba(11,11,13,.24)', onTag: '#FFFFFF'
     } : {
-      bg: '#090F1A', bg2: '#0E1726', floorLine: 'rgba(148,163,184,.055)',
-      ink: '#F8FAFC', muted: '#94A3B8',
+      bg: '#0C0C0E', bg2: '#151518', floorLine: 'rgba(255,255,255,.045)',
+      ink: '#FAFAFA', muted: '#A1A1AA',
       railTop: '#94A3B8', railSide: '#64748B', railDark: '#475569',
-      walkway: '#1C2536', walkwaySide: '#111826',
-      sky: '#38BDF8', ok: '#34D399', bad: '#FB7185',
-      monBg: '#0B1220', monIn: '#111C30', monEdge: '#273859',
-      shadow: 'rgba(2,6,23,.55)', onTag: '#061220'
+      walkway: '#1C1C21', walkwaySide: '#111114',
+      sky: '#FF5C1A', ok: '#34D399', bad: '#FB7185',
+      monBg: '#0A0A0D', monIn: '#141418', monEdge: '#2A2A32',
+      shadow: 'rgba(0,0,0,.58)', onTag: '#09090B'
     };
   }
 
