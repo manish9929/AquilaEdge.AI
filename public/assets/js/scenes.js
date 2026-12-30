@@ -114,36 +114,79 @@
     g.font = MONO; g.fillStyle = '#F8FAFC'; g.fillText(txt, 38, 27);
   }
 
-  /* Realistic 3D conveyor with steel legs, cast shadows, rollers & light beam */
-  function realConveyor(x0, x1, halfW, t, speed, beltCol) {
+  /* Realistic 3D modular slat-top conveyor matching reference (taupe hinged slats, green UHMW rails, star knobs, blue drive motor) */
+  function realConveyor(x0, x1, halfW, t, speed) {
     /* floor contact shadow */
-    var s0 = iso(x0 + .1, -halfW - .1, 0), s1 = iso(x1 - .1, -halfW - .1, 0), s2 = iso(x1 - .1, halfW + .25, 0), s3 = iso(x0 + .1, halfW + .25, 0);
+    var s0 = iso(x0 + .1, -halfW - .2, 0), s1 = iso(x1 - .1, -halfW - .2, 0), s2 = iso(x1 - .1, halfW + .3, 0), s3 = iso(x0 + .1, halfW + .3, 0);
     poly([s0, s1, s2, s3], P.shadow);
 
-    /* steel support legs along belt */
-    [1.4, 5.2, 9.2].forEach(function (lx) {
-      if (lx < x0 || lx > x1) return;
-      box3D(lx - .12, -halfW + .05, 0, lx + .12, -halfW + .28, .62, P.railTop, P.railSide, P.railDark);
-      box3D(lx - .12, halfW - .28, 0, lx + .12, halfW - .05, .62, P.railTop, P.railSide, P.railDark);
+    /* stainless steel center pedestals + dark tripod base feet */
+    [2.1, 8.6].forEach(function (px) {
+      if (px < x0 || px > x1) return;
+      box3D(px - .14, -.65, 0, px + .14, .65, .09, '#1E293B', '#0F172A', '#090D16');
+      box3D(px - .12, -.12, .09, px + .12, .12, .62, '#E2E8F0', '#94A3B8', '#64748B');
     });
 
-    /* brushed steel frame bed */
-    box3D(x0, -halfW - .06, .58, x1, halfW + .06, .82, P.railTop, P.railSide, P.railDark);
-    /* dark rubber belt surface */
-    box3D(x0 + .06, -halfW + .04, .82, x1 - .06, halfW - .04, .92, beltCol || P.beltTop, P.beltSide, P.beltSide);
-    /* steel side guide rails */
-    var edgeC = HOVER ? P.sky : null;
-    box3D(x0, -halfW - .1, .84, x1, -halfW, 1.04, P.railTop, P.railSide, P.railDark, edgeC, 1);
-    box3D(x0, halfW, .84, x1, halfW + .1, 1.04, P.railTop, P.railSide, P.railDark, edgeC, 1);
+    /* back-side adjuster brackets + star knobs (drawn behind belt) */
+    [2.1, 8.6].forEach(function (kx) {
+      if (kx < x0 || kx > x1) return;
+      box3D(kx - .12, -halfW - .34, .48, kx + .12, -halfW - .14, 1.24, '#1E293B', '#0F172A', '#090D16');
+      var rod = iso(kx, -halfW - .58, 1.1), rodIn = iso(kx, -halfW - .14, 1.1);
+      g.strokeStyle = '#1E293B'; g.lineWidth = 3; ln(rod[0], rod[1], rodIn[0], rodIn[1]);
+      var kn = iso(kx, -halfW - .24, 1.38);
+      g.fillStyle = '#0F172A'; g.beginPath(); g.arc(kn[0], kn[1], 5.5, 0, 6.3); g.fill();
+      g.strokeStyle = '#475569'; g.lineWidth = 1; g.stroke();
+    });
 
-    /* moving belt ribs */
-    g.strokeStyle = HOVER ? 'rgba(56,189,248,.35)' : P.beltRib; g.lineWidth = 1.4;
-    var span = x1 - x0 - .3;
-    for (var s = 0; s < 18; s++) {
-      var u = (s * (span / 18) + (t / 1000) * speed) % span;
-      var e = iso(x0 + .15 + u, -halfW + .08, .93), f = iso(x0 + .15 + u, halfW - .08, .93);
+    /* aluminum frame bed + front drive roller housing */
+    box3D(x0, -halfW - .06, .56, x1, halfW + .06, .82, '#CBD5E1', '#94A3B8', '#64748B');
+
+    /* side-mounted aluminum gearbox + blue electric motor at front drive end */
+    box3D(x1 - .82, halfW + .06, .48, x1 - .14, halfW + .46, .92, '#CBD5E1', '#94A3B8', '#64748B');
+    box3D(x1 - .74, halfW + .12, .06, x1 - .22, halfW + .48, .48, '#2563EB', '#1D4ED8', '#1E3A8A');
+
+    /* warm grey-taupe modular slat-top belt + curved front roller slats */
+    box3D(x0 + .06, -halfW + .04, .82, x1 - .06, halfW - .04, .93, '#A69C95', '#877E77', '#6E665F');
+    var edgeC = HOVER ? P.sky : null;
+    /* far-side green UHMW guide rail + outer silver aluminum C-channel */
+    box3D(x0, -halfW - .14, .84, x1, -halfW - .05, 1.18, '#E2E8F0', '#94A3B8', '#64748B', edgeC, 1);
+    box3D(x0, -halfW - .05, .84, x1, -halfW + .04, 1.18, '#10B981', '#059669', '#047857');
+
+    /* moving modular slats + alternating center hinge knuckles */
+    var span = x1 - x0 - .22, slats = 26;
+    for (var s = 0; s < slats; s++) {
+      var u = (s * (span / slats) + (t / 1000) * speed) % span;
+      var sx = x0 + .12 + u;
+      var e = iso(sx, -halfW + .06, .94), f = iso(sx, halfW - .06, .94);
+      g.strokeStyle = 'rgba(42,35,30,.52)'; g.lineWidth = 1.2;
       ln(e[0], e[1], f[0], f[1]);
+      /* center hinge tab */
+      var h0 = iso(sx, -0.09, .94), h1 = iso(sx + (span / slats) * .55, 0.09, .94);
+      g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 1.4;
+      ln(h0[0], h0[1], h1[0], h1[1]);
     }
+    /* front roller end slats wrapping downward */
+    for (var r = 0; r < 3; r++) {
+      var rz = .86 - r * .13;
+      var re = iso(x1 - .05, -halfW + .06, rz), rf = iso(x1 - .05, halfW - .06, rz);
+      g.strokeStyle = 'rgba(30,25,22,.6)'; g.lineWidth = 1.5;
+      ln(re[0], re[1], rf[0], rf[1]);
+    }
+
+    /* near-side green UHMW guide rail + outer silver aluminum C-channel */
+    box3D(x0, halfW - .04, .84, x1, halfW + .05, 1.18, '#10B981', '#059669', '#047857');
+    box3D(x0, halfW + .05, .84, x1, halfW + .14, 1.18, '#E2E8F0', '#94A3B8', '#64748B', edgeC, 1);
+
+    /* near-side adjuster brackets + crossbars + star knobs */
+    [2.1, 8.6].forEach(function (kx) {
+      if (kx < x0 || kx > x1) return;
+      box3D(kx - .12, halfW + .14, .48, kx + .12, halfW + .34, 1.24, '#1E293B', '#0F172A', '#090D16');
+      var rod = iso(kx, halfW + .14, 1.1), rodOut = iso(kx, halfW + .62, 1.1);
+      g.strokeStyle = '#1E293B'; g.lineWidth = 3; ln(rod[0], rod[1], rodOut[0], rodOut[1]);
+      var kn = iso(kx, halfW + .24, 1.38);
+      g.fillStyle = '#0F172A'; g.beginPath(); g.arc(kn[0], kn[1], 5.5, 0, 6.3); g.fill();
+      g.strokeStyle = '#475569'; g.lineWidth = 1; g.stroke();
+    });
   }
 
   /* Realistic overhead industrial camera rig + volumetric light beam */
