@@ -50,6 +50,10 @@ section{padding:clamp(4.25rem,6.5vw,5.75rem) 0;position:relative}
 .bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--grad);z-index:60}
 
 /* background fx layers */
+.bg-stage{position:fixed;inset:-4%;z-index:-2;pointer-events:none;overflow:hidden;will-change:transform}
+.bg-layer{position:absolute;inset:0;background:center center / cover no-repeat;opacity:0;transform:scale(1.05);transition:opacity 1.8s ease;will-change:transform,opacity}
+.bg-layer.on{opacity:1;animation:bgdrift 18s ease-in-out infinite alternate}
+@keyframes bgdrift{0%{transform:scale(1.04) translate3d(-1%,-0.8%,0)}100%{transform:scale(1.14) translate3d(1.2%,1%,0)}}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:var(--fxop)}
 .spot{display:none}
 .cur,.cur-dot{display:none}
@@ -546,5 +550,5 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.625
   .w,.hero p.sub,.hero .cta,.ticks,.feed,.rv{opacity:1;transform:none;filter:none}.steps::before{width:100%}.steps .n{transform:none}
   .sig-svg mask path{stroke-dashoffset:0}.sig-svg .m4,.sig-svg .m-full{opacity:1;transform:none}.sig-iris{opacity:1;transform:none}
   .intro{display:none}
-  #fx{display:none}
+  .bg-stage,#fx{display:none}
 }
