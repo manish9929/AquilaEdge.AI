@@ -119,6 +119,40 @@
     g.font = MONO; g.fillStyle = '#F8FAFC'; g.fillText(txt, 38, 27);
   }
 
+  /* Blender-style interactive 3D Axis Orientation Gizmo (X=Red, Y=Green, Z=Blue) */
+  function axisGizmo(c) {
+    var gx = W - 46, gy = 92, r = 22;
+    var ca = Math.cos(YAW), sa = Math.sin(YAW);
+    var kx = Math.max(8, Math.min(28, 16 + PITCH * 22)), kz = Math.max(14, Math.min(36, 26 - PITCH * 18));
+    var vec = function (vx, vy, vz) {
+      var rx = vx * ca - vy * sa, ry = vx * sa + vy * ca;
+      var sx = (rx - ry) * 28, sy = (rx + ry) * kx - vz * kz;
+      var dp = (rx + ry) * 0.7 + vz * Math.max(0.1, PITCH + 0.35);
+      var len = Math.hypot(sx, sy) || 1;
+      var cap = Math.min(1, len / 34);
+      return { x: gx + (sx / len) * r * cap, y: gy + (sy / len) * r * cap, d: dp };
+    };
+    var axes = [
+      { l: 'X', col: '#EF4444', p: vec(1, 0, 0), v: [-1.12, -0.05] },
+      { l: 'Y', col: '#22C55E', p: vec(0, 1, 0), v: [0, -0.22] },
+      { l: 'Z', col: '#3B82F6', p: vec(0, 0, 1), v: [0, 0.65] }
+    ].sort(function (a, b) { return a.p.d - b.p.d; });
+
+    g.save();
+    g.fillStyle = isLight() ? 'rgba(15,23,42,.12)' : 'rgba(15,23,42,.56)';
+    g.beginPath(); g.arc(gx, gy, 30, 0, 6.3); g.fill();
+    g.strokeStyle = 'rgba(148,163,184,.22)'; g.lineWidth = 1; g.stroke();
+    axes.forEach(function (a) {
+      g.strokeStyle = a.col; g.lineWidth = 2; ln(gx, gy, a.p.x, a.p.y);
+      g.fillStyle = a.col; g.beginPath(); g.arc(a.p.x, a.p.y, 7.2, 0, 6.3); g.fill();
+      g.font = '700 9px "JetBrains Mono",monospace';
+      g.fillStyle = '#FFFFFF'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(a.l, a.p.x, a.p.y + .5);
+    });
+    g.restore();
+    if (c) c._giz = axes;
+  }
+
   /* Raised modular slat-top conveyor (belt top at z = 1.62) */
   var BELT_Z = 1.62;
   function conveyorBack(x0, x1, halfW, t, speed) {
@@ -293,10 +327,11 @@
       m.parts = m.parts.filter(function (p) { return p.x < 11.2 && p.ft < 1.1; });
     },
     draw: function (t) {
-      var m = this; pal();
+      var m = this, flip = YAW > 0.78; pal();
       studioFloor();
       var mCol = m.flash > 0 ? (m.mood === 'bad' ? P.bad : P.ok) : P.sky;
-      mastBack(5.0, 1.55, 5.15);
+      if (flip) conveyorFront(0.2, 10.6, 1.15);
+      else mastBack(5.0, 1.55, 5.15);
       conveyorBack(0.2, 10.6, 1.15, t, 1.45);
 
       /* reject steel chute + pneumatic diverter cylinder at raised belt height */
@@ -330,7 +365,8 @@
         }
       });
 
-      conveyorFront(0.2, 10.6, 1.15);
+      if (!flip) conveyorFront(0.2, 10.6, 1.15);
+      else mastBack(5.0, 1.55, 5.15);
 
       rejected.forEach(function (p) {
         var wy = Math.min(1.95, p.ft * 2.4), drop = p.ft > .4 ? (p.ft - .4) * .45 : 0;
@@ -496,9 +532,10 @@
       m.ap = m.ap.filter(function (a) { return a.x < 10.8; });
     },
     draw: function (t) {
-      var m = this; pal();
+      var m = this, flip = YAW > 0.78; pal();
       studioFloor();
-      mastBack(5.15, 1.6, 5.15);
+      if (flip) conveyorFront(0.2, 10.6, 1.2);
+      else mastBack(5.15, 1.6, 5.15);
       conveyorBack(0.2, 10.6, 1.2, t, 1.25);
 
       var cL = iso(5.15, -1.16, BELT_Z + .02), cR = iso(5.15, 1.16, BELT_Z + .02);
@@ -517,7 +554,8 @@
         }
       });
 
-      conveyorFront(0.2, 10.6, 1.2);
+      if (!flip) conveyorFront(0.2, 10.6, 1.2);
+      else mastBack(5.15, 1.6, 5.15);
       camHead(5.15, 1.6, 4.35, 5.95, 1.12, m.flash > 0 ? P.ok : P.sky, m.flash, BELT_Z + .01, 5.15);
 
       hmiMonitor('COUNTED', pad(m.total, 4), P.ok, 'IN ZONE', pad(inView, 2), P.sky);
@@ -539,6 +577,7 @@
   function renderOne(c, ts) {
     g = c.g; setFs(c); pal(); syncGlobals(c);
     c.sc.draw(ts);
+    axisGizmo(c);
   }
 
   cvs.forEach(function (c) {
@@ -547,7 +586,7 @@
     c.sc = sc; c.g = c.getContext('2d'); c.g.scale(2, 2);
     c.yaw = 0; c.pitch = 0; c.ty = 0; c.tp = 0;
     c.zoom = 1; c.tz = 1; c.px = 0; c.py = 0; c.tpx = 0; c.tpy = 0;
-    c.hv = false; c.activeWheel = false;
+    c.hv = false; c.tool = 'orbit';
 
     /* wrap canvas inside .feed if not already in .scene so HUD controls sit neatly on top-right */
     var wrap = c.closest('.scene');
@@ -560,26 +599,64 @@
 
     var ctrl = document.createElement('div');
     ctrl.className = 'cv-ctrl';
-    ctrl.innerHTML = '<button type="button" data-act="out" aria-label="Zoom out">−</button><span class="cv-zoom">100%</span><button type="button" data-act="in" aria-label="Zoom in">+</button><button type="button" data-act="rst" aria-label="Reset 3D view">⟲</button><button type="button" data-act="exp" aria-label="Increase view size">⤢</button>';
+    ctrl.innerHTML =
+      '<button type="button" class="on" data-act="orbit" title="Orbit view (Drag / Middle Mouse)" aria-label="Orbit view">↻</button>' +
+      '<button type="button" data-act="pan" title="Move / Pan view (Shift+Drag / Right Mouse / G)" aria-label="Move view">✋</button>' +
+      '<span class="cv-sep"></span>' +
+      '<button type="button" data-act="out" title="Zoom out (-)" aria-label="Zoom out">−</button>' +
+      '<span class="cv-zoom">100%</span>' +
+      '<button type="button" data-act="in" title="Zoom in (+)" aria-label="Zoom in">+</button>' +
+      '<span class="cv-sep"></span>' +
+      '<button type="button" data-act="rst" title="Reset / Frame view (Double-click / 0)" aria-label="Reset 3D view">⌖</button>' +
+      '<button type="button" data-act="exp" title="Expand view size" aria-label="Increase view size">⤢</button>';
     wrap.appendChild(ctrl);
     var zLabel = ctrl.querySelector('.cv-zoom'), expBtn = ctrl.querySelector('[data-act="exp"]');
+    var orbBtn = ctrl.querySelector('[data-act="orbit"]'), panBtn = ctrl.querySelector('[data-act="pan"]');
 
     var hint = document.createElement('span');
     hint.className = 'cv-hint';
-    hint.textContent = 'Drag to rotate · Scroll / pinch to zoom';
+    hint.textContent = 'MMB/Drag: Orbit · Shift+Drag/RMB: Move · Scroll: Zoom · 1/3/7/0';
     wrap.appendChild(hint);
+
+    function setTool(t) {
+      c.tool = t;
+      orbBtn.classList.toggle('on', t === 'orbit');
+      panBtn.classList.toggle('on', t === 'pan');
+      c.classList.toggle('pan-mode', t === 'pan');
+    }
 
     function updateZoomLabel() {
       if (zLabel) zLabel.textContent = Math.round(c.tz * 100) + '%';
     }
 
     function clampView() {
-      c.ty = Math.max(-0.95, Math.min(0.95, c.ty));
-      c.tp = Math.max(-0.35, Math.min(0.4, c.tp));
-      c.tz = Math.max(0.65, Math.min(2.3, c.tz));
-      c.tpx = Math.max(-180, Math.min(180, c.tpx));
-      c.tpy = Math.max(-140, Math.min(140, c.tpy));
+      c.ty = Math.max(-1.25, Math.min(1.25, c.ty));
+      c.tp = Math.max(-0.38, Math.min(0.68, c.tp));
+      c.tz = Math.max(0.5, Math.min(3.5, c.tz));
+      var pLim = 320 * Math.max(1, c.tz);
+      c.tpx = Math.max(-pLim, Math.min(pLim, c.tpx));
+      c.tpy = Math.max(-pLim * .8, Math.min(pLim * .8, c.tpy));
       updateZoomLabel();
+    }
+
+    /* Blender-style Zoom to Mouse Position around canvas coords (mx, my) */
+    function zoomAt(newZ, mx, my) {
+      var oldZ = c.tz;
+      newZ = Math.max(0.5, Math.min(3.5, newZ));
+      var cx = 330, cy = 235, ratio = newZ / oldZ;
+      c.tpx = (mx - cx) - (mx - cx - c.tpx) * ratio;
+      c.tpy = (my - cy) - (my - cy - c.tpy) * ratio;
+      c.tz = newZ;
+      clampView();
+    }
+
+    function resetView() {
+      c.ty = 0; c.tp = 0; c.tz = 1; c.tpx = 0; c.tpy = 0;
+      clampView();
+    }
+
+    function snapNow() {
+      if (rm) { c.yaw = c.ty; c.pitch = c.tp; c.zoom = c.tz; c.px = c.tpx; c.py = c.tpy; renderOne(c, performance.now()); }
     }
 
     var placeholder = document.createComment('cv-slot'), backdrop = null;
@@ -607,89 +684,142 @@
       }
       renderOne(c, performance.now());
     }
-    addEventListener('keydown', function (e) { if (e.key === 'Escape' && wrap.classList.contains('big')) setExpanded(false); });
+
+    addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && wrap.classList.contains('big')) { setExpanded(false); return; }
+      if (!c.hv && !wrap.classList.contains('big')) return;
+      var tagN = (e.target && e.target.tagName) || '';
+      if (tagN === 'INPUT' || tagN === 'TEXTAREA' || tagN === 'SELECT') return;
+      if (e.key === '1' || e.code === 'Numpad1') { c.ty = 0; c.tp = -0.22; clampView(); }
+      else if (e.key === '3' || e.code === 'Numpad3') { c.ty = -1.12; c.tp = -0.05; clampView(); }
+      else if (e.key === '7' || e.code === 'Numpad7') { c.ty = 0; c.tp = 0.65; clampView(); }
+      else if (e.key === '0' || e.code === 'Numpad0' || e.key === 'r' || e.key === 'R' || e.key === 'Home' || e.key === '.') { resetView(); }
+      else if (e.key === 'g' || e.key === 'G') { setTool(c.tool === 'pan' ? 'orbit' : 'pan'); return; }
+      else if (e.key === '+' || e.key === '=' || e.code === 'NumpadAdd') { zoomAt(c.tz * 1.18, 330, 235); }
+      else if (e.key === '-' || e.code === 'NumpadSubtract') { zoomAt(c.tz / 1.18, 330, 235); }
+      else return;
+      snapNow();
+    });
 
     ctrl.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       var act = b.dataset.act;
-      if (act === 'in') c.tz += 0.2;
-      else if (act === 'out') c.tz -= 0.2;
-      else if (act === 'rst') { c.ty = 0; c.tp = 0; c.tz = 1; c.tpx = 0; c.tpy = 0; }
+      if (act === 'orbit' || act === 'pan') { setTool(act); return; }
+      if (act === 'in') zoomAt(c.tz * 1.2, 330, 235);
+      else if (act === 'out') zoomAt(c.tz / 1.2, 330, 235);
+      else if (act === 'rst') resetView();
       else if (act === 'exp') { setExpanded(!wrap.classList.contains('big')); return; }
-      clampView();
-      if (rm) { syncGlobals(c); c.yaw = c.ty; c.pitch = c.tp; c.zoom = c.tz; c.px = c.tpx; c.py = c.tpy; renderOne(c, performance.now()); }
+      snapNow();
     });
 
-    /* Full mouse + touch (1-finger orbit, 2-finger pinch zoom & pan, hover wheel zoom, double-click reset) */
-    var ptrs = new Map(), pinch0 = 0, zoom0 = 1, mid0 = null, pan0 = null, dragging = false, sx = 0, sy = 0, yaw0 = 0, pitch0 = 0;
+    /* Full Blender viewport controls: MMB/Drag=Orbit, Shift+MMB/RMB/Move=Pan, Ctrl+MMB=Dolly, Wheel=Zoom to Cursor, 1/3/7/0=Views */
+    var ptrs = new Map(), pinch0 = 0, zoom0 = 1, mid0 = null, pan0 = { x: 0, y: 0 }, mode = '';
+    var sx = 0, sy = 0, mx0 = 330, my0 = 235, yaw0 = 0, pitch0 = 0, moved = false;
+
+    function toCanvas(clientX, clientY) {
+      var r = c.getBoundingClientRect();
+      return { x: (clientX - r.left) * (W / (r.width || 1)), y: (clientY - r.top) * (H / (r.height || 1)), w: r.width || W, h: r.height || H };
+    }
+
     c.addEventListener('pointerdown', function (e) {
       c.setPointerCapture(e.pointerId);
       ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
       c.hv = true;
+      var pt = toCanvas(e.clientX, e.clientY);
       if (ptrs.size === 1) {
-        dragging = true; c.classList.add('dragging');
-        sx = e.clientX; sy = e.clientY; yaw0 = c.ty; pitch0 = c.tp;
+        sx = e.clientX; sy = e.clientY; mx0 = pt.x; my0 = pt.y;
+        yaw0 = c.ty; pitch0 = c.tp; zoom0 = c.tz;
+        pan0 = { x: c.tpx, y: c.tpy };
+        moved = false;
+        if (e.button === 1 && e.ctrlKey || (e.button === 0 && e.ctrlKey) || (e.button === 2 && e.altKey)) mode = 'zoom';
+        else if (e.button === 2 || e.shiftKey || (e.button === 0 && c.tool === 'pan')) mode = 'pan';
+        else mode = 'orbit';
+        if (e.button === 1) e.preventDefault();
+        c.classList.add('dragging');
+        c.classList.toggle('pan-mode', mode === 'pan');
+        c.classList.toggle('zooming', mode === 'zoom');
       } else if (ptrs.size === 2) {
-        dragging = false;
+        mode = 'pinch';
         var arr = Array.from(ptrs.values());
         pinch0 = Math.hypot(arr[0].x - arr[1].x, arr[0].y - arr[1].y);
         zoom0 = c.tz;
-        mid0 = { x: (arr[0].x + arr[1].x) / 2, y: (arr[0].y + arr[1].y) / 2 };
+        var mMid = toCanvas((arr[0].x + arr[1].x) / 2, (arr[0].y + arr[1].y) / 2);
+        mid0 = mMid;
         pan0 = { x: c.tpx, y: c.tpy };
       }
     });
+
     c.addEventListener('pointermove', function (e) {
       c.hv = true;
       if (!ptrs.has(e.pointerId)) return;
       ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (ptrs.size === 1 && dragging) {
-        var r = c.getBoundingClientRect();
-        var dx = (e.clientX - sx) / Math.max(200, r.width);
-        var dy = (e.clientY - sy) / Math.max(150, r.height);
-        if (e.shiftKey || e.buttons === 2) {
-          c.tpx = pan0 ? pan0.x : c.tpx + (e.movementX || 0);
-          c.tpy = pan0 ? pan0.y : c.tpy + (e.movementY || 0);
-        } else {
-          c.ty = yaw0 + dx * 1.9;
-          c.tp = pitch0 + dy * 0.9;
+      if (Math.hypot(e.clientX - sx, e.clientY - sy) > 4) moved = true;
+      var r = c.getBoundingClientRect();
+      if (ptrs.size === 1) {
+        if (mode === 'pan') {
+          c.tpx = pan0.x + (e.clientX - sx) * (W / (r.width || 1));
+          c.tpy = pan0.y + (e.clientY - sy) * (H / (r.height || 1));
+          clampView();
+        } else if (mode === 'zoom') {
+          var dyZ = (e.clientY - sy) / Math.max(120, r.height);
+          var newZ = zoom0 * Math.exp(-dyZ * 2.6);
+          c.tz = zoom0; c.tpx = pan0.x; c.tpy = pan0.y;
+          zoomAt(newZ, mx0, my0);
+        } else if (mode === 'orbit') {
+          var dx = (e.clientX - sx) / Math.max(200, r.width);
+          var dy = (e.clientY - sy) / Math.max(150, r.height);
+          c.ty = yaw0 + dx * 2.2;
+          c.tp = pitch0 + dy * 1.1;
+          clampView();
         }
-        clampView();
       } else if (ptrs.size === 2 && pinch0 > 10) {
         var arr = Array.from(ptrs.values());
         var dist = Math.hypot(arr[0].x - arr[1].x, arr[0].y - arr[1].y);
-        c.tz = zoom0 * (dist / pinch0);
-        var mid = { x: (arr[0].x + arr[1].x) / 2, y: (arr[0].y + arr[1].y) / 2 };
+        var mid = toCanvas((arr[0].x + arr[1].x) / 2, (arr[0].y + arr[1].y) / 2);
         c.tpx = pan0.x + (mid.x - mid0.x);
         c.tpy = pan0.y + (mid.y - mid0.y);
+        c.tz = zoom0 * (dist / pinch0);
         clampView();
       }
-      if (rm) { c.yaw = c.ty; c.pitch = c.tp; c.zoom = c.tz; c.px = c.tpx; c.py = c.tpy; renderOne(c, performance.now()); }
+      snapNow();
     });
+
     function endPtr(e) {
+      if (!moved && e.type === 'pointerup' && e.button === 0 && c._giz) {
+        var pt = toCanvas(e.clientX, e.clientY);
+        for (var i = 0; i < c._giz.length; i++) {
+          var ax = c._giz[i];
+          if (Math.hypot(pt.x - ax.p.x, pt.y - ax.p.y) < 12) {
+            c.ty = ax.v[0]; c.tp = ax.v[1]; clampView(); snapNow(); break;
+          }
+        }
+      }
       ptrs.delete(e.pointerId);
       if (ptrs.size < 2) pinch0 = 0;
-      if (ptrs.size === 0) { dragging = false; c.classList.remove('dragging'); }
+      if (ptrs.size === 0) {
+        mode = '';
+        c.classList.remove('dragging', 'zooming');
+        c.classList.toggle('pan-mode', c.tool === 'pan');
+      }
     }
     c.addEventListener('pointerup', endPtr);
     c.addEventListener('pointercancel', endPtr);
     c.addEventListener('pointerleave', function () { c.hv = false; });
+    c.addEventListener('mousedown', function (e) { if (e.button === 1) e.preventDefault(); });
     c.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-    c.addEventListener('dblclick', function () {
-      c.ty = 0; c.tp = 0; c.tz = 1; c.tpx = 0; c.tpy = 0;
-      updateZoomLabel();
-      if (rm) { c.yaw = 0; c.pitch = 0; c.zoom = 1; c.px = 0; c.py = 0; renderOne(c, performance.now()); }
-    });
+    c.addEventListener('dblclick', function () { resetView(); snapNow(); });
     c.addEventListener('wheel', function (e) {
       e.preventDefault();
       c.hv = true;
-      c.tz += (e.deltaY < 0 ? 0.14 : -0.14);
-      clampView();
-      if (rm) { c.zoom = c.tz; renderOne(c, performance.now()); }
+      var pt = toCanvas(e.clientX, e.clientY);
+      var factor = e.ctrlKey ? Math.exp(-e.deltaY * 0.008) : (e.deltaY < 0 ? 1.12 : 1 / 1.12);
+      zoomAt(c.tz * factor, pt.x, pt.y);
+      snapNow();
     }, { passive: false });
 
     g = c.g; pal(); syncGlobals(c);
     for (var i = 0; i < 180; i++) sc.step(.03);
-    sc.draw(0);
+    renderOne(c, 0);
     c.vis = false;
     new IntersectionObserver(function (es) {
       c.vis = es[0].isIntersecting;
@@ -705,13 +835,14 @@
       cvs.forEach(function (c) {
         var panel = c.closest('.panel');
         if (c.sc && c.vis && (!panel || panel.classList.contains('show'))) {
-          c.yaw += (c.ty - c.yaw) * .16;
-          c.pitch += (c.tp - c.pitch) * .16;
-          c.zoom += (c.tz - c.zoom) * .18;
-          c.px += (c.tpx - c.px) * .18;
-          c.py += (c.tpy - c.py) * .18;
+          c.yaw += (c.ty - c.yaw) * .18;
+          c.pitch += (c.tp - c.pitch) * .18;
+          c.zoom += (c.tz - c.zoom) * .22;
+          c.px += (c.tpx - c.px) * .22;
+          c.py += (c.tpy - c.py) * .22;
           g = c.g; setFs(c); pal(); syncGlobals(c);
           c.sc.step(dt * (c.hv ? 1.2 : 1)); c.sc.draw(ts);
+          axisGizmo(c);
         }
       });
       requestAnimationFrame(f);
