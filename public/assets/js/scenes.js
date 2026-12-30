@@ -183,11 +183,11 @@
   function conveyorRail(x0, x1, halfW, side) {
     var fx = Math.cos(YAW) + Math.sin(YAW);
     if (side > 0) {
-      box3D(x0, halfW - .04, 3.29, x1, halfW + .05, 3.62, '#10B981', '#059669', '#047857');
+      box3D(x0, halfW - .04, 3.29, x1, halfW + .05, 3.62, '#475569', '#334155', '#1E293B');
       box3D(x0, halfW + .05, 3.29, x1, halfW + .14, 3.62, '#E2E8F0', '#94A3B8', '#64748B');
     } else {
       box3D(x0, -halfW - .14, 3.29, x1, -halfW - .05, 3.62, '#E2E8F0', '#94A3B8', '#64748B');
-      box3D(x0, -halfW - .05, 3.29, x1, -halfW + .04, 3.62, '#10B981', '#059669', '#047857');
+      box3D(x0, -halfW - .05, 3.29, x1, -halfW + .04, 3.62, '#475569', '#334155', '#1E293B');
     }
     var ks = fx >= 0 ? [2.1, 8.6] : [8.6, 2.1];
     ks.forEach(function (kx) {
