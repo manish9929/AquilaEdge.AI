@@ -74,20 +74,6 @@
     poly([t0, t1, t2, t3], topC, strokeC, lw);
   }
 
-  function wireBox3D(x0, y0, z0, x1, y1, z1, col, lw) {
-    var a0 = iso(x0, y0, z0), a1 = iso(x1, y0, z0), a2 = iso(x1, y1, z0), a3 = iso(x0, y1, z0);
-    var b0 = iso(x0, y0, z1), b1 = iso(x1, y0, z1), b2 = iso(x1, y1, z1), b3 = iso(x0, y1, z1);
-    var fx = Math.cos(YAW) + Math.sin(YAW), fy = Math.cos(YAW) - Math.sin(YAW);
-    g.strokeStyle = col; g.lineWidth = lw || 1.7;
-    g.beginPath();
-    g.moveTo(b0[0], b0[1]); g.lineTo(b1[0], b1[1]); g.lineTo(b2[0], b2[1]); g.lineTo(b3[0], b3[1]); g.closePath();
-    if (fx >= 0) { g.moveTo(b1[0], b1[1]); g.lineTo(a1[0], a1[1]); g.lineTo(a2[0], a2[1]); g.lineTo(b2[0], b2[1]); }
-    else { g.moveTo(b0[0], b0[1]); g.lineTo(a0[0], a0[1]); g.lineTo(a3[0], a3[1]); g.lineTo(b3[0], b3[1]); }
-    if (fy >= 0) { g.moveTo(b3[0], b3[1]); g.lineTo(a3[0], a3[1]); g.lineTo(a2[0], a2[1]); g.lineTo(b2[0], b2[1]); }
-    else { g.moveTo(b0[0], b0[1]); g.lineTo(a0[0], a0[1]); g.lineTo(a1[0], a1[1]); g.lineTo(b1[0], b1[1]); }
-    g.stroke();
-  }
-
   function brk(x, y, w, h, l) {
     g.beginPath();
     g.moveTo(x, y + l); g.lineTo(x, y); g.lineTo(x + l, y);
@@ -255,7 +241,7 @@
     bm.addColorStop(1, 'rgba(56,189,248,.03)');
     poly([lensTip, z3, z2, z1], bm);
     poly([lensTip, z0, z3], bm);
-    poly([z0, z1, z2, z3], flash > 0 ? (col === P.bad ? 'rgba(251,113,133,.18)' : 'rgba(52,211,153,.16)') : 'rgba(56,189,248,.08)', col, 1.3);
+    poly([z0, z1, z2, z3], flash > 0 ? (col === P.bad ? 'rgba(251,113,133,.16)' : 'rgba(52,211,153,.14)') : 'rgba(56,189,248,.07)');
 
     /* articulated 2-segment ball-joint arm from mast plate to camera rear */
     var jBase = iso(cx, postY + .24, tz - .72);
@@ -351,7 +337,7 @@
       var m = this, fx = Math.cos(YAW) + Math.sin(YAW), fy = Math.cos(YAW) - Math.sin(YAW); pal();
       studioFloor();
       var mCol = m.flash > 0 ? (m.mood === 'bad' ? P.bad : P.ok) : P.sky;
-      var drawChute = function () { box3D(6.4, 1.28, 1.84, 8.2, 2.75, 2.08, '#334155', '#1E293B', '#0F172A', P.bad, 1); };
+      var drawChute = function () { box3D(6.4, 1.28, 1.84, 8.2, 2.75, 2.08, '#334155', '#1E293B', '#0F172A'); };
       var drawPusher = function () {
         box3D(6.8, -1.80, 2.26, 7.6, -1.32, 2.66, '#475569', '#334155', '#1E293B');
         box3D(7.05, -1.32, 2.38, 7.35, -1.32 + m.push * 1.28, 2.56, '#CBD5E1', '#94A3B8', '#64748B');
@@ -360,7 +346,7 @@
         list.forEach(function (p) {
           var wy = Math.min(1.95, p.ft * 2.4), drop = p.ft > .4 ? (p.ft - .4) * .45 : 0;
           var wx = p.x, z0 = BELT_Z + .01 - drop;
-          box3D(wx - .38, wy - .38, z0, wx + .38, wy + .38, z0 + .56, '#CBD5E1', '#94A3B8', '#64748B', P.bad, 1);
+          box3D(wx - .38, wy - .38, z0, wx + .38, wy + .38, z0 + .56, '#CBD5E1', '#94A3B8', '#64748B');
           var c0 = iso(wx - .2, wy - .15, z0 + .57), c1 = iso(wx + .16, wy + .08, z0 + .57), c2 = iso(wx - .04, wy + .25, z0 + .57);
           g.strokeStyle = '#E11D48'; g.lineWidth = 2.2;
           g.beginPath(); g.moveTo(c0[0], c0[1]); g.lineTo(c1[0], c1[1]); g.lineTo(c2[0], c2[1]); g.stroke();
@@ -401,7 +387,6 @@
         }
         if (wx > 3.6 && wx < 6.5) {
           var col = !p.done ? P.sky : (p.bad ? P.bad : P.ok);
-          wireBox3D(wx - .46, -.46, z0 - .02, wx + .46, .46, z0 + .66, col, 1.7);
           var tp = iso(wx - .4, -.4, z0 + .78);
           tagUp(tp[0] - 20, tp[1], !p.done ? 'SCANNING' : (p.bad ? 'DEFECT' : 'OK 99%'), col, P.onTag);
         }
@@ -515,7 +500,6 @@
         if (wx > 4.2 && wx < 6.4) focus = p;
         if (wx > 4.0 && wx < 7.5) {
           var bad = !p.h || p.z, col = bad ? P.bad : P.ok;
-          wireBox3D(wx - .36, wy - .36, 0, wx + .36, wy + .36, 2.45, col, 1.7);
           var tp = iso(wx - .35, wy - .35, 2.55);
           tagUp(tp[0] - 20, tp[1], !p.h ? 'NO HELMET' : (p.z ? 'ZONE BREACH' : 'PPE OK'), col, P.onTag);
         }
@@ -598,11 +582,7 @@
         if (a.x < 0.25 || a.x > 10.5) return;
         var p = iso(a.x, a.y, BELT_Z + .22);
         drawApple(p[0], p[1], 10.5 * ZOOM, a.tint);
-        if (a.x > 4.2 && a.x < 6.1) {
-          inView++;
-          var col = a.counted ? P.ok : P.sky;
-          wireBox3D(a.x - .28, a.y - .28, BELT_Z + .01, a.x + .28, a.y + .28, BELT_Z + .62, col, 1.5);
-        }
+        if (a.x > 4.2 && a.x < 6.1) inView++;
       });
 
       if (fy >= 0) conveyorRail(0.2, 10.6, 1.2, 1);
