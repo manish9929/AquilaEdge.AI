@@ -60,25 +60,31 @@
     if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw || 1; g.stroke(); }
   }
 
-  /* Depth-aware 3D box (automatically picks visible side faces across full ±55 deg yaw!) */
+  /* Depth-aware 3D box (exact view-normal culling & shading across full orbit) */
   function box3D(x0, y0, z0, x1, y1, z1, topC, leftC, rightC, strokeC, lw) {
     var t0 = iso(x0, y0, z1), t1 = iso(x1, y0, z1), t2 = iso(x1, y1, z1), t3 = iso(x0, y1, z1);
     var b0 = iso(x0, y0, z0), b1 = iso(x1, y0, z0), b2 = iso(x1, y1, z0), b3 = iso(x0, y1, z0);
-    if (YAW > -0.78) poly([t3, t2, b2, b3], leftC, strokeC, lw);
-    else poly([t0, t1, b1, b0], leftC, strokeC, lw);
-    if (YAW < 0.78) poly([t1, t2, b2, b1], rightC, strokeC, lw);
-    else poly([t0, t3, b3, b0], rightC, strokeC, lw);
+    var fx = Math.cos(YAW) + Math.sin(YAW), fy = Math.cos(YAW) - Math.sin(YAW);
+    var xPts = fx >= 0 ? [t1, t2, b2, b1] : [t0, t3, b3, b0];
+    var yPts = fy >= 0 ? [t3, t2, b2, b3] : [t0, t1, b1, b0];
+    var xCol = (fx >= 0 ? 1 : -1) * fy < 0 ? leftC : rightC;
+    var yCol = -(fy >= 0 ? 1 : -1) * fx < 0 ? leftC : rightC;
+    poly(xPts, xCol, strokeC, lw);
+    poly(yPts, yCol, strokeC, lw);
     poly([t0, t1, t2, t3], topC, strokeC, lw);
   }
 
   function wireBox3D(x0, y0, z0, x1, y1, z1, col, lw) {
     var a0 = iso(x0, y0, z0), a1 = iso(x1, y0, z0), a2 = iso(x1, y1, z0), a3 = iso(x0, y1, z0);
     var b0 = iso(x0, y0, z1), b1 = iso(x1, y0, z1), b2 = iso(x1, y1, z1), b3 = iso(x0, y1, z1);
+    var fx = Math.cos(YAW) + Math.sin(YAW), fy = Math.cos(YAW) - Math.sin(YAW);
     g.strokeStyle = col; g.lineWidth = lw || 1.7;
     g.beginPath();
     g.moveTo(b0[0], b0[1]); g.lineTo(b1[0], b1[1]); g.lineTo(b2[0], b2[1]); g.lineTo(b3[0], b3[1]); g.closePath();
-    g.moveTo(b1[0], b1[1]); g.lineTo(a1[0], a1[1]); g.lineTo(a2[0], a2[1]); g.lineTo(b2[0], b2[1]);
-    g.moveTo(b3[0], b3[1]); g.lineTo(a3[0], a3[1]); g.lineTo(a2[0], a2[1]);
+    if (fx >= 0) { g.moveTo(b1[0], b1[1]); g.lineTo(a1[0], a1[1]); g.lineTo(a2[0], a2[1]); g.lineTo(b2[0], b2[1]); }
+    else { g.moveTo(b0[0], b0[1]); g.lineTo(a0[0], a0[1]); g.lineTo(a3[0], a3[1]); g.lineTo(b3[0], b3[1]); }
+    if (fy >= 0) { g.moveTo(b3[0], b3[1]); g.lineTo(a3[0], a3[1]); g.lineTo(a2[0], a2[1]); g.lineTo(b2[0], b2[1]); }
+    else { g.moveTo(b0[0], b0[1]); g.lineTo(a0[0], a0[1]); g.lineTo(a1[0], a1[1]); g.lineTo(b1[0], b1[1]); }
     g.stroke();
   }
 
@@ -155,43 +161,24 @@
 
   /* Raised modular slat-top conveyor (tall industrial waist height, belt top at z = 2.35) */
   var BELT_Z = 2.35;
-  function conveyorBack(x0, x1, halfW, t, speed) {
+  function conveyorLegs(x0, x1, halfW) {
     var s0 = iso(x0 + .1, -halfW - .2, 0), s1 = iso(x1 - .1, -halfW - .2, 0), s2 = iso(x1 - .1, halfW + .3, 0), s3 = iso(x0 + .1, halfW + .3, 0);
     poly([s0, s1, s2, s3], P.shadow);
-
-    /* tall stainless steel pedestals + floor bases + rigid cross-brace */
-    [1.8, 9.0].forEach(function (px) {
+    var fx = Math.cos(YAW) + Math.sin(YAW);
+    var legs = fx >= 0 ? [1.8, 9.0] : [9.0, 1.8];
+    legs.forEach(function (px) {
       if (px < x0 || px > x1) return;
       box3D(px - .19, -.94, 0, px + .19, .94, .12, '#334155', '#1E293B', '#0F172A');
       box3D(px - .15, -.15, .12, px + .15, .15, 1.98, '#E2E8F0', '#94A3B8', '#64748B');
       box3D(px - .20, -.42, .88, px + .20, .42, 1.00, '#94A3B8', '#64748B', '#475569');
     });
+  }
 
-    /* far-side adjuster brackets + solid matte-charcoal star knobs */
-    [2.1, 8.6].forEach(function (kx) {
-      if (kx < x0 || kx > x1) return;
-      box3D(kx - .12, -halfW - .34, 1.84, kx + .12, -halfW - .14, 2.61, '#475569', '#334155', '#1E293B');
-      var rod = iso(kx, -halfW - .58, 2.45), rodIn = iso(kx, -halfW - .14, 2.45);
-      g.strokeStyle = '#334155'; g.lineWidth = 3.2; ln(rod[0], rod[1], rodIn[0], rodIn[1]);
-      box3D(kx - .13, -halfW - .35, 2.61, kx + .13, -halfW - .13, 2.77, '#334155', '#1E293B', '#0F172A', '#64748B', .8);
-    });
-
-    /* aluminum frame bed */
+  function conveyorBelt(x0, x1, halfW, t, speed) {
+    var fx = Math.cos(YAW) + Math.sin(YAW);
     box3D(x0, -halfW - .06, 1.96, x1, halfW + .06, 2.22, '#CBD5E1', '#94A3B8', '#64748B');
-
-    /* side-mounted aluminum gearbox + blue electric motor at front drive end */
-    box3D(x1 - .82, halfW + .06, 1.86, x1 - .14, halfW + .48, 2.32, '#CBD5E1', '#94A3B8', '#64748B');
-    box3D(x1 - .74, halfW + .12, 1.40, x1 - .22, halfW + .50, 1.86, '#2563EB', '#1D4ED8', '#1E3A8A');
-
-    /* warm grey-taupe modular slat-top belt */
     box3D(x0 + .06, -halfW + .04, 2.22, x1 - .06, halfW - .04, BELT_Z, '#A69C95', '#877E77', '#6E665F');
 
-    /* far-side aluminum C-channel + green UHMW guide rail */
-    var edgeC = HOVER ? P.sky : null;
-    box3D(x0, -halfW - .14, 2.24, x1, -halfW - .05, 2.57, '#E2E8F0', '#94A3B8', '#64748B', edgeC, 1);
-    box3D(x0, -halfW - .05, 2.24, x1, -halfW + .04, 2.57, '#10B981', '#059669', '#047857');
-
-    /* moving modular slats + alternating center hinge knuckles */
     var span = x1 - x0 - .22, slats = 26;
     for (var s = 0; s < slats; s++) {
       var u = (s * (span / slats) + (t / 1000) * speed) % span;
@@ -203,25 +190,36 @@
       g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 1.4;
       ln(h0[0], h0[1], h1[0], h1[1]);
     }
+    var endX = fx >= 0 ? x1 - .05 : x0 + .05;
     for (var r = 0; r < 3; r++) {
       var rz = 2.27 - r * .11;
-      var re = iso(x1 - .05, -halfW + .06, rz), rf = iso(x1 - .05, halfW - .06, rz);
+      var re = iso(endX, -halfW + .06, rz), rf = iso(endX, halfW - .06, rz);
       g.strokeStyle = 'rgba(30,25,22,.6)'; g.lineWidth = 1.5;
       ln(re[0], re[1], rf[0], rf[1]);
     }
   }
 
-  function conveyorFront(x0, x1, halfW) {
+  function conveyorRail(x0, x1, halfW, side) {
     var edgeC = HOVER ? P.sky : null;
-    box3D(x0, halfW - .04, 2.24, x1, halfW + .05, 2.57, '#10B981', '#059669', '#047857');
-    box3D(x0, halfW + .05, 2.24, x1, halfW + .14, 2.57, '#E2E8F0', '#94A3B8', '#64748B', edgeC, 1);
-
-    [2.1, 8.6].forEach(function (kx) {
+    var fx = Math.cos(YAW) + Math.sin(YAW);
+    if (side > 0) {
+      box3D(x1 - .82, halfW + .06, 1.86, x1 - .14, halfW + .48, 2.32, '#CBD5E1', '#94A3B8', '#64748B');
+      box3D(x1 - .74, halfW + .12, 1.40, x1 - .22, halfW + .50, 1.86, '#2563EB', '#1D4ED8', '#1E3A8A');
+      box3D(x0, halfW - .04, 2.24, x1, halfW + .05, 2.57, '#10B981', '#059669', '#047857');
+      box3D(x0, halfW + .05, 2.24, x1, halfW + .14, 2.57, '#E2E8F0', '#94A3B8', '#64748B', edgeC, 1);
+    } else {
+      box3D(x0, -halfW - .14, 2.24, x1, -halfW - .05, 2.57, '#E2E8F0', '#94A3B8', '#64748B', edgeC, 1);
+      box3D(x0, -halfW - .05, 2.24, x1, -halfW + .04, 2.57, '#10B981', '#059669', '#047857');
+    }
+    var ks = fx >= 0 ? [2.1, 8.6] : [8.6, 2.1];
+    ks.forEach(function (kx) {
       if (kx < x0 || kx > x1) return;
-      box3D(kx - .12, halfW + .14, 1.84, kx + .12, halfW + .34, 2.61, '#475569', '#334155', '#1E293B');
-      var rod = iso(kx, halfW + .14, 2.45), rodOut = iso(kx, halfW + .62, 2.45);
+      var yA = side > 0 ? halfW + .14 : -halfW - .34;
+      var yB = side > 0 ? halfW + .34 : -halfW - .14;
+      box3D(kx - .12, yA, 1.84, kx + .12, yB, 2.61, '#475569', '#334155', '#1E293B');
+      var rod = iso(kx, side * (halfW + .14), 2.45), rodOut = iso(kx, side * (halfW + .58), 2.45);
       g.strokeStyle = '#334155'; g.lineWidth = 3.2; ln(rod[0], rod[1], rodOut[0], rodOut[1]);
-      box3D(kx - .13, halfW + .13, 2.61, kx + .13, halfW + .35, 2.77, '#334155', '#1E293B', '#0F172A', '#64748B', .8);
+      box3D(kx - .13, yA - .01, 2.61, kx + .13, yB + .01, 2.77, '#334155', '#1E293B', '#0F172A', '#64748B', .8);
     });
   }
 
@@ -350,21 +348,42 @@
       m.parts = m.parts.filter(function (p) { return p.x < 11.2 && p.ft < 1.1; });
     },
     draw: function (t) {
-      var m = this, flip = YAW > 0.78; pal();
+      var m = this, fx = Math.cos(YAW) + Math.sin(YAW), fy = Math.cos(YAW) - Math.sin(YAW); pal();
       studioFloor();
       var mCol = m.flash > 0 ? (m.mood === 'bad' ? P.bad : P.ok) : P.sky;
-      if (flip) conveyorFront(0.2, 10.6, 1.15);
-      else mastBack(5.0, 1.55, 5.25);
-      conveyorBack(0.2, 10.6, 1.15, t, 1.45);
+      var drawChute = function () { box3D(6.4, 1.28, 1.84, 8.2, 2.75, 2.08, '#334155', '#1E293B', '#0F172A', P.bad, 1); };
+      var drawPusher = function () {
+        box3D(6.8, -1.80, 2.26, 7.6, -1.32, 2.66, '#475569', '#334155', '#1E293B');
+        box3D(7.05, -1.32, 2.38, 7.35, -1.32 + m.push * 1.28, 2.56, '#CBD5E1', '#94A3B8', '#64748B');
+      };
+      var drawRejected = function (list) {
+        list.forEach(function (p) {
+          var wy = Math.min(1.95, p.ft * 2.4), drop = p.ft > .4 ? (p.ft - .4) * .45 : 0;
+          var wx = p.x, z0 = BELT_Z + .01 - drop;
+          box3D(wx - .38, wy - .38, z0, wx + .38, wy + .38, z0 + .56, '#CBD5E1', '#94A3B8', '#64748B', P.bad, 1);
+          var c0 = iso(wx - .2, wy - .15, z0 + .57), c1 = iso(wx + .16, wy + .08, z0 + .57), c2 = iso(wx - .04, wy + .25, z0 + .57);
+          g.strokeStyle = '#E11D48'; g.lineWidth = 2.2;
+          g.beginPath(); g.moveTo(c0[0], c0[1]); g.lineTo(c1[0], c1[1]); g.lineTo(c2[0], c2[1]); g.stroke();
+        });
+      };
 
-      /* reject steel chute + pneumatic diverter cylinder at raised belt height */
-      box3D(6.4, 1.28, 1.84, 8.2, 2.75, 2.08, '#334155', '#1E293B', '#0F172A', P.bad, 1);
-      box3D(6.8, -1.65, 2.26, 7.6, -1.18, 2.66, '#475569', '#334155', '#1E293B');
-      box3D(7.05, -1.18, 2.38, 7.35, -1.18 + m.push * 1.25, 2.56, '#CBD5E1', '#94A3B8', '#64748B');
+      var rejected = m.parts.filter(function (p) { return p.ft > .1; });
+      if (fy >= 0) {
+        mastBack(5.0, 1.55, 5.25);
+        conveyorLegs(0.2, 10.6, 1.15);
+        conveyorRail(0.2, 10.6, 1.15, -1);
+        drawPusher();
+      } else {
+        drawChute();
+        drawRejected(rejected);
+        conveyorRail(0.2, 10.6, 1.15, 1);
+        conveyorLegs(0.2, 10.6, 1.15);
+      }
+      conveyorBelt(0.2, 10.6, 1.15, t, 1.45);
 
-      var focus = null, best = 1e9, rejected = [];
-      m.parts.slice().sort(function (a, b) { return a.x - b.x; }).forEach(function (p) {
-        if (p.ft > .1) { rejected.push(p); return; }
+      var focus = null, best = 1e9;
+      m.parts.slice().sort(function (a, b) { return (a.x - b.x) * fx; }).forEach(function (p) {
+        if (p.ft > .1) return;
         var wx = p.x, z0 = BELT_Z + .01;
         if (wx < 0.25 || wx > 10.4) return;
         box3D(wx - .38, -.38, z0, wx + .38, .38, z0 + .56, '#CBD5E1', '#94A3B8', '#64748B');
@@ -388,17 +407,15 @@
         }
       });
 
-      if (!flip) conveyorFront(0.2, 10.6, 1.15);
-      else mastBack(5.0, 1.55, 5.25);
-
-      rejected.forEach(function (p) {
-        var wy = Math.min(1.95, p.ft * 2.4), drop = p.ft > .4 ? (p.ft - .4) * .45 : 0;
-        var wx = p.x, z0 = BELT_Z + .01 - drop;
-        box3D(wx - .38, wy - .38, z0, wx + .38, wy + .38, z0 + .56, '#CBD5E1', '#94A3B8', '#64748B', P.bad, 1);
-        var c0 = iso(wx - .2, wy - .15, z0 + .57), c1 = iso(wx + .16, wy + .08, z0 + .57), c2 = iso(wx - .04, wy + .25, z0 + .57);
-        g.strokeStyle = '#E11D48'; g.lineWidth = 2.2;
-        g.beginPath(); g.moveTo(c0[0], c0[1]); g.lineTo(c1[0], c1[1]); g.lineTo(c2[0], c2[1]); g.stroke();
-      });
+      if (fy >= 0) {
+        drawChute();
+        conveyorRail(0.2, 10.6, 1.15, 1);
+        drawRejected(rejected);
+      } else {
+        conveyorRail(0.2, 10.6, 1.15, -1);
+        drawPusher();
+        mastBack(5.0, 1.55, 5.25);
+      }
 
       camHead(5.0, 1.55, 4.1, 5.9, 1.05, mCol, m.flash, BELT_Z + .01, 5.25);
 
@@ -449,7 +466,7 @@
       m.ps = m.ps.filter(function (p) { return p.wx < 11.0; });
     },
     draw: function (t) {
-      var m = this, gl = Math.min(1, m.alert); pal();
+      var m = this, gl = Math.min(1, m.alert), fx = Math.cos(YAW) + Math.sin(YAW), fy = Math.cos(YAW) - Math.sin(YAW); pal();
       studioFloor();
       box3D(0.2, -1.35, -0.08, 10.6, 1.35, 0, P.walkway, P.walkwaySide, P.walkwaySide);
       var yl0 = iso(0.3, -1.2, .01), yl1 = iso(10.5, -1.2, .01);
@@ -458,10 +475,14 @@
       var z0 = iso(6.6, -1.1, .02), z1 = iso(9.0, -1.1, .02), z2 = iso(9.0, 1.1, .02), z3 = iso(6.6, 1.1, .02);
       poly([z0, z1, z2, z3], 'rgba(225,29,72,.18)', P.bad, 1.6);
 
-      mastBack(5.2, 1.55, 4.45);
+      if (fy >= 0) mastBack(5.2, 1.55, 4.45);
 
       var focus = null;
-      m.ps.slice().sort(function (a, b) { return (a.b ? 1 : 0) - (b.b ? 1 : 0); }).forEach(function (p) {
+      m.ps.slice().sort(function (a, b) {
+        var da = fx * a.wx + fy * (a.b ? 0.52 : -0.45);
+        var db = fx * b.wx + fy * (b.b ? 0.52 : -0.45);
+        return da - db;
+      }).forEach(function (p) {
         var wy = p.b ? 0.52 : -0.45, wx = p.wx;
         if (wx < 0.2 || wx > 10.4) return;
         var pt = iso(wx, wy, 0), sw = Math.sin(p.ph) * 6 * ZOOM;
@@ -500,6 +521,7 @@
         }
       });
 
+      if (fy < 0) mastBack(5.2, 1.55, 4.45);
       camHead(5.2, 1.55, 4.3, 6.1, 1.15, gl > 0 ? P.bad : P.sky, gl, .02, 4.45);
 
       hmiMonitor('WORKERS', pad(m.seen, 4), '#F8FAFC', 'ALERTS', pad(m.viol, 4), m.viol ? P.bad : P.ok);
@@ -555,18 +577,24 @@
       m.ap = m.ap.filter(function (a) { return a.x < 10.8; });
     },
     draw: function (t) {
-      var m = this, flip = YAW > 0.78; pal();
+      var m = this, fx = Math.cos(YAW) + Math.sin(YAW), fy = Math.cos(YAW) - Math.sin(YAW); pal();
       studioFloor();
-      if (flip) conveyorFront(0.2, 10.6, 1.2);
-      else mastBack(5.15, 1.6, 5.25);
-      conveyorBack(0.2, 10.6, 1.2, t, 1.25);
+      if (fy >= 0) {
+        mastBack(5.15, 1.6, 5.25);
+        conveyorLegs(0.2, 10.6, 1.2);
+        conveyorRail(0.2, 10.6, 1.2, -1);
+      } else {
+        conveyorRail(0.2, 10.6, 1.2, 1);
+        conveyorLegs(0.2, 10.6, 1.2);
+      }
+      conveyorBelt(0.2, 10.6, 1.2, t, 1.25);
 
       var cL = iso(5.15, -1.16, BELT_Z + .02), cR = iso(5.15, 1.16, BELT_Z + .02);
       g.strokeStyle = m.flash > 0 ? P.ok : P.sky; g.lineWidth = 2.2;
       ln(cL[0], cL[1], cR[0], cR[1]);
 
       var inView = 0;
-      m.ap.slice().sort(function (a, b) { return a.x - b.x; }).forEach(function (a) {
+      m.ap.slice().sort(function (a, b) { return (a.x - b.x) * fx + (a.y - b.y) * fy; }).forEach(function (a) {
         if (a.x < 0.25 || a.x > 10.5) return;
         var p = iso(a.x, a.y, BELT_Z + .22);
         drawApple(p[0], p[1], 10.5 * ZOOM, a.tint);
@@ -577,8 +605,8 @@
         }
       });
 
-      if (!flip) conveyorFront(0.2, 10.6, 1.2);
-      else mastBack(5.15, 1.6, 5.25);
+      if (fy >= 0) conveyorRail(0.2, 10.6, 1.2, 1);
+      else { conveyorRail(0.2, 10.6, 1.2, -1); mastBack(5.15, 1.6, 5.25); }
       camHead(5.15, 1.6, 4.35, 5.95, 1.12, m.flash > 0 ? P.ok : P.sky, m.flash, BELT_Z + .01, 5.25);
 
       hmiMonitor('COUNTED', pad(m.total, 4), P.ok, 'IN ZONE', pad(inView, 2), P.sky);
