@@ -43,9 +43,9 @@
     var rx = dx * ca - dy * sa, ry = dx * sa + dy * ca;
     var gx = 5.4 + rx, gy = ry;
     var kx = Math.max(7.5, Math.min(25, 13.5 + PITCH * 18));
-    var kz = Math.max(13, Math.min(30, 22 - PITCH * 12));
+    var kz = Math.max(12, Math.min(28, 20.5 - PITCH * 11));
     var sx = 334 + ((gx - 5.4) - gy) * 23;
-    var sy = 232 + ((gx - 5.4) + gy) * kx - (z || 0) * kz;
+    var sy = 244 + ((gx - 5.4) + gy) * kx - (z || 0) * kz;
     var cx = 334, cy = 220;
     return [cx + (sx - cx) * ZOOM + PANX, cy + (sy - cy) * ZOOM + PANY];
   }
@@ -145,8 +145,8 @@
     if (c) c._giz = axes;
   }
 
-  /* Raised modular slat-top conveyor (tall industrial waist height, belt top at z = 2.35) */
-  var BELT_Z = 2.35;
+  /* Raised modular slat-top conveyor (tall industrial height, belt top at z = 2.90) */
+  var BELT_Z = 2.90;
   function conveyorLegs(x0, x1, halfW) {
     var s0 = iso(x0 + .1, -halfW - .2, 0), s1 = iso(x1 - .1, -halfW - .2, 0), s2 = iso(x1 - .1, halfW + .3, 0), s3 = iso(x0 + .1, halfW + .3, 0);
     poly([s0, s1, s2, s3], P.shadow);
@@ -155,15 +155,15 @@
     legs.forEach(function (px) {
       if (px < x0 || px > x1) return;
       box3D(px - .19, -.94, 0, px + .19, .94, .12, '#334155', '#1E293B', '#0F172A');
-      box3D(px - .15, -.15, .12, px + .15, .15, 1.98, '#E2E8F0', '#94A3B8', '#64748B');
-      box3D(px - .20, -.42, .88, px + .20, .42, 1.00, '#94A3B8', '#64748B', '#475569');
+      box3D(px - .15, -.15, .12, px + .15, .15, 2.53, '#E2E8F0', '#94A3B8', '#64748B');
+      box3D(px - .20, -.42, 1.18, px + .20, .42, 1.30, '#94A3B8', '#64748B', '#475569');
     });
   }
 
   function conveyorBelt(x0, x1, halfW, t, speed) {
     var fx = Math.cos(YAW) + Math.sin(YAW);
-    box3D(x0, -halfW - .06, 1.96, x1, halfW + .06, 2.22, '#CBD5E1', '#94A3B8', '#64748B');
-    box3D(x0 + .06, -halfW + .04, 2.22, x1 - .06, halfW - .04, BELT_Z, '#A69C95', '#877E77', '#6E665F');
+    box3D(x0, -halfW - .06, 2.51, x1, halfW + .06, 2.77, '#CBD5E1', '#94A3B8', '#64748B');
+    box3D(x0 + .06, -halfW + .04, 2.77, x1 - .06, halfW - .04, BELT_Z, '#A69C95', '#877E77', '#6E665F');
 
     var span = x1 - x0 - .22, slats = 26;
     for (var s = 0; s < slats; s++) {
@@ -178,7 +178,7 @@
     }
     var endX = fx >= 0 ? x1 - .05 : x0 + .05;
     for (var r = 0; r < 3; r++) {
-      var rz = 2.27 - r * .11;
+      var rz = 2.82 - r * .11;
       var re = iso(endX, -halfW + .06, rz), rf = iso(endX, halfW - .06, rz);
       g.strokeStyle = 'rgba(30,25,22,.6)'; g.lineWidth = 1.5;
       ln(re[0], re[1], rf[0], rf[1]);
@@ -189,23 +189,23 @@
     var edgeC = HOVER ? P.sky : null;
     var fx = Math.cos(YAW) + Math.sin(YAW);
     if (side > 0) {
-      box3D(x1 - .82, halfW + .06, 1.86, x1 - .14, halfW + .48, 2.32, '#CBD5E1', '#94A3B8', '#64748B');
-      box3D(x1 - .74, halfW + .12, 1.40, x1 - .22, halfW + .50, 1.86, '#2563EB', '#1D4ED8', '#1E3A8A');
-      box3D(x0, halfW - .04, 2.24, x1, halfW + .05, 2.57, '#10B981', '#059669', '#047857');
-      box3D(x0, halfW + .05, 2.24, x1, halfW + .14, 2.57, '#E2E8F0', '#94A3B8', '#64748B', edgeC, 1);
+      box3D(x1 - .82, halfW + .06, 2.41, x1 - .14, halfW + .48, 2.87, '#CBD5E1', '#94A3B8', '#64748B');
+      box3D(x1 - .74, halfW + .12, 1.95, x1 - .22, halfW + .50, 2.41, '#2563EB', '#1D4ED8', '#1E3A8A');
+      box3D(x0, halfW - .04, 2.79, x1, halfW + .05, 3.12, '#10B981', '#059669', '#047857');
+      box3D(x0, halfW + .05, 2.79, x1, halfW + .14, 3.12, '#E2E8F0', '#94A3B8', '#64748B', edgeC, 1);
     } else {
-      box3D(x0, -halfW - .14, 2.24, x1, -halfW - .05, 2.57, '#E2E8F0', '#94A3B8', '#64748B', edgeC, 1);
-      box3D(x0, -halfW - .05, 2.24, x1, -halfW + .04, 2.57, '#10B981', '#059669', '#047857');
+      box3D(x0, -halfW - .14, 2.79, x1, -halfW - .05, 3.12, '#E2E8F0', '#94A3B8', '#64748B', edgeC, 1);
+      box3D(x0, -halfW - .05, 2.79, x1, -halfW + .04, 3.12, '#10B981', '#059669', '#047857');
     }
     var ks = fx >= 0 ? [2.1, 8.6] : [8.6, 2.1];
     ks.forEach(function (kx) {
       if (kx < x0 || kx > x1) return;
       var yA = side > 0 ? halfW + .14 : -halfW - .34;
       var yB = side > 0 ? halfW + .34 : -halfW - .14;
-      box3D(kx - .12, yA, 1.84, kx + .12, yB, 2.61, '#475569', '#334155', '#1E293B');
-      var rod = iso(kx, side * (halfW + .14), 2.45), rodOut = iso(kx, side * (halfW + .58), 2.45);
+      box3D(kx - .12, yA, 2.39, kx + .12, yB, 3.16, '#475569', '#334155', '#1E293B');
+      var rod = iso(kx, side * (halfW + .14), 3.00), rodOut = iso(kx, side * (halfW + .58), 3.00);
       g.strokeStyle = '#334155'; g.lineWidth = 3.2; ln(rod[0], rod[1], rodOut[0], rodOut[1]);
-      box3D(kx - .13, yA - .01, 2.61, kx + .13, yB + .01, 2.77, '#334155', '#1E293B', '#0F172A', '#64748B', .8);
+      box3D(kx - .13, yA - .01, 3.16, kx + .13, yB + .01, 3.32, '#334155', '#1E293B', '#0F172A', '#64748B', .8);
     });
   }
 
@@ -337,10 +337,10 @@
       var m = this, fx = Math.cos(YAW) + Math.sin(YAW), fy = Math.cos(YAW) - Math.sin(YAW); pal();
       studioFloor();
       var mCol = m.flash > 0 ? (m.mood === 'bad' ? P.bad : P.ok) : P.sky;
-      var drawChute = function () { box3D(6.4, 1.28, 1.84, 8.2, 2.75, 2.08, '#334155', '#1E293B', '#0F172A'); };
+      var drawChute = function () { box3D(6.4, 1.28, 2.39, 8.2, 2.75, 2.63, '#334155', '#1E293B', '#0F172A'); };
       var drawPusher = function () {
-        box3D(6.8, -1.80, 2.26, 7.6, -1.32, 2.66, '#475569', '#334155', '#1E293B');
-        box3D(7.05, -1.32, 2.38, 7.35, -1.32 + m.push * 1.28, 2.56, '#CBD5E1', '#94A3B8', '#64748B');
+        box3D(6.8, -1.80, 2.81, 7.6, -1.32, 3.21, '#475569', '#334155', '#1E293B');
+        box3D(7.05, -1.32, 2.93, 7.35, -1.32 + m.push * 1.28, 3.11, '#CBD5E1', '#94A3B8', '#64748B');
       };
       var drawRejected = function (list) {
         list.forEach(function (p) {
@@ -355,7 +355,7 @@
 
       var rejected = m.parts.filter(function (p) { return p.ft > .1; });
       if (fy >= 0) {
-        mastBack(5.0, 1.55, 5.25);
+        mastBack(5.0, 1.55, 5.75);
         conveyorLegs(0.2, 10.6, 1.15);
         conveyorRail(0.2, 10.6, 1.15, -1);
         drawPusher();
@@ -399,10 +399,10 @@
       } else {
         conveyorRail(0.2, 10.6, 1.15, -1);
         drawPusher();
-        mastBack(5.0, 1.55, 5.25);
+        mastBack(5.0, 1.55, 5.75);
       }
 
-      camHead(5.0, 1.55, 4.1, 5.9, 1.05, mCol, m.flash, BELT_Z + .01, 5.25);
+      camHead(5.0, 1.55, 4.1, 5.9, 1.05, mCol, m.flash, BELT_Z + .01, 5.75);
 
       hmiMonitor('PASSED', pad(m.ok, 4), P.ok, 'REJECTED', pad(m.bad, 4), P.bad);
       if (focus) {
@@ -564,7 +564,7 @@
       var m = this, fx = Math.cos(YAW) + Math.sin(YAW), fy = Math.cos(YAW) - Math.sin(YAW); pal();
       studioFloor();
       if (fy >= 0) {
-        mastBack(5.15, 1.6, 5.25);
+        mastBack(5.15, 1.6, 5.75);
         conveyorLegs(0.2, 10.6, 1.2);
         conveyorRail(0.2, 10.6, 1.2, -1);
       } else {
@@ -586,8 +586,8 @@
       });
 
       if (fy >= 0) conveyorRail(0.2, 10.6, 1.2, 1);
-      else { conveyorRail(0.2, 10.6, 1.2, -1); mastBack(5.15, 1.6, 5.25); }
-      camHead(5.15, 1.6, 4.35, 5.95, 1.12, m.flash > 0 ? P.ok : P.sky, m.flash, BELT_Z + .01, 5.25);
+      else { conveyorRail(0.2, 10.6, 1.2, -1); mastBack(5.15, 1.6, 5.75); }
+      camHead(5.15, 1.6, 4.35, 5.95, 1.12, m.flash > 0 ? P.ok : P.sky, m.flash, BELT_Z + .01, 5.75);
 
       hmiMonitor('COUNTED', pad(m.total, 4), P.ok, 'IN ZONE', pad(inView, 2), P.sky);
       drawApple(52, 368, 10.5, 1);
