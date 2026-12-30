@@ -181,15 +181,12 @@
   }
 
   function conveyorRail(x0, x1, halfW, side) {
-    var edgeC = HOVER ? P.sky : null;
     var fx = Math.cos(YAW) + Math.sin(YAW);
     if (side > 0) {
-      box3D(x1 - .82, halfW + .06, 2.91, x1 - .14, halfW + .48, 3.37, '#CBD5E1', '#94A3B8', '#64748B');
-      box3D(x1 - .74, halfW + .12, 2.45, x1 - .22, halfW + .50, 2.91, '#2563EB', '#1D4ED8', '#1E3A8A');
       box3D(x0, halfW - .04, 3.29, x1, halfW + .05, 3.62, '#10B981', '#059669', '#047857');
-      box3D(x0, halfW + .05, 3.29, x1, halfW + .14, 3.62, '#E2E8F0', '#94A3B8', '#64748B', edgeC, 1);
+      box3D(x0, halfW + .05, 3.29, x1, halfW + .14, 3.62, '#E2E8F0', '#94A3B8', '#64748B');
     } else {
-      box3D(x0, -halfW - .14, 3.29, x1, -halfW - .05, 3.62, '#E2E8F0', '#94A3B8', '#64748B', edgeC, 1);
+      box3D(x0, -halfW - .14, 3.29, x1, -halfW - .05, 3.62, '#E2E8F0', '#94A3B8', '#64748B');
       box3D(x0, -halfW - .05, 3.29, x1, -halfW + .04, 3.62, '#10B981', '#059669', '#047857');
     }
     var ks = fx >= 0 ? [2.1, 8.6] : [8.6, 2.1];
