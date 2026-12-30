@@ -44,9 +44,9 @@
     var gx = 5.4 + rx, gy = ry;
     var kx = Math.max(7.5, Math.min(25, 13.5 + PITCH * 18));
     var kz = Math.max(11, Math.min(25, 18.8 - PITCH * 10));
-    var sx = 334 + ((gx - 5.4) - gy) * 23;
+    var sx = 318 + ((gx - 5.4) - gy) * 23;
     var sy = 252 + ((gx - 5.4) + gy) * kx - (z || 0) * kz;
-    var cx = 334, cy = 220;
+    var cx = 318, cy = 220;
     return [cx + (sx - cx) * ZOOM + PANX, cy + (sy - cy) * ZOOM + PANY];
   }
 
@@ -204,6 +204,27 @@
     });
   }
 
+  /* Open-top 3D drop/collection crate with true hollow interior occlusion at any orbit angle */
+  function dropBin3D(x0, y0, z0, x1, y1, z1, topC, leftC, rightC, inC, trimC, drawInside) {
+    var s0 = iso(x0 + .06, y0 + .06, 0), s1 = iso(x1 + .12, y0 + .06, 0), s2 = iso(x1 + .12, y1 + .12, 0), s3 = iso(x0 + .06, y1 + .12, 0);
+    poly([s0, s1, s2, s3], P.shadow);
+    var t = .14, fx = Math.cos(YAW) + Math.sin(YAW), fy = Math.cos(YAW) - Math.sin(YAW);
+    box3D(x0, y0, z0, x1, y1, z0 + .16, inC, leftC, rightC);
+    var wFarX = function () { box3D(fx >= 0 ? x0 : x1 - t, y0, z0 + .16, fx >= 0 ? x0 + t : x1, y1, z1, topC, leftC, rightC); };
+    var wFarY = function () { box3D(x0, fy >= 0 ? y0 : y1 - t, z0 + .16, x1, fy >= 0 ? y0 + t : y1, z1, topC, leftC, rightC); };
+    var wNearX = function () { box3D(fx >= 0 ? x1 - t : x0, y0, z0 + .16, fx >= 0 ? x1 : x0 + t, y1, z1, topC, leftC, rightC); };
+    var wNearY = function () { box3D(x0, fy >= 0 ? y1 - t : y0, z0 + .16, x1, fy >= 0 ? y1 : y0 + t, z1, topC, leftC, rightC); };
+    wFarX(); wFarY();
+    if (drawInside) drawInside();
+    wNearX(); wNearY();
+    if (trimC) {
+      var bx0 = fx >= 0 ? x1 - .01 : x0, bx1 = fx >= 0 ? x1 + .02 : x0 + .01;
+      var by0 = fy >= 0 ? y1 - .01 : y0, by1 = fy >= 0 ? y1 + .02 : y0 + .01;
+      box3D(bx0, y0 + .16, z1 - .42, bx1, y1 - .16, z1 - .22, trimC, trimC, trimC);
+      box3D(x0 + .16, by0, z1 - .42, x1 - .16, by1, z1 - .22, trimC, trimC, trimC);
+    }
+  }
+
   /* Cantilevered 80/20 T-slot aluminum mast + square mounting plate + 4 silver bolts */
   function mastBack(cx, halfSpan, topZ) {
     var tz = topZ || 5.15, postY = -halfSpan - .18;
@@ -326,16 +347,14 @@
         }
         if (p.bad && p.done && p.x > 6.7) { p.ft += dt; if (p.ft < .35) m.push = 1; }
       });
-      m.parts = m.parts.filter(function (p) { return p.x < 11.2 && p.ft < 1.1; });
+      m.parts = m.parts.filter(function (p) { return p.x < 11.45 && p.ft < 1.15; });
     },
     draw: function (t) {
       var m = this, fx = Math.cos(YAW) + Math.sin(YAW), fy = Math.cos(YAW) - Math.sin(YAW); pal();
       studioFloor();
       var mCol = m.flash > 0 ? (m.mood === 'bad' ? P.bad : P.ok) : P.sky;
-      var drawChute = function () {
-        box3D(7.10, 1.88, 0, 7.46, 2.22, 2.89, '#475569', '#334155', '#1E293B');
-        box3D(6.4, 1.28, 2.89, 8.2, 2.75, 3.15, '#334155', '#1E293B', '#0F172A');
-      };
+      var drawRejectLip = function () { box3D(6.55, 1.24, 2.94, 8.05, 1.78, 3.12, '#64748B', '#475569', '#334155'); };
+      var drawEndLip = function () { box3D(10.56, -.82, 3.05, 10.98, .82, 3.24, '#94A3B8', '#64748B', '#475569'); };
       var drawPusherHousing = function () {
         box3D(6.8, -1.92, 3.20, 7.6, -1.38, 3.92, '#475569', '#334155', '#1E293B');
       };
@@ -344,46 +363,60 @@
         box3D(7.06, -1.38, 3.65, 7.34, reach, 3.83, '#E2E8F0', '#94A3B8', '#64748B');
         box3D(6.92, reach, 3.56, 7.48, reach + .08, 3.91, '#F97316', '#EA580C', '#C2410C');
       };
-      var drawRejected = function (list) {
-        list.forEach(function (p) {
-          var wy = Math.min(1.95, p.ft * 2.4), drop = p.ft > .4 ? (p.ft - .4) * .45 : 0;
-          var wx = p.x, z0 = BELT_Z + .01 - drop;
-          box3D(wx - .38, wy - .38, z0, wx + .38, wy + .38, z0 + .56, '#CBD5E1', '#94A3B8', '#64748B');
+      var drawPart = function (wx, wy, z0, isBad) {
+        box3D(wx - .38, wy - .38, z0, wx + .38, wy + .38, z0 + .56, '#CBD5E1', '#94A3B8', '#64748B');
+        var ctr = iso(wx, wy, z0 + .57);
+        g.fillStyle = '#0F172A'; g.beginPath(); g.ellipse(ctr[0], ctr[1], 7 * ZOOM, 4 * ZOOM, 0, 0, 6.3); g.fill();
+        g.strokeStyle = '#E2E8F0'; g.lineWidth = 1; g.stroke();
+        if (isBad) {
           var c0 = iso(wx - .2, wy - .15, z0 + .57), c1 = iso(wx + .16, wy + .08, z0 + .57), c2 = iso(wx - .04, wy + .25, z0 + .57);
           g.strokeStyle = '#E11D48'; g.lineWidth = 2.2;
           g.beginPath(); g.moveTo(c0[0], c0[1]); g.lineTo(c1[0], c1[1]); g.lineTo(c2[0], c2[1]); g.stroke();
-        });
+        }
       };
 
       var rejected = m.parts.filter(function (p) { return p.ft > .1; });
+      var rejAir = rejected.filter(function (p) { return p.ft <= .38; });
+      var rejInBin = rejected.filter(function (p) { return p.ft > .38; });
+      var passedEnd = m.parts.filter(function (p) { return p.ft <= .1 && p.x > 10.4 && p.x < 11.45; });
+      var drawRejBin = function () {
+        dropBin3D(6.45, 1.66, 0, 8.25, 3.00, 1.92, '#475569', '#334155', '#1E293B', '#090D16', '#E11D48', function () {
+          rejInBin.forEach(function (p) {
+            var wy = Math.min(2.35, .25 + p.ft * 2.15), u = (p.ft - .38) / .77;
+            drawPart(Math.min(7.7, p.x), wy, BELT_Z + .01 - u * u * 2.25, true);
+          });
+        });
+      };
+      var drawEndBin = function () {
+        dropBin3D(10.65, -.94, 0, 12.15, .94, 1.92, '#475569', '#334155', '#1E293B', '#0F172A', '#10B981', function () {
+          passedEnd.forEach(function (p) {
+            var tF = Math.max(0, (p.x - 10.45) / .95);
+            drawPart(Math.min(11.45, p.x), 0, BELT_Z + .01 - tF * tF * 2.25, p.bad);
+          });
+        });
+      };
+
+      if (fx < 0) drawEndBin();
       if (fy >= 0) {
         mastBack(5.0, 1.55, 6.15);
         conveyorLegs(0.2, 10.6, 1.15);
         conveyorRail(0.2, 10.6, 1.15, -1);
         drawPusherHousing();
       } else {
-        drawChute();
-        drawRejected(rejected);
+        drawRejBin();
+        drawRejectLip();
         conveyorRail(0.2, 10.6, 1.15, 1);
         conveyorLegs(0.2, 10.6, 1.15);
       }
       conveyorBelt(0.2, 10.6, 1.15, t, 1.45);
       if (fy >= 0) drawPusherBar();
 
-      var focus = null, best = 1e9;
+      var focus = null, best = 1e9, callouts = [];
       m.parts.slice().sort(function (a, b) { return (a.x - b.x) * fx; }).forEach(function (p) {
         if (p.ft > .1) return;
         var wx = p.x, z0 = BELT_Z + .01;
         if (wx < 0.25 || wx > 10.4) return;
-        box3D(wx - .38, -.38, z0, wx + .38, .38, z0 + .56, '#CBD5E1', '#94A3B8', '#64748B');
-        var ctr = iso(wx, 0, z0 + .57);
-        g.fillStyle = '#0F172A'; g.beginPath(); g.ellipse(ctr[0], ctr[1], 7 * ZOOM, 4 * ZOOM, 0, 0, 6.3); g.fill();
-        g.strokeStyle = '#E2E8F0'; g.lineWidth = 1; g.stroke();
-        if (p.bad) {
-          var c0 = iso(wx - .2, -.15, z0 + .57), c1 = iso(wx + .16, .08, z0 + .57), c2 = iso(wx - .04, .25, z0 + .57);
-          g.strokeStyle = '#E11D48'; g.lineWidth = 2.2;
-          g.beginPath(); g.moveTo(c0[0], c0[1]); g.lineTo(c1[0], c1[1]); g.lineTo(c2[0], c2[1]); g.stroke();
-        }
+        drawPart(wx, 0, z0, p.bad);
         if (Math.abs(wx - 5.0) < 2.2) {
           var d = Math.abs(wx - 5.0);
           if (d < best) { best = d; focus = p; }
@@ -391,22 +424,26 @@
         if (wx > 3.6 && wx < 6.5) {
           var col = !p.done ? P.sky : (p.bad ? P.bad : P.ok);
           var tp = iso(wx - .4, -.4, z0 + .78);
-          tagUp(tp[0] - 20, tp[1], !p.done ? 'SCANNING' : (p.bad ? 'DEFECT' : 'OK 99%'), col, P.onTag);
+          callouts.push({ x: tp[0] - 20, y: tp[1], txt: !p.done ? 'SCANNING' : (p.bad ? 'DEFECT' : 'OK 99%'), col: col });
         }
       });
 
       if (fy >= 0) {
-        drawChute();
+        drawRejectLip();
         conveyorRail(0.2, 10.6, 1.15, 1);
-        drawRejected(rejected);
+        rejAir.forEach(function (p) { drawPart(p.x, Math.min(2.35, .25 + p.ft * 2.15), BELT_Z + .01, true); });
+        drawRejBin();
       } else {
         conveyorRail(0.2, 10.6, 1.15, -1);
         drawPusherBar();
         drawPusherHousing();
         mastBack(5.0, 1.55, 6.15);
       }
+      drawEndLip();
+      if (fx >= 0) drawEndBin();
 
       camHead(5.0, 1.55, 4.1, 5.9, 1.05, mCol, m.flash, BELT_Z + .01, 6.15);
+      callouts.forEach(function (c) { tagUp(c.x, c.y, c.txt, c.col, P.onTag); });
 
       hmiMonitor('PASSED', pad(m.ok, 4), P.ok, 'REJECTED', pad(m.bad, 4), P.bad);
       if (focus) {
@@ -466,7 +503,7 @@
 
       if (fy >= 0) mastBack(5.2, 1.55, 4.45);
 
-      var focus = null;
+      var focus = null, sTags = [];
       m.ps.slice().sort(function (a, b) {
         var da = fx * a.wx + fy * (a.b ? 0.52 : -0.45);
         var db = fx * b.wx + fy * (b.b ? 0.52 : -0.45);
@@ -505,12 +542,13 @@
         if (wx > 4.0 && wx < 7.5) {
           var bad = !p.h || p.z, col = bad ? P.bad : P.ok;
           var tp = iso(wx - .35, wy - .35, 2.55);
-          tagUp(tp[0] - 20, tp[1], !p.h ? 'NO HELMET' : (p.z ? 'ZONE BREACH' : 'PPE OK'), col, P.onTag);
+          sTags.push({ x: tp[0] - 20, y: tp[1], txt: !p.h ? 'NO HELMET' : (p.z ? 'ZONE BREACH' : 'PPE OK'), col: col });
         }
       });
 
       if (fy < 0) mastBack(5.2, 1.55, 4.45);
       camHead(5.2, 1.55, 4.3, 6.1, 1.15, gl > 0 ? P.bad : P.sky, gl, .02, 4.45);
+      sTags.forEach(function (c) { tagUp(c.x, c.y, c.txt, c.col, P.onTag); });
 
       hmiMonitor('WORKERS', pad(m.seen, 4), '#F8FAFC', 'ALERTS', pad(m.viol, 4), m.viol ? P.bad : P.ok);
       if (focus) {
@@ -562,11 +600,23 @@
         a.x += dt * 1.25;
         if (!a.counted && a.x > 5.15) { a.counted = true; m.total++; m.flash = 1; }
       });
-      m.ap = m.ap.filter(function (a) { return a.x < 10.8; });
+      m.ap = m.ap.filter(function (a) { return a.x < 11.45; });
     },
     draw: function (t) {
       var m = this, fx = Math.cos(YAW) + Math.sin(YAW), fy = Math.cos(YAW) - Math.sin(YAW); pal();
       studioFloor();
+      var dropApples = m.ap.filter(function (a) { return a.x > 10.45 && a.x < 11.45; });
+      var drawHarvestBin = function () {
+        dropBin3D(10.65, -.98, 0, 12.15, .98, 1.92, '#475569', '#334155', '#1E293B', '#0F172A', '#38BDF8', function () {
+          dropApples.forEach(function (a) {
+            var tF = Math.max(0, (a.x - 10.45) / .95);
+            var p = iso(Math.min(11.45, a.x), a.y, BELT_Z + .22 - tF * tF * 2.25);
+            drawApple(p[0], p[1], 10.5 * ZOOM, a.tint);
+          });
+        });
+      };
+
+      if (fx < 0) drawHarvestBin();
       if (fy >= 0) {
         mastBack(5.15, 1.6, 6.15);
         conveyorLegs(0.2, 10.6, 1.2);
@@ -583,7 +633,7 @@
 
       var inView = 0;
       m.ap.slice().sort(function (a, b) { return (a.x - b.x) * fx + (a.y - b.y) * fy; }).forEach(function (a) {
-        if (a.x < 0.25 || a.x > 10.5) return;
+        if (a.x < 0.25 || a.x > 10.45) return;
         var p = iso(a.x, a.y, BELT_Z + .22);
         drawApple(p[0], p[1], 10.5 * ZOOM, a.tint);
         if (a.x > 4.2 && a.x < 6.1) inView++;
@@ -591,6 +641,8 @@
 
       if (fy >= 0) conveyorRail(0.2, 10.6, 1.2, 1);
       else { conveyorRail(0.2, 10.6, 1.2, -1); mastBack(5.15, 1.6, 6.15); }
+      box3D(10.56, -.86, 3.05, 10.98, .86, 3.24, '#94A3B8', '#64748B', '#475569');
+      if (fx >= 0) drawHarvestBin();
       camHead(5.15, 1.6, 4.35, 5.95, 1.12, m.flash > 0 ? P.ok : P.sky, m.flash, BELT_Z + .01, 6.15);
 
       hmiMonitor('COUNTED', pad(m.total, 4), P.ok, 'IN ZONE', pad(inView, 2), P.sky);
@@ -678,7 +730,7 @@
     function zoomAt(newZ, mx, my) {
       var oldZ = c.tz;
       newZ = Math.max(0.5, Math.min(3.5, newZ));
-      var cx = 334, cy = 220, ratio = newZ / oldZ;
+      var cx = 318, cy = 220, ratio = newZ / oldZ;
       c.tpx = (mx - cx) - (mx - cx - c.tpx) * ratio;
       c.tpy = (my - cy) - (my - cy - c.tpy) * ratio;
       c.tz = newZ;
@@ -730,8 +782,8 @@
       else if (e.key === '7' || e.code === 'Numpad7') { c.ty = 0; c.tp = 0.65; clampView(); }
       else if (e.key === '0' || e.code === 'Numpad0' || e.key === 'r' || e.key === 'R' || e.key === 'Home' || e.key === '.') { resetView(); }
       else if (e.key === 'g' || e.key === 'G') { setTool(c.tool === 'pan' ? 'orbit' : 'pan'); return; }
-      else if (e.key === '+' || e.key === '=' || e.code === 'NumpadAdd') { zoomAt(c.tz * 1.18, 330, 235); }
-      else if (e.key === '-' || e.code === 'NumpadSubtract') { zoomAt(c.tz / 1.18, 330, 235); }
+      else if (e.key === '+' || e.key === '=' || e.code === 'NumpadAdd') { zoomAt(c.tz * 1.18, 318, 220); }
+      else if (e.key === '-' || e.code === 'NumpadSubtract') { zoomAt(c.tz / 1.18, 318, 220); }
       else return;
       snapNow();
     });
@@ -740,8 +792,8 @@
       var b = e.target.closest('button'); if (!b) return;
       var act = b.dataset.act;
       if (act === 'orbit' || act === 'pan') { setTool(act); return; }
-      if (act === 'in') zoomAt(c.tz * 1.2, 330, 235);
-      else if (act === 'out') zoomAt(c.tz / 1.2, 330, 235);
+      if (act === 'in') zoomAt(c.tz * 1.2, 318, 220);
+      else if (act === 'out') zoomAt(c.tz / 1.2, 318, 220);
       else if (act === 'rst') resetView();
       else if (act === 'exp') { setExpanded(!wrap.classList.contains('big')); return; }
       snapNow();
