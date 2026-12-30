@@ -118,17 +118,45 @@
     if (nav) nav.classList.toggle('scrolled', h.scrollTop > 10);
   }, { passive: true });
 
-  /* rotating hero word */
-  var rot = $('#rot');
-  if (rot && !reduced) {
-    var words = (rot.dataset.words || rot.textContent).split('|'), wi = 0;
+  /* rotating hero word (touchable/clickable link to matching section + tab) */
+  var rot = $('#rot'), rotLink = $('#rotlink') || (rot && rot.closest('a'));
+  if (rot) {
+    var words = (rot.dataset.words || rot.textContent).split('|');
+    var targets = (rot.dataset.targets || '').split('|');
+    var wi = 0, rotPause = false;
+    var applyTarget = function (i) {
+      if (!rotLink || !targets[i]) return;
+      var parts = targets[i].split(':');
+      rotLink.setAttribute('href', parts[0] || '#');
+      if (parts[1] !== undefined) rotLink.dataset.tab = parts[1];
+      else delete rotLink.dataset.tab;
+    };
     rot.textContent = words[0];
-    setInterval(function () {
-      rot.className = 'rot out';
-      setTimeout(function () { wi = (wi + 1) % words.length; rot.textContent = words[wi]; rot.className = 'rot in'; }, 250);
-    }, 2300);
-  } else if (rot) {
-    rot.textContent = (rot.dataset.words || rot.textContent).split('|')[0];
+    applyTarget(0);
+    if (rotLink) {
+      rotLink.addEventListener('pointerenter', function () { rotPause = true; });
+      rotLink.addEventListener('pointerleave', function () { rotPause = false; });
+      rotLink.addEventListener('focus', function () { rotPause = true; });
+      rotLink.addEventListener('blur', function () { rotPause = false; });
+      rotLink.addEventListener('click', function () {
+        if (rotLink.dataset.tab !== undefined) {
+          var tb = $$('.tabs button')[rotLink.dataset.tab];
+          if (tb) tb.click();
+        }
+      });
+    }
+    if (!reduced) {
+      setInterval(function () {
+        if (rotPause) return;
+        rot.className = 'rot out';
+        setTimeout(function () {
+          wi = (wi + 1) % words.length;
+          rot.textContent = words[wi];
+          applyTarget(wi);
+          rot.className = 'rot in';
+        }, 250);
+      }, 2300);
+    }
   }
 
   /* mobile menu */

@@ -147,7 +147,11 @@ html.intro-lock,html.intro-lock body{overflow:hidden;height:100%}
 .hero h1{font-size:clamp(2.75rem,4.6vw,5rem);line-height:1.02;letter-spacing:-.04em}
 .w{display:inline-block;opacity:0;transform:translateY(18px);filter:blur(4px);animation:wordin .65s cubic-bezier(.2,.8,.2,1) forwards}
 .rotwrap{display:inline-block;position:relative;margin:.25rem 0}
-.rotwrap::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.08em;border-radius:2px;background:var(--grad);opacity:.7;box-shadow:0 0 18px var(--ac-sh)}
+a.rotwrap{text-decoration:none;cursor:pointer;border-radius:8px;padding:0 .08em;transition:background .2s,transform .2s}
+a.rotwrap:hover,a.rotwrap:focus-visible{background:var(--ac-soft)}
+a.rotwrap:active{transform:scale(.98)}
+.rotwrap::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.08em;border-radius:2px;background:var(--grad);opacity:.75;box-shadow:0 0 18px var(--ac-sh);transition:opacity .2s,height .2s}
+a.rotwrap:hover::after{opacity:1;height:.11em}
 .rot{display:inline-block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
 .rot.out{animation:rout .25s forwards}.rot.in{animation:rin .45s cubic-bezier(.2,.8,.2,1)}
 .hero p.sub{margin-top:1.5rem;font-size:1.1875rem;color:var(--muted);max-width:50ch;opacity:0;animation:fade .6s .38s forwards}
