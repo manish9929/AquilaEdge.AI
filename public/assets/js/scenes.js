@@ -423,8 +423,8 @@
         }
         if (wx > 3.6 && wx < 6.5) {
           var col = !p.done ? P.sky : (p.bad ? P.bad : P.ok);
-          var tp = iso(wx - .4, -.4, z0 + .78);
-          callouts.push({ x: tp[0] - 20, y: tp[1], txt: !p.done ? 'SCANNING' : (p.bad ? 'DEFECT' : 'OK 99%'), col: col });
+          var pt0 = iso(wx, .38, z0 + .36), tp = iso(wx, .85, z0 - .05);
+          callouts.push({ x: tp[0] - 26, y: tp[1], sx: pt0[0], sy: pt0[1], tx: tp[0], ty: tp[1], txt: !p.done ? 'SCANNING' : (p.bad ? 'DEFECT' : 'OK 99%'), col: col });
         }
       });
 
@@ -443,7 +443,10 @@
       if (fx >= 0) drawEndBin();
 
       camHead(5.0, 1.55, 4.1, 5.9, 1.05, mCol, m.flash, BELT_Z + .01, 6.15);
-      callouts.forEach(function (c) { tagUp(c.x, c.y, c.txt, c.col, P.onTag); });
+      callouts.forEach(function (c) {
+        g.strokeStyle = c.col; g.lineWidth = 1.2; ln(c.sx, c.sy, c.tx, c.ty);
+        tag(c.x, c.y, c.txt, c.col, P.onTag);
+      });
 
       hmiMonitor('PASSED', pad(m.ok, 4), P.ok, 'REJECTED', pad(m.bad, 4), P.bad);
       if (focus) {
