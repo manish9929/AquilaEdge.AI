@@ -200,6 +200,19 @@
     });
   });
 
+  /* 1-tap problem chips above contact form */
+  var qp = $$('.quick-picks button');
+  if (qp.length) {
+    qp.forEach(function (b) {
+      b.addEventListener('click', function () {
+        qp.forEach(function (x) { x.classList.toggle('on', x === b); });
+        var sel = $('#cf select[name="s"]'), msg = $('#cf textarea[name="m"]');
+        if (sel && b.dataset.svc) sel.value = b.dataset.svc;
+        if (msg && b.dataset.msg) { msg.value = b.dataset.msg; msg.focus(); }
+      });
+    });
+  }
+
   /* contact form: compose a message and open WhatsApp or email */
   var cf = $('#cf');
   if (cf) {

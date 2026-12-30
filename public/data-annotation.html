@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=9">
+<link rel="stylesheet" href="/assets/css/style.css?v=10">
 <script src="/assets/js/theme.js?v=2"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Service","name":"Data annotation and labeling","serviceType":"Data annotation","provider":{"@type":"Organization","name":"AVLOKTRA","url":"https://avloktra.vercel.app/"},"areaServed":"Worldwide","description":"Image and video annotation for computer vision and AI models, with multi-stage QA."}
@@ -200,7 +200,13 @@
 <section class="contact" id="contact"><div class="wrap">
 <span class="eyebrow rv" style="color:var(--matcha)">Start a free sample</span>
 <h2 class="rv">Send a sample batch. Test our quality free.</h2>
-<p class="lead rv">Tell us what you need labeled and roughly how much—we reply within 1 working day.</p>
+<p class="lead rv">Pick a label type or describe your dataset—we reply within 1 working day.</p>
+<div class="quick-picks rv" aria-label="Quick annotation examples">
+<button type="button" data-svc="Data annotation" data-msg="We need 2D bounding boxes labeled on images (COCO / YOLO format).">2D bounding boxes</button>
+<button type="button" data-svc="Data annotation" data-msg="We need tight polygons or pixel segmentation masks with object attributes.">Polygons &amp; masks</button>
+<button type="button" data-svc="Data annotation" data-msg="We need object tracking IDs across video frames.">Video tracking</button>
+<button type="button" data-svc="Data annotation" data-msg="We need keypoints / pose skeletons labeled on images or video.">Keypoints &amp; pose</button>
+</div>
 <form class="cform rv" id="cf">
 <input name="n" placeholder="Your name" aria-label="Your name" required autocomplete="name">
 <input name="c" placeholder="Company (optional)" aria-label="Company" autocomplete="organization">
@@ -239,6 +245,6 @@
 </div></footer>
 
 <script src="/assets/js/fx.js?v=2" defer></script>
-<script src="/assets/js/main.js?v=4" defer></script>
+<script src="/assets/js/main.js?v=5" defer></script>
 </body>
 </html>

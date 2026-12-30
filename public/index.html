@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=9">
+<link rel="stylesheet" href="/assets/css/style.css?v=10">
 <script src="/assets/js/theme.js?v=2"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"AVLOKTRA","url":"https://avloktra.vercel.app/","email":"manishsharma29841@gmail.com","telephone":"+91-9828580290","areaServed":"Worldwide","knowsAbout":["Computer vision","Automated visual inspection","Object counting","Data annotation","Image labeling"]}
@@ -77,31 +77,34 @@
 </div></div>
 
 <section id="services"><div class="wrap">
-<span class="eyebrow rv">What we do</span>
-<h2 class="rv">Three ways we help your team</h2>
-<p class="lead rv">Use our AI directly on your cameras, or have our engineers prepare clean training data for your own models.</p>
+<span class="eyebrow rv">What you get</span>
+<h2 class="rv">Pick what you need from us</h2>
+<p class="lead rv">Whether you run a factory floor or train your own AI models, here is exactly what you share and what we deliver.</p>
 <div class="svc">
 <article class="card rv">
 <div class="blobi"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#scan-search"/></svg></div>
-<h3>Quality inspection</h3>
-<p>Catch faulty parts and packaging mistakes before anything leaves your floor.</p>
-<ul><li><b>Surface checks:</b> spot cracks, dents, scratches, and missing parts</li><li><b>Label &amp; seal checks:</b> catch misprints and open packs</li><li><b>Safety monitoring:</b> flag missing helmets or restricted entry</li><li><b>Auto-reject ready:</b> trigger an alarm or line diverter</li></ul>
-<a class="link" href="#solutions">See how inspection works</a>
+<div class="svc-who">For factories &amp; packaging lines</div>
+<h3>Quality &amp; safety checks</h3>
+<p>Catch damaged goods, wrong labels, or unsafe floor behavior automatically.</p>
+<div class="io-box"><div><b>You share:</b> Your line or floor CCTV stream</div><div><b>You get:</b> Instant defect/PPE alerts, proof photos &amp; reject signal</div></div>
+<div class="svc-foot"><a class="btn sec sm" href="#contact" data-service="Visual inspection">Request inspection pilot</a><a class="link" href="#solutions">See 3D demo</a></div>
 </article>
 <article class="card rv">
 <div class="blobi p"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chart-column-increasing"/></svg></div>
+<div class="svc-who">For warehouses, gates &amp; lines</div>
 <h3>Live counting &amp; tracking</h3>
-<p>Replace manual tally sheets with exact, real-time counts on every shift.</p>
-<ul><li><b>Production lines:</b> count items moving on fast conveyors</li><li><b>People &amp; gates:</b> log footfall and truck entry/exit</li><li><b>Live dashboards:</b> totals updated automatically on screen</li><li><b>Clean records:</b> export shift reports in one click</li></ul>
-<a class="link" href="#solutions" data-tab="2">See counting in action</a>
+<p>Know exact box, fruit, vehicle, or footfall totals without manual tallying.</p>
+<div class="io-box"><div><b>You share:</b> Your conveyor or gate camera feed</div><div><b>You get:</b> 24/7 live counts, plate logs &amp; shift reports</div></div>
+<div class="svc-foot"><a class="btn sec sm" href="#contact" data-service="Counting and tracking">Request counting pilot</a><a class="link" href="#solutions" data-tab="2">See 3D demo</a></div>
 </article>
 <article class="card rv hl">
 <span class="badge">For AI &amp; ML teams</span>
 <div class="blobi g"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#square-dashed-mouse-pointer"/></svg></div>
+<div class="svc-who">For startups &amp; ML engineers</div>
 <h3>Data annotation &amp; labeling</h3>
-<p>Clean, human-verified training datasets delivered ready for your AI models.</p>
-<ul><li><b>Every label type:</b> boxes, polygons, pixel masks, and pose</li><li><b>Two-step review:</b> every batch checked by a senior reviewer</li><li><b>Ready to train:</b> delivered in COCO, YOLO, VOC, or custom formats</li></ul>
-<a class="link" href="/data-annotation">Explore data labeling</a>
+<p>Clean, double-checked datasets built to your classes and ready to train.</p>
+<div class="io-box"><div><b>You share:</b> Raw images/video &amp; label rules</div><div><b>You get:</b> 2x-reviewed COCO, YOLO, VOC, or mask files</div></div>
+<div class="svc-foot"><a class="btn pri sm" href="#contact" data-service="Data annotation">Request sample batch</a><a class="link" href="/data-annotation">Full details</a></div>
 </article>
 </div>
 </div></section>
@@ -220,7 +223,14 @@
 <section class="contact" id="contact"><div class="wrap">
 <span class="eyebrow rv" style="color:var(--matcha)">Get in touch</span>
 <h2 class="rv">Tell us what you want to automate or label.</h2>
-<p class="lead rv">Share a short note below—we reply on WhatsApp or email within 1 working day.</p>
+<p class="lead rv">Tap a quick option below or type your own—we reply on WhatsApp or email within 1 working day.</p>
+<div class="quick-picks rv" aria-label="Quick problem examples">
+<button type="button" data-svc="Visual inspection" data-msg="We want to automatically inspect defects / packaging on our production line cameras.">Defect check on conveyor</button>
+<button type="button" data-svc="Counting and tracking" data-msg="We want to count items automatically on our conveyor / line.">Count boxes or fruit</button>
+<button type="button" data-svc="Visual inspection" data-msg="We want helmet / PPE and restricted-zone alerts on our site cameras.">Helmet &amp; safety alerts</button>
+<button type="button" data-svc="Counting and tracking" data-msg="We want automated truck entry/exit logs and plate capture at our gate.">Warehouse gate &amp; trucks</button>
+<button type="button" data-svc="Data annotation" data-msg="We have image/video data that needs bounding boxes / segmentation labeling with QA.">Label images or video</button>
+</div>
 <form class="cform rv" id="cf">
 <input name="n" placeholder="Your name" aria-label="Your name" required autocomplete="name">
 <input name="c" placeholder="Company (optional)" aria-label="Company" autocomplete="organization">
@@ -252,7 +262,7 @@
 </div></footer>
 
 <script src="/assets/js/fx.js?v=2" defer></script>
-<script src="/assets/js/main.js?v=4" defer></script>
+<script src="/assets/js/main.js?v=5" defer></script>
 <script src="/assets/js/scenes.js?v=2" defer></script>
 </body>
 </html>

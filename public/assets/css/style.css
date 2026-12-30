@@ -313,6 +313,14 @@ a.rotwrap:hover::after{opacity:1;height:.11em}
 .pilotbox ul{margin:.85rem 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.65rem 1.5rem;color:var(--ink2);font-size:.95rem}
 .pilotbox li{display:flex;align-items:center;gap:.5rem}
 .pilotbox li::before{content:"✓";color:var(--c1);font-weight:700}
+.svc-who{font:700 .72rem "Inter";letter-spacing:.12em;text-transform:uppercase;color:var(--c1);margin-bottom:.35rem}
+.io-box{display:grid;gap:.45rem;margin-top:1rem;padding:.75rem .85rem;border-radius:10px;background:var(--soft);border:1px solid var(--line);font-size:.875rem;color:var(--ink2)}
+.io-box b{color:var(--ink)}
+.svc-foot{margin-top:auto;padding-top:1.25rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.svc-foot .link{margin-top:0;padding-top:0}
+.quick-picks{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem;max-width:51.25rem}
+.quick-picks button{font:500 .875rem "Inter",sans-serif;padding:.45rem .85rem;border-radius:999px;background:var(--surf);border:1px solid var(--line2);color:var(--ink2);cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.quick-picks button:hover,.quick-picks button.on{border-color:var(--c1);background:var(--ac-soft);color:var(--ink)}
 @media (max-width:960px){.cases,.pilotbox{grid-template-columns:1fr}}
 
 /* engagement models */
