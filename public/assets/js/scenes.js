@@ -243,11 +243,9 @@
       g.transform((pU[0] - pO[0]) / wL, (pU[1] - pO[1]) / wL, (pV[0] - pO[0]) / hL, (pV[1] - pO[1]) / hL, pO[0], pO[1]);
       g.fillStyle = '#0B1220'; g.fillRect(6, 8, 88, 64);
       g.fillStyle = '#38BDF8'; g.fillRect(6, 8, 88, 6);
-      g.fillStyle = '#F8FAFC'; g.font = '700 13px "JetBrains Mono",monospace';
+      g.fillStyle = '#F8FAFC'; g.font = '700 14px "JetBrains Mono",monospace';
       g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillText('AVLOKTRA', 50, 32);
-      g.fillStyle = '#94A3B8'; g.font = '600 7.5px "JetBrains Mono",monospace';
-      g.fillText('JETSON EDGE AI', 50, 48);
+      g.fillText('AVLOKTRA', 50, 37);
       g.fillStyle = '#22C55E'; g.beginPath(); g.arc(20, 62, 2.4, 0, 6.3); g.fill();
       g.fillStyle = '#38BDF8'; g.beginPath(); g.arc(29, 62, 2.4, 0, 6.3); g.fill();
       g.fillStyle = '#334155'; g.fillRect(52, 59, 34, 2.5); g.fillRect(52, 64, 34, 2.5);
