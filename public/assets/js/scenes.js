@@ -98,11 +98,6 @@
     var fg = g.createRadialGradient(340, 210, 30, 340, 220, 420);
     fg.addColorStop(0, P.bg2); fg.addColorStop(1, P.bg);
     g.fillStyle = fg; g.fillRect(0, 0, W, H);
-    g.strokeStyle = P.floorLine; g.lineWidth = 1;
-    for (var i = -3; i <= 15; i++) {
-      var a = iso(i, -4, 0), b = iso(i, 8, 0); ln(a[0], a[1], b[0], b[1]);
-      var c = iso(-3, i - 3, 0), d = iso(14, i - 3, 0); ln(c[0], c[1], d[0], d[1]);
-    }
   }
 
   function headerCap(txt) {
