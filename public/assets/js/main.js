@@ -1,7 +1,7 @@
 /* AVLOKTRA: shared page behaviour (nav, reveal, tabs, contact form) */
 (function () {
   var WA_NUMBER = '919828580290';
-  var EMAIL = 'dhpatel1409@gmail.com';
+  var EMAIL = 'manishsharma29841@gmail.com';
   var reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
