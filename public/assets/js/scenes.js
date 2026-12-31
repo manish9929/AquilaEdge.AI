@@ -644,13 +644,15 @@
   }
 
   var count = {
-    ap: [], sp: 0, n: 0, total: 0, flash: 0,
+    ap: [], sp: 0, nextSp: 0.42, n: 0, total: 0, flash: 0,
     step: function (dt) {
       var m = this; m.sp += dt;
-      if (m.sp > 0.54) {
+      if (m.sp > (m.nextSp || 0.45)) {
         m.sp = 0;
-        var lane = m.n++ % 2;
-        m.ap.push({ x: -0.3, y: lane ? -0.46 : 0.46, tint: (m.n % 5 === 0) ? 0 : (m.n % 2 ? 1 : 2), counted: false });
+        m.nextSp = 0.28 + Math.random() * 0.44;
+        var ry = -0.82 + Math.random() * 1.64;
+        var tint = Math.random() < 0.25 ? 0 : (Math.random() < 0.5 ? 1 : 2);
+        m.ap.push({ x: -0.3 + Math.random() * 0.18, y: ry, tint: tint, counted: false });
       }
       m.flash = Math.max(0, m.flash - dt * 2.4);
       m.ap.forEach(function (a) {
@@ -667,8 +669,8 @@
         dropBin3D(10.65, -.98, 0, 12.15, .98, 1.92, '#475569', '#334155', '#1E293B', '#0F172A', '#38BDF8', function () {
           dropApples.forEach(function (a) {
             var tF = Math.max(0, (a.x - 10.45) / .95);
-            var p = iso(Math.min(11.45, a.x), a.y, BELT_Z + .22 - tF * tF * 2.25);
-            drawApple(p[0], p[1], 10.5 * ZOOM, a.tint);
+            var p = iso(Math.min(11.45, a.x), a.y, BELT_Z + .18 - tF * tF * 2.25);
+            drawApple(p[0], p[1], 7.2 * ZOOM, a.tint);
           });
         });
       };
@@ -691,8 +693,8 @@
       var inView = 0;
       m.ap.slice().sort(function (a, b) { return (a.x - b.x) * fx + (a.y - b.y) * fy; }).forEach(function (a) {
         if (a.x < 0.25 || a.x > 10.45) return;
-        var p = iso(a.x, a.y, BELT_Z + .22);
-        drawApple(p[0], p[1], 10.5 * ZOOM, a.tint);
+        var p = iso(a.x, a.y, BELT_Z + .18);
+        drawApple(p[0], p[1], 7.2 * ZOOM, a.tint);
         if (a.x > 4.2 && a.x < 6.1) inView++;
       });
 
@@ -704,10 +706,24 @@
       camHead(5.15, 1.6, m.flash > 0 ? P.ok : P.sky, 6.85);
 
       hmiMonitor('COUNTED', pad(m.total, 4), P.ok, 'IN ZONE', pad(inView, 2), P.sky);
-      drawApple(56, 368, 10.5, 1);
-      drawApple(82, 354, 9.5, 2);
-      drawApple(106, 372, 10.5, 0);
-      g.save(); g.textAlign = 'center';
+      g.save();
+      g.beginPath(); g.rect(27, 331, 110, 86); g.clip();
+      /* moving belt stripes + center scan line inside live-stream pane */
+      var beltOff = ((t * 0.04) % 16);
+      g.strokeStyle = 'rgba(148,163,184,.12)'; g.lineWidth = 1;
+      for (var sx = 24 + beltOff; sx < 140; sx += 16) ln(sx, 336, sx, 396);
+      g.strokeStyle = m.flash > 0 ? P.ok : P.sky; g.lineWidth = 1.5;
+      ln(82, 334, 82, 398);
+      m.ap.forEach(function (a) {
+        if (a.x < 3.5 || a.x > 6.8) return;
+        var mx = 26 + ((a.x - 3.5) / 3.3) * 112;
+        var my = 366 + (a.y / 1.0) * 23;
+        drawApple(mx, my, 5.8, a.tint);
+        g.strokeStyle = a.counted ? P.ok : P.sky; g.lineWidth = 1.2;
+        brk(mx - 8, my - 8, 16, 16, 4);
+      });
+      g.fillStyle = P.monIn; g.fillRect(27, 399, 110, 18);
+      g.textAlign = 'center';
       g.font = MONO; g.fillStyle = P.ok; g.fillText('LIVE STREAM', 82, 412);
       g.restore();
       headerCap('CAM-03  ·  FRUIT LINE COUNT');
