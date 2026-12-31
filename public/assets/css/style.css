@@ -24,14 +24,11 @@
 html{font-size:100%;scroll-behavior:smooth;scroll-padding-top:4.75rem;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
 body{margin:0;background:transparent;
   color:var(--ink);font:400 1.125rem/1.65 "Inter",system-ui,sans-serif;overflow-x:hidden}
-body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
-  background:
-    linear-gradient(90deg,rgba(6,6,8,.62) 0%,rgba(6,6,8,.34) 38%,rgba(6,6,8,.16) 64%,rgba(6,6,8,.4) 100%),
-    linear-gradient(180deg,rgba(6,6,8,.5) 0%,rgba(6,6,8,.18) 26%,rgba(6,6,8,.18) 68%,rgba(6,6,8,.20) 100%)}
+body::after{content:none}
 body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
-  background:var(--bg) url("/assets/img/bg/bg-desktop.jpg?v=7") center center / cover no-repeat}
+  background:var(--bg) url("/assets/img/bg/bg-desktop.jpg?v=10") center center / cover no-repeat}
 @media (max-width:760px),(orientation:portrait){
-  body::before{background-image:url("/assets/img/bg/bg-mobile.jpg?v=7")}
+  body::before{background-image:url("/assets/img/bg/bg-mobile.jpg?v=10")}
 }
 ::selection{background:var(--c1);color:var(--ongrad)}
 h1,h2,h3,h4{font-family:"Space Grotesk","Inter",sans-serif;margin:0;line-height:1.08;letter-spacing:-.03em;font-weight:700;color:var(--ink);text-shadow:var(--read)}
@@ -58,12 +55,15 @@ section{padding:clamp(4.25rem,6.5vw,5.75rem) 0;position:relative}
 .bg-stage{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
 .bg-layer{position:absolute;inset:0;background:center center / cover no-repeat;opacity:0;transition:opacity 1.8s ease}
 .bg-layer.on{opacity:1}
-.earth-bg{display:block;position:fixed;left:50%;bottom:0;z-index:-2;pointer-events:none;width:max(145vw,1100px);height:max(145vw,1100px);transform:translate(-50%,91%) rotate(0deg);will-change:transform;animation:earthspin 360s linear infinite}
+.earth-bg{display:block;position:fixed;left:50%;bottom:0;z-index:-2;pointer-events:none;width:330.7vw;height:330.7vw;transform:translate(-50%,94.24%) rotate(0deg);will-change:transform;animation:earthspin 360s linear infinite}
 .earth-bg img{display:block;width:100%;height:100%;object-fit:contain;user-select:none}
 :root:not([data-theme="light"]) .earth-bg img{filter:drop-shadow(0 0 36px rgba(56,189,248,.22))}
-@keyframes earthspin{from{transform:translate(-50%,91%) rotate(0deg)}to{transform:translate(-50%,91%) rotate(360deg)}}
+@keyframes earthspin{from{transform:translate(-50%,94.24%) rotate(0deg)}to{transform:translate(-50%,94.24%) rotate(360deg)}}
+@keyframes earthspin-light{from{transform:translate(-50%,94.3%) rotate(0deg)}to{transform:translate(-50%,94.3%) rotate(360deg)}}
+@keyframes earthspin-m{from{transform:translate(-50%,92.38%) rotate(0deg)}to{transform:translate(-50%,92.38%) rotate(360deg)}}
+@keyframes earthspin-light-m{from{transform:translate(-50%,92.15%) rotate(0deg)}to{transform:translate(-50%,92.15%) rotate(360deg)}}
 @media (max-width:760px),(orientation:portrait){
-  .earth-bg{width:max(195vw,760px);height:max(195vw,760px)}
+  .earth-bg{width:256.5vw;height:256.5vw;transform:translate(-50%,92.38%);animation-name:earthspin-m}
 }
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:var(--fxop)}
 .spot{display:none}
@@ -451,7 +451,7 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.625
   --surf:#FFFFFF;--surf2:#FFFFFF;
   --soft:#D6E9FC;--soft2:#C5DFF9;
   --navbg:#D8ECFF;--navbg2:#D8ECFF;--footbg:#CEE5FC;--inbg:#FFFFFF;
-  --altbg:transparent;--trustbg:rgba(220,238,255,.92);--bandbg:transparent;
+  --altbg:transparent;--trustbg:transparent;--bandbg:transparent;
   --ac-soft:#F3ECFF;--ac-mid:#E5D6FF;--ac-bd:#B98FF8;--ac-sh:rgba(94,51,140,.2);--ac-spot:#F3ECFF;--ac-cur:#5E338C;--ac-g1:#A372F2;--ac-g2:#5E338C;
   --fxop:.45;
   --panel:#FFFFFF;--panel2:#FFFFFF;--panel-line:#C6DEF6;
@@ -459,15 +459,24 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.625
   color-scheme:light
 }
 [data-theme="light"] body{background:transparent}
-[data-theme="light"] body::before{z-index:-3;background:#DCEEFF url("/assets/img/bg/sky-light.webp?v=1") center top / cover no-repeat}
-[data-theme="light"] body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.42) 0%,rgba(220,238,255,.28) 42%,rgba(220,238,255,.62) 100%)}
+[data-theme="light"] body::before{z-index:-3;background:#7EB6EA url("/assets/img/bg/sky-light.jpg?v=4") center top / cover no-repeat}
+[data-theme="light"] nav,
+[data-theme="light"] nav.scrolled{border-bottom-color:transparent}
+[data-theme="light"] .alt,
+[data-theme="light"] .band,
+[data-theme="light"] .trust,
+[data-theme="light"] .contact{border-color:transparent}
+[data-theme="light"] body::after{content:none}
 [data-theme="light"] .lead{color:#27272A;text-shadow:0 1px 0 rgba(255,255,255,.92),0 10px 22px rgba(220,238,255,.9)}
 [data-theme="light"] h1,[data-theme="light"] h2,[data-theme="light"] h3,[data-theme="light"] h4,[data-theme="light"] .eyebrow,[data-theme="light"] .hero p.sub{text-shadow:0 1px 0 rgba(255,255,255,.9),0 10px 24px rgba(220,238,255,.88)}
 [data-theme="light"] :is(.card,.tile,.reason,.stat,.person,.panel,.flow,.faq details,.feed,.pilotbox,.note,.scene) :is(h1,h2,h3,h4,.lead,.eyebrow){text-shadow:none}
 [data-theme="light"] .eyebrow{color:var(--c1)}
 [data-theme="light"] .rot,[data-theme="light"] .grad{background-image:var(--grad);background-color:transparent;-webkit-background-clip:text;background-clip:text;filter:none}
 [data-theme="light"] .bg-stage{display:none}
-[data-theme="light"] .earth-bg{display:block}
+[data-theme="light"] .earth-bg{display:block;width:308.2vw;height:308.2vw;transform:translate(-50%,94.3%);animation-name:earthspin-light}
+@media (max-width:760px),(orientation:portrait){
+  [data-theme="light"] .earth-bg{width:238.7vw;height:238.7vw;transform:translate(-50%,92.15%);animation-name:earthspin-light-m}
+}
 [data-theme="light"] :is(.card,.tile,.reason,.stat,.panel,.flow,.person,.faq details,.feed){box-shadow:0 2px 6px rgba(15,23,42,.05)}
 [data-theme="light"] :is(.card,.tile,.reason,.stat,.person):hover{box-shadow:0 2px 6px rgba(15,23,42,.05);border-color:var(--panel-line)}
 [data-theme="light"] .btn.pri,[data-theme="light"] .btn.acc{box-shadow:0 10px 24px -12px rgba(10,13,18,.45)}
