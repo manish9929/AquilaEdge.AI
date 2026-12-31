@@ -70,18 +70,18 @@
   function initBirds() {
     birds = [];
     var flock = [
-      { rx: .08, ry: .68, s: 1.05, sp: .34, ph: 0.2, op: .82 },
-      { rx: .14, ry: .75, s: .78, sp: .29, ph: 1.4, op: .68 },
-      { rx: .20, ry: .64, s: .92, sp: .32, ph: 2.6, op: .76 },
-      { rx: .26, ry: .71, s: .66, sp: .27, ph: 3.7, op: .60 },
-      { rx: .34, ry: .61, s: 1.00, sp: .33, ph: 0.9, op: .80 },
-      { rx: .40, ry: .69, s: .84, sp: .30, ph: 4.5, op: .72 },
-      { rx: .48, ry: .77, s: .72, sp: .28, ph: 2.1, op: .64 },
-      { rx: .57, ry: .66, s: .96, sp: .33, ph: 5.2, op: .78 },
-      { rx: .65, ry: .73, s: .80, sp: .30, ph: 1.8, op: .70 },
-      { rx: .74, ry: .63, s: 1.08, sp: .35, ph: 3.3, op: .84 },
-      { rx: .83, ry: .70, s: .74, sp: .28, ph: 4.9, op: .66 },
-      { rx: .91, ry: .60, s: .90, sp: .31, ph: 0.5, op: .74 }
+      { rx: .08, ry: .86, s: .54, sp: .24, ph: 0.2, op: .82 },
+      { rx: .14, ry: .90, s: .42, sp: .20, ph: 1.4, op: .70 },
+      { rx: .20, ry: .84, s: .48, sp: .22, ph: 2.6, op: .76 },
+      { rx: .26, ry: .88, s: .36, sp: .19, ph: 3.7, op: .64 },
+      { rx: .34, ry: .82, s: .52, sp: .23, ph: 0.9, op: .80 },
+      { rx: .40, ry: .86, s: .44, sp: .21, ph: 4.5, op: .72 },
+      { rx: .48, ry: .91, s: .38, sp: .19, ph: 2.1, op: .66 },
+      { rx: .57, ry: .85, s: .50, sp: .23, ph: 5.2, op: .78 },
+      { rx: .65, ry: .89, s: .42, sp: .20, ph: 1.8, op: .70 },
+      { rx: .74, ry: .83, s: .55, sp: .24, ph: 3.3, op: .84 },
+      { rx: .83, ry: .87, s: .40, sp: .20, ph: 4.9, op: .68 },
+      { rx: .91, ry: .81, s: .46, sp: .22, ph: 0.5, op: .74 }
     ];
     for (var k = 0; k < flock.length; k++) {
       var b = flock[k];
@@ -133,7 +133,7 @@
         /* gentle flap cycle with natural brief glide pauses */
         var wave = Math.sin(birdT * b.rate + b.ph);
         var glide = Math.sin(birdT * 0.012 + b.ph) > 0.45 ? 0.35 : 1;
-        drawBird(b.x, b.yFrac * H + Math.sin(birdT * 0.015 + b.ph) * 6, b.s, wave * glide, b.op);
+        drawBird(b.x, b.yFrac * H + Math.sin(birdT * 0.015 + b.ph) * 3, b.s, wave * glide, b.op);
       }
     }
     requestAnimationFrame(frame);
