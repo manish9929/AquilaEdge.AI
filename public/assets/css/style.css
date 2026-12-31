@@ -61,7 +61,7 @@ section{padding:clamp(4.25rem,6.5vw,5.75rem) 0;position:relative}
 @keyframes bgdrift{0%{transform:scale(1.01) translate3d(-.6%,-0.4%,0)}100%{transform:scale(1.06) translate3d(.8%,.6%,0)}}
 .earth-bg{display:none;position:fixed;left:50%;bottom:0;z-index:-2;pointer-events:none;width:max(118vw,920px);height:max(118vw,920px);transform:translate(-50%,88%) rotate(0deg);will-change:transform}
 .earth-bg img{display:block;width:100%;height:100%;object-fit:contain;user-select:none}
-[data-theme="light"] .earth-bg{display:block;animation:earthspin 120s linear infinite}
+[data-theme="light"] .earth-bg{display:block;animation:earthspin 360s linear infinite}
 @keyframes earthspin{from{transform:translate(-50%,88%) rotate(0deg)}to{transform:translate(-50%,88%) rotate(360deg)}}
 @media (max-width:760px),(orientation:portrait){
   .earth-bg{width:max(170vw,680px);height:max(170vw,680px)}
