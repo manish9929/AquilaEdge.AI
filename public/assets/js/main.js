@@ -53,6 +53,7 @@
       };
       var onWheel = function (e) {
         if (done) return;
+        if (e.ctrlKey || e.metaKey) return;
         e.preventDefault();
         intro.classList.remove('anim');
         targetP = Math.max(0, Math.min(1, targetP + e.deltaY / Math.max(520, innerHeight * .7)));

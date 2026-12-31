@@ -7,8 +7,11 @@
   var rm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   var P = {};
 
+  var BASE_DPR = Math.max(1, window.devicePixelRatio || 1);
   function setFs(c) {
-    FS = Math.max(1, Math.min(1.45, 500 / (c.clientWidth || 520)));
+    var dpr = window.devicePixelRatio || 1;
+    var layoutW = (c.clientWidth || 520) * (dpr / BASE_DPR);
+    FS = Math.max(1, Math.min(1.2, 560 / layoutW));
     var f = 'px "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
     MONO = '600 ' + Math.round(11 * FS) + f;
     BIG = '700 ' + Math.round(18 * FS) + f;
@@ -1012,6 +1015,7 @@
     addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && wrap.classList.contains('big')) { setExpanded(false); return; }
       if (!c.hv && !wrap.classList.contains('big')) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       var tagN = (e.target && e.target.tagName) || '';
       if (tagN === 'INPUT' || tagN === 'TEXTAREA' || tagN === 'SELECT') return;
       if (e.key === '1' || e.code === 'Numpad1') { c.ty = 0; c.tp = -0.22; clampView(); }
@@ -1134,7 +1138,10 @@
     c.addEventListener('pointerleave', function () { c.hv = false; });
     c.addEventListener('mousedown', function (e) { e.preventDefault(); e.stopPropagation(); });
     c.addEventListener('selectstart', function (e) { e.preventDefault(); });
-    wrap.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    wrap.addEventListener('mousedown', function (e) {
+      if (e.target.closest('button, a, input, textarea, select')) return;
+      e.preventDefault();
+    });
     wrap.addEventListener('selectstart', function (e) { e.preventDefault(); });
     c.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     c.addEventListener('dblclick', function (e) {
@@ -1143,10 +1150,11 @@
       resetView(); snapNow();
     });
     c.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || e.metaKey) return;
       e.preventDefault();
       c.hv = true;
       var pt = toCanvas(e.clientX, e.clientY);
-      var factor = e.ctrlKey ? Math.exp(-e.deltaY * 0.008) : (e.deltaY < 0 ? 1.12 : 1 / 1.12);
+      var factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
       zoomAt(c.tz * factor, pt.x, pt.y);
       snapNow();
     }, { passive: false });
