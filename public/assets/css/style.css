@@ -23,7 +23,8 @@
 *,*::before,*::after{box-sizing:border-box}
 html{font-size:clamp(16px,.85vw,64px);scroll-behavior:smooth;scroll-padding-top:4.75rem;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
 body{margin:0;background:transparent;
-  color:var(--ink);font:400 1.125rem/1.65 "Inter",system-ui,sans-serif;overflow-x:hidden}
+  color:var(--ink);font:400 1.125rem/1.65 "Inter",system-ui,sans-serif;overflow-x:hidden;user-select:none;-webkit-user-select:none}
+input,textarea,select{user-select:text;-webkit-user-select:text}
 body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
   background:
     linear-gradient(90deg,rgba(6,6,8,.62) 0%,rgba(6,6,8,.34) 38%,rgba(6,6,8,.16) 64%,rgba(6,6,8,.4) 100%),
