@@ -29,9 +29,9 @@ body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
     linear-gradient(90deg,rgba(6,6,8,.62) 0%,rgba(6,6,8,.34) 38%,rgba(6,6,8,.16) 64%,rgba(6,6,8,.4) 100%),
     linear-gradient(180deg,rgba(6,6,8,.5) 0%,rgba(6,6,8,.18) 26%,rgba(6,6,8,.22) 68%,rgba(6,6,8,.62) 100%)}
 body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
-  background:var(--bg) url("/assets/img/bg/bg-desktop.jpg?v=6") center center / cover no-repeat}
+  background:var(--bg) url("/assets/img/bg/bg-desktop.jpg?v=7") center center / cover no-repeat}
 @media (max-width:760px),(orientation:portrait){
-  body::before{background-image:url("/assets/img/bg/bg-mobile.jpg?v=6")}
+  body::before{background-image:url("/assets/img/bg/bg-mobile.jpg?v=7")}
 }
 ::selection{background:var(--c1);color:var(--ongrad)}
 h1,h2,h3,h4{font-family:"Space Grotesk","Inter",sans-serif;margin:0;line-height:1.08;letter-spacing:-.03em;font-weight:700;color:var(--ink);text-shadow:var(--read)}
@@ -60,7 +60,7 @@ section{padding:clamp(4.25rem,6.5vw,5.75rem) 0;position:relative}
 .bg-layer.on{opacity:1}
 .earth-bg{display:block;position:fixed;left:50%;bottom:0;z-index:-2;pointer-events:none;width:max(145vw,1100px);height:max(145vw,1100px);transform:translate(-50%,91%) rotate(0deg);will-change:transform;animation:earthspin 360s linear infinite}
 .earth-bg img{display:block;width:100%;height:100%;object-fit:contain;user-select:none}
-:root:not([data-theme="light"]) .earth-bg img{filter:brightness(.42) contrast(1.22) saturate(.85) drop-shadow(0 -4px 40px rgba(56,189,248,.28))}
+:root:not([data-theme="light"]) .earth-bg img{filter:drop-shadow(0 0 36px rgba(56,189,248,.22))}
 @keyframes earthspin{from{transform:translate(-50%,91%) rotate(0deg)}to{transform:translate(-50%,91%) rotate(360deg)}}
 @media (max-width:760px),(orientation:portrait){
   .earth-bg{width:max(195vw,760px);height:max(195vw,760px)}

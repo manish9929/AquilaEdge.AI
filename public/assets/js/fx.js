@@ -10,14 +10,19 @@
 
   /* dynamic responsive background stage: cycles & drifts horizontal images on desktop, vertical on mobile, with pointer/scroll parallax */
   var mqMob = matchMedia('(max-width:760px),(orientation:portrait)');
-  var DESK = ['/assets/img/bg/bg-desktop.jpg?v=6'];
-  var MOB = ['/assets/img/bg/bg-mobile.jpg?v=6'];
+  var DESK = ['/assets/img/bg/bg-desktop.jpg?v=7'];
+  var MOB = ['/assets/img/bg/bg-mobile.jpg?v=7'];
   function pickList() { return mqMob.matches ? MOB : DESK; }
   var stage = el('div', 'bg-stage'); stage.setAttribute('aria-hidden', 'true');
   document.body.insertBefore(stage, document.body.firstChild);
   var bgA = el('div', 'bg-layer on', stage), bgB = el('div', 'bg-layer', stage);
   var earthEl = el('div', 'earth-bg'); earthEl.setAttribute('aria-hidden', 'true');
-  earthEl.innerHTML = '<img src="/assets/img/bg/earth-light.webp?v=3" alt="" decoding="async">';
+  var earthImg = el('img', '', earthEl); earthImg.alt = ''; earthImg.decoding = 'async';
+  function syncEarth() {
+    var next = root.getAttribute('data-theme') === 'light' ? '/assets/img/bg/earth-light.webp?v=3' : '/assets/img/bg/earth-dark.webp?v=1';
+    if (earthImg.getAttribute('src') !== next) earthImg.src = next;
+  }
+  syncEarth();
   document.body.insertBefore(earthEl, stage.nextSibling);
   var activeLayer = bgA, backLayer = bgB, bgList = pickList(), bgIdx = 0, bx = 0, by = 0;
 
@@ -39,6 +44,7 @@
     showBg(bgList[bgIdx], false);
   }, 8500);
   var onMediaSwitch = function () {
+    syncEarth();
     var nextList = pickList();
     if (nextList === bgList) return;
     bgList = nextList; bgIdx = 0;
