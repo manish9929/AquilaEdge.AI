@@ -392,7 +392,7 @@
       studioFloor();
       var mCol = m.flash > 0 ? (m.mood === 'bad' ? P.bad : P.ok) : P.sky;
       var drawRejectLip = function () { box3D(6.55, 1.24, 2.94, 8.05, 1.78, 3.12, '#64748B', '#475569', '#334155'); };
-      var drawEndLip = function () { box3D(10.56, -.82, 3.05, 10.98, .82, 3.24, '#94A3B8', '#64748B', '#475569'); };
+      var drawEndLip = function () { box3D(10.52, -1.10, 3.16, 10.74, 1.10, 3.38, '#94A3B8', '#64748B', '#475569'); };
       var drawPusherHousing = function () {
         /* steel mounting bracket + solid brushed-aluminum pneumatic cylinder + status LED */
         box3D(6.72, -1.98, 3.22, 7.68, -1.36, 3.44, '#334155', '#1E293B', '#0F172A');
@@ -460,6 +460,7 @@
         conveyorLegs(0.2, 10.6, 1.15);
       }
       conveyorBelt(0.2, 10.6, 1.15, t, 1.45);
+      drawEndLip();
       if (fy >= 0) drawPusherBar();
 
       var focus = null, best = 1e9, callouts = [];
@@ -491,7 +492,6 @@
         drawPusherHousing();
         mastBack(5.0, 1.55, 6.85);
       }
-      drawEndLip();
       if (fx >= 0) drawEndBin();
 
       camHead(5.0, 1.55, mCol, 6.85);
@@ -688,6 +688,7 @@
         conveyorLegs(0.2, 10.6, 1.2);
       }
       conveyorBelt(0.2, 10.6, 1.2, t, 1.25);
+      box3D(10.52, -1.14, 3.16, 10.74, 1.14, 3.38, '#94A3B8', '#64748B', '#475569');
 
       var cL = iso(5.15, -1.16, BELT_Z + .02), cR = iso(5.15, 1.16, BELT_Z + .02);
       g.strokeStyle = m.flash > 0 ? P.ok : P.sky; g.lineWidth = 2.2;
@@ -704,7 +705,6 @@
       camBeam(5.15, 4.35, 5.95, 1.12, m.flash > 0 ? P.ok : P.sky, m.flash, BELT_Z + .01, 6.85);
       if (fy >= 0) conveyorRail(0.2, 10.6, 1.2, 1);
       else { conveyorRail(0.2, 10.6, 1.2, -1); mastBack(5.15, 1.6, 6.85); }
-      box3D(10.56, -.86, 3.05, 10.98, .86, 3.24, '#94A3B8', '#64748B', '#475569');
       if (fx >= 0) drawHarvestBin();
       camHead(5.15, 1.6, m.flash > 0 ? P.ok : P.sky, 6.85);
 
@@ -826,6 +826,7 @@
         conveyorLegs(0.2, 10.6, 1.2);
       }
       conveyorBelt(0.2, 10.6, 1.2, t, 1.25);
+      box3D(10.52, -1.14, 3.16, 10.74, 1.14, 3.38, '#94A3B8', '#64748B', '#475569');
 
       var cL = iso(5.15, -1.16, BELT_Z + .02), cR = iso(5.15, 1.16, BELT_Z + .02);
       g.strokeStyle = m.flash > 0 ? P.ok : P.sky; g.lineWidth = 2.2;
@@ -842,7 +843,6 @@
       camBeam(5.15, 4.35, 5.95, 1.12, m.flash > 0 ? P.ok : P.sky, m.flash, BELT_Z + .01, 6.85);
       if (fy >= 0) conveyorRail(0.2, 10.6, 1.2, 1);
       else { conveyorRail(0.2, 10.6, 1.2, -1); mastBack(5.15, 1.6, 6.85); }
-      box3D(10.56, -.86, 3.05, 10.98, .86, 3.24, '#94A3B8', '#64748B', '#475569');
       if (fx >= 0) drawCountBin();
       camHead(5.15, 1.6, m.flash > 0 ? P.ok : P.sky, 6.85);
 
