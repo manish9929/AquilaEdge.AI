@@ -730,8 +730,187 @@
     }
   };
 
+  /* 4. Plastic Waste Sorting */
+  function drawPlastic(cx, cy, sc, kind, ang) {
+    g.save();
+    g.translate(cx, cy);
+    g.fillStyle = P.shadow;
+    g.beginPath(); g.ellipse(1, 3.5 * sc, 9.5 * sc, 3.5 * sc, 0, 0, 6.3); g.fill();
+    g.rotate(ang || 0);
+    if (kind === 0) {
+      /* Clear/blue PET water bottle */
+      var bg = g.createLinearGradient(-8 * sc, -4 * sc, 8 * sc, 4 * sc);
+      bg.addColorStop(0, '#E0F2FE'); bg.addColorStop(.55, '#7DD3FC'); bg.addColorStop(1, '#0284C7');
+      g.fillStyle = bg; g.strokeStyle = '#0369A1'; g.lineWidth = 1;
+      g.beginPath(); g.rect(-8.5 * sc, -3.6 * sc, 13.5 * sc, 7.2 * sc); g.fill(); g.stroke();
+      g.fillStyle = '#BAE6FD'; g.fillRect(5 * sc, -2.1 * sc, 2.8 * sc, 4.2 * sc);
+      g.fillStyle = '#1D4ED8'; g.fillRect(7.6 * sc, -2.3 * sc, 2.6 * sc, 4.6 * sc);
+      g.fillStyle = 'rgba(255,255,255,.55)'; g.fillRect(-6.5 * sc, -2.4 * sc, 9 * sc, 1.5 * sc);
+    } else if (kind === 1) {
+      /* White HDPE milk/detergent jug */
+      var jg = g.createLinearGradient(-7 * sc, -5 * sc, 7 * sc, 5 * sc);
+      jg.addColorStop(0, '#FFFFFF'); jg.addColorStop(.7, '#E2E8F0'); jg.addColorStop(1, '#94A3B8');
+      g.fillStyle = jg; g.strokeStyle = '#64748B'; g.lineWidth = 1;
+      g.beginPath(); g.rect(-7.5 * sc, -4.6 * sc, 12.5 * sc, 9.2 * sc); g.fill(); g.stroke();
+      g.fillStyle = '#CBD5E1'; g.fillRect(-4.5 * sc, -2.2 * sc, 4.2 * sc, 2.2 * sc);
+      g.fillStyle = '#EA580C'; g.fillRect(5 * sc, -2.1 * sc, 2.6 * sc, 4.2 * sc);
+    } else {
+      /* Colored plastic cup / container */
+      var cg = g.createLinearGradient(-6 * sc, -4 * sc, 6 * sc, 4 * sc);
+      cg.addColorStop(0, '#FDE68A'); cg.addColorStop(.6, '#F59E0B'); cg.addColorStop(1, '#B45309');
+      g.fillStyle = cg; g.strokeStyle = '#92400E'; g.lineWidth = 1;
+      g.beginPath();
+      g.moveTo(-6.5 * sc, -3.2 * sc); g.lineTo(5.5 * sc, -4.2 * sc);
+      g.lineTo(5.5 * sc, 4.2 * sc); g.lineTo(-6.5 * sc, 3.2 * sc);
+      g.closePath(); g.fill(); g.stroke();
+      g.strokeStyle = '#FEF3C7'; g.lineWidth = 1.4;
+      ln(5.5 * sc, -4.3 * sc, 5.5 * sc, 4.3 * sc);
+    }
+    g.restore();
+  }
+
+  var plastic = {
+    items: [], sp: 0, nextSp: 0.38, total: 0, flash: 0, push: 0,
+    step: function (dt) {
+      var m = this; m.sp += dt;
+      if (m.sp > (m.nextSp || 0.42)) {
+        m.sp = 0;
+        m.nextSp = 0.26 + Math.random() * 0.38;
+        var kind = Math.random() < 0.42 ? 0 : (Math.random() < 0.55 ? 1 : 2);
+        m.items.push({
+          x: -0.3 + Math.random() * 0.16,
+          y: -0.84 + Math.random() * 1.68,
+          ang: -0.5 + Math.random() * 1.0,
+          kind: kind,
+          counted: false,
+          ft: 0
+        });
+      }
+      m.flash = Math.max(0, m.flash - dt * 2.4);
+      m.push = Math.max(0, m.push - dt * 3.8);
+      m.items.forEach(function (it) {
+        if (it.ft > 0) { it.ft += dt * 1.4; return; }
+        it.x += dt * 1.25;
+        if (!it.counted && it.x > 5.15) { it.counted = true; m.total++; m.flash = 1; }
+        if (it.kind === 0 && it.x > 7.1 && it.ft === 0) { it.ft = 0.01; m.push = 1; }
+      });
+      m.items = m.items.filter(function (it) { return it.x < 11.45 && it.ft < 1.15; });
+    },
+    draw: function (t) {
+      var m = this, fx = Math.cos(YAW) + Math.sin(YAW), fy = Math.cos(YAW) - Math.sin(YAW); pal();
+      studioFloor();
+      var sortedSide = m.items.filter(function (it) { return it.ft > .1; });
+      var airSide = sortedSide.filter(function (it) { return it.ft <= .38; });
+      var binSide = sortedSide.filter(function (it) { return it.ft > .38; });
+      var endItems = m.items.filter(function (it) { return it.ft <= .1 && it.x > 10.45 && it.x < 11.45; });
+      var drawSortLip = function () { box3D(6.55, 1.24, 2.94, 8.05, 1.78, 3.12, '#64748B', '#475569', '#334155'); };
+      var drawEndLip = function () { box3D(10.56, -.86, 3.05, 10.98, .86, 3.24, '#94A3B8', '#64748B', '#475569'); };
+      var drawDiverterHousing = function () {
+        box3D(6.72, -1.98, 3.22, 7.68, -1.36, 3.44, '#334155', '#1E293B', '#0F172A');
+        if (fy >= 0) {
+          box3D(6.80, -1.98, 3.46, 7.60, -1.86, 3.90, '#334155', '#1E293B', '#0F172A');
+          box3D(6.84, -1.92, 3.44, 7.56, -1.38, 3.92, '#CBD5E1', '#94A3B8', '#64748B', '#334155', .8);
+        } else {
+          box3D(6.84, -1.92, 3.44, 7.56, -1.38, 3.92, '#CBD5E1', '#94A3B8', '#64748B', '#334155', .8);
+          box3D(6.80, -1.98, 3.46, 7.60, -1.86, 3.90, '#334155', '#1E293B', '#0F172A');
+        }
+      };
+      var drawDiverterBar = function () {
+        var reach = -1.38 + m.push * 1.48;
+        box3D(7.10, -1.38, 3.63, 7.30, reach, 3.77, '#E2E8F0', '#CBD5E1', '#94A3B8');
+        box3D(6.90, reach, 3.50, 7.50, reach + .08, 3.88, '#334155', '#1E293B', '#0F172A', '#475569', .7);
+      };
+      var drawPetBin = function () {
+        dropBin3D(6.45, 1.66, 0, 8.25, 3.00, 1.92, '#475569', '#334155', '#1E293B', '#090D16', '#38BDF8', function () {
+          binSide.forEach(function (it) {
+            var wy = Math.min(2.35, .25 + it.ft * 2.15), u = (it.ft - .38) / .77;
+            var p = iso(Math.min(7.7, it.x), wy, BELT_Z + .14 - u * u * 2.25);
+            drawPlastic(p[0], p[1], .82 * ZOOM, it.kind, it.ang);
+          });
+        });
+      };
+      var drawMixBin = function () {
+        dropBin3D(10.65, -.98, 0, 12.15, .98, 1.92, '#475569', '#334155', '#1E293B', '#0F172A', '#10B981', function () {
+          endItems.forEach(function (it) {
+            var tF = Math.max(0, (it.x - 10.45) / .95);
+            var p = iso(Math.min(11.45, it.x), it.y, BELT_Z + .14 - tF * tF * 2.25);
+            drawPlastic(p[0], p[1], .82 * ZOOM, it.kind, it.ang);
+          });
+        });
+      };
+
+      if (fx < 0) drawMixBin();
+      if (fy >= 0) {
+        mastBack(5.15, 1.6, 6.85);
+        conveyorLegs(0.2, 10.6, 1.2);
+        conveyorRail(0.2, 10.6, 1.2, -1);
+        drawDiverterHousing();
+      } else {
+        drawPetBin();
+        drawSortLip();
+        conveyorRail(0.2, 10.6, 1.2, 1);
+        conveyorLegs(0.2, 10.6, 1.2);
+      }
+      conveyorBelt(0.2, 10.6, 1.2, t, 1.25);
+      if (fy >= 0) drawDiverterBar();
+
+      var cL = iso(5.15, -1.16, BELT_Z + .02), cR = iso(5.15, 1.16, BELT_Z + .02);
+      g.strokeStyle = m.flash > 0 ? P.ok : P.sky; g.lineWidth = 2.2;
+      ln(cL[0], cL[1], cR[0], cR[1]);
+
+      var inView = 0;
+      m.items.slice().sort(function (a, b) { return (a.x - b.x) * fx + (a.y - b.y) * fy; }).forEach(function (it) {
+        if (it.ft > .1 || it.x < 0.25 || it.x > 10.45) return;
+        var p = iso(it.x, it.y, BELT_Z + .14);
+        drawPlastic(p[0], p[1], .84 * ZOOM, it.kind, it.ang);
+        if (it.x > 4.2 && it.x < 6.1) inView++;
+      });
+
+      camBeam(5.15, 4.35, 5.95, 1.12, m.flash > 0 ? P.ok : P.sky, m.flash, BELT_Z + .01, 6.85);
+      if (fy >= 0) {
+        drawSortLip();
+        conveyorRail(0.2, 10.6, 1.2, 1);
+        airSide.forEach(function (it) {
+          var p = iso(it.x, Math.min(2.35, .25 + it.ft * 2.15), BELT_Z + .14);
+          drawPlastic(p[0], p[1], .82 * ZOOM, it.kind, it.ang);
+        });
+        drawPetBin();
+      } else {
+        conveyorRail(0.2, 10.6, 1.2, -1);
+        drawDiverterBar();
+        drawDiverterHousing();
+        mastBack(5.15, 1.6, 6.85);
+      }
+      drawEndLip();
+      if (fx >= 0) drawMixBin();
+      camHead(5.15, 1.6, m.flash > 0 ? P.ok : P.sky, 6.85);
+
+      hmiMonitor('SORTED', pad(m.total, 4), P.ok, 'IN ZONE', pad(inView, 2), P.sky);
+      g.save();
+      g.beginPath(); g.rect(27, 331, 110, 86); g.clip();
+      var beltOff = ((t * 0.04) % 16);
+      g.strokeStyle = 'rgba(148,163,184,.12)'; g.lineWidth = 1;
+      for (var sx = 24 + beltOff; sx < 140; sx += 16) ln(sx, 336, sx, 396);
+      g.strokeStyle = m.flash > 0 ? P.ok : P.sky; g.lineWidth = 1.5;
+      ln(82, 334, 82, 398);
+      m.items.forEach(function (it) {
+        if (it.ft > .1 || it.x < 3.5 || it.x > 6.8) return;
+        var mx = 26 + ((it.x - 3.5) / 3.3) * 112;
+        var my = 366 + (it.y / 1.0) * 23;
+        drawPlastic(mx, my, .68, it.kind, it.ang);
+        g.strokeStyle = it.counted ? (it.kind === 0 ? P.sky : P.ok) : '#94A3B8'; g.lineWidth = 1.2;
+        brk(mx - 9, my - 8, 18, 16, 4);
+      });
+      g.fillStyle = P.monIn; g.fillRect(27, 399, 110, 18);
+      g.textAlign = 'center';
+      g.font = MONO; g.fillStyle = P.ok; g.fillText('LIVE STREAM', 82, 412);
+      g.restore();
+      headerCap('CAM-04  ·  PLASTIC SORTING');
+    }
+  };
+
   function freshCount() { return { ap: [], sp: 0, n: 0, total: 0, flash: 0, step: count.step, draw: count.draw }; }
-  var S = { inspect: inspect, safety: safety, count: count };
+  var S = { inspect: inspect, safety: safety, count: count, plastic: plastic };
 
   function syncGlobals(c) {
     YAW = c.yaw; PITCH = c.pitch; ZOOM = c.zoom; PANX = c.px; PANY = c.py; HOVER = c.hv;
