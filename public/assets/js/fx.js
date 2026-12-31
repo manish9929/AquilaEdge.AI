@@ -73,7 +73,60 @@
     var a = Math.random() * 6.283, s = .12 + Math.random() * .25;
     return { x: Math.random() * W, y: Math.random() * H, vx: Math.cos(a) * s, vy: Math.sin(a) * s, bx: Math.cos(a) * s, by: Math.sin(a) * s, r: .8 + Math.random() * 1.6, hue: Math.random() < .6 ? 0 : 1 };
   }
-  addEventListener('resize', resize); resize();
+  /* natural flock of silhouette birds gliding & flapping across the light-theme sky */
+  var birds = [], birdT = 0;
+  function initBirds() {
+    birds = [];
+    var flock = [
+      { rx: .08, ry: .22, s: 1.05, sp: .36, ph: 0.2, op: .82 },
+      { rx: .14, ry: .28, s: .78, sp: .31, ph: 1.4, op: .68 },
+      { rx: .20, ry: .19, s: .92, sp: .34, ph: 2.6, op: .76 },
+      { rx: .26, ry: .25, s: .66, sp: .28, ph: 3.7, op: .60 },
+      { rx: .34, ry: .16, s: 1.00, sp: .35, ph: 0.9, op: .80 },
+      { rx: .40, ry: .23, s: .84, sp: .32, ph: 4.5, op: .72 },
+      { rx: .48, ry: .31, s: .72, sp: .29, ph: 2.1, op: .64 },
+      { rx: .57, ry: .20, s: .96, sp: .35, ph: 5.2, op: .78 },
+      { rx: .65, ry: .26, s: .80, sp: .31, ph: 1.8, op: .70 },
+      { rx: .74, ry: .17, s: 1.08, sp: .37, ph: 3.3, op: .84 },
+      { rx: .83, ry: .24, s: .74, sp: .30, ph: 4.9, op: .66 },
+      { rx: .91, ry: .15, s: .90, sp: .33, ph: 0.5, op: .74 }
+    ];
+    for (var k = 0; k < flock.length; k++) {
+      var b = flock[k];
+      birds.push({
+        x: b.rx * (W || 1200),
+        yFrac: b.ry,
+        s: b.s,
+        sp: b.sp,
+        ph: b.ph,
+        op: b.op,
+        rate: .048 + (k % 4) * .007
+      });
+    }
+  }
+  initBirds();
+  function drawBird(bx, by, sc, flap, op) {
+    var span = 14 * sc * remScale;
+    var wy = -flap * 6.2 * sc * remScale;
+    var midY = -flap * 3.4 * sc * remScale - 1.5 * sc * remScale;
+    var bob = flap * 1.4 * sc * remScale;
+    g.save();
+    g.translate(bx, by + bob);
+    g.fillStyle = 'rgba(15,23,42,' + op + ')';
+    /* left & right arched gull wings + tapered body */
+    g.beginPath();
+    g.moveTo(0, 0);
+    g.quadraticCurveTo(-span * .45, midY - 2.2 * sc, -span, wy);
+    g.quadraticCurveTo(-span * .50, midY + 1.4 * sc, -1.6 * sc, 1.5 * sc);
+    g.lineTo(0, 2.2 * sc);
+    g.lineTo(1.6 * sc, 1.5 * sc);
+    g.quadraticCurveTo(span * .50, midY + 1.4 * sc, span, wy);
+    g.quadraticCurveTo(span * .45, midY - 2.2 * sc, 0, 0);
+    g.closePath();
+    g.fill();
+    g.restore();
+  }
+  addEventListener('resize', function () { resize(); initBirds(); }); resize();
 
   function frame() {
     if (document.hidden) { requestAnimationFrame(frame); return; }
@@ -109,6 +162,18 @@
       var near = mouse.active && Math.abs(p.x - mouse.x) < REACH && Math.abs(p.y - mouse.y) < REACH;
       g.fillStyle = near ? C.near : (p.hue ? C.dotB : C.dotA);
       g.beginPath(); g.arc(p.x, p.y, (near ? p.r + 1 : p.r) * remScale, 0, 6.283); g.fill();
+    }
+    if (root.getAttribute('data-theme') === 'light') {
+      birdT += 1;
+      for (i = 0; i < birds.length; i++) {
+        var b = birds[i];
+        b.x += b.sp * remScale;
+        if (b.x > W + 50) b.x = -50;
+        /* gentle flap cycle with natural brief glide pauses */
+        var wave = Math.sin(birdT * b.rate + b.ph);
+        var glide = Math.sin(birdT * 0.012 + b.ph) > 0.45 ? 0.35 : 1;
+        drawBird(b.x, b.yFrac * H + Math.sin(birdT * 0.015 + b.ph) * 6, b.s, wave * glide, b.op);
+      }
     }
     var tx = mouse.active ? ((mouse.x / (W || 1)) - .5) * -28 : 0;
     var ty = (mouse.active ? ((mouse.y / (H || 1)) - .5) * -20 : 0) - Math.min(48, (window.scrollY || 0) * .045);
