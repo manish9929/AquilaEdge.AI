@@ -391,10 +391,15 @@
       var drawRejectLip = function () { box3D(6.55, 1.24, 2.94, 8.05, 1.78, 3.12, '#64748B', '#475569', '#334155'); };
       var drawEndLip = function () { box3D(10.56, -.82, 3.05, 10.98, .82, 3.24, '#94A3B8', '#64748B', '#475569'); };
       var drawPusherHousing = function () {
-        /* steel mounting bracket + brushed aluminum pneumatic cylinder + status LED */
+        /* steel mounting bracket + solid brushed-aluminum pneumatic cylinder + status LED */
         box3D(6.72, -1.98, 3.22, 7.68, -1.36, 3.44, '#334155', '#1E293B', '#0F172A');
-        box3D(6.84, -1.94, 3.44, 7.56, -1.38, 3.92, '#94A3B8', '#64748B', '#475569', '#334155', .7);
-        box3D(6.80, -1.98, 3.46, 7.60, -1.86, 3.90, '#334155', '#1E293B', '#0F172A');
+        if (fy >= 0) {
+          box3D(6.80, -1.98, 3.46, 7.60, -1.86, 3.90, '#334155', '#1E293B', '#0F172A');
+          box3D(6.84, -1.92, 3.44, 7.56, -1.38, 3.92, '#CBD5E1', '#94A3B8', '#64748B', '#334155', .8);
+        } else {
+          box3D(6.84, -1.92, 3.44, 7.56, -1.38, 3.92, '#CBD5E1', '#94A3B8', '#64748B', '#334155', .8);
+          box3D(6.80, -1.98, 3.46, 7.60, -1.86, 3.90, '#334155', '#1E293B', '#0F172A');
+        }
         var ledP = iso(7.20, -1.37, 3.82);
         g.fillStyle = m.push > .08 ? '#F43F5E' : '#38BDF8';
         g.beginPath(); g.arc(ledP[0], ledP[1], 1.4 * ZOOM, 0, 6.3); g.fill();
