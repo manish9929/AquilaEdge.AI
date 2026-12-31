@@ -10,8 +10,8 @@
 
   /* dynamic responsive background stage: cycles & drifts horizontal images on desktop, vertical on mobile, with pointer/scroll parallax */
   var mqMob = matchMedia('(max-width:760px),(orientation:portrait)');
-  var DESK = ['/assets/img/bg/bg-desktop.jpg?v=3'];
-  var MOB = ['/assets/img/bg/bg-mobile.jpg?v=3', '/assets/img/bg/bg-mobile-2.jpg?v=3'];
+  var DESK = ['/assets/img/bg/bg-desktop.jpg?v=4'];
+  var MOB = ['/assets/img/bg/bg-mobile.jpg?v=4'];
   function pickList() { return mqMob.matches ? MOB : DESK; }
   var stage = el('div', 'bg-stage'); stage.setAttribute('aria-hidden', 'true');
   document.body.insertBefore(stage, document.body.firstChild);
