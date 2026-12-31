@@ -27,7 +27,7 @@ body{margin:0;background:transparent;
 body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
   background:
     linear-gradient(90deg,rgba(6,6,8,.62) 0%,rgba(6,6,8,.34) 38%,rgba(6,6,8,.16) 64%,rgba(6,6,8,.4) 100%),
-    linear-gradient(180deg,rgba(6,6,8,.5) 0%,rgba(6,6,8,.18) 26%,rgba(6,6,8,.22) 68%,rgba(6,6,8,.62) 100%)}
+    linear-gradient(180deg,rgba(6,6,8,.5) 0%,rgba(6,6,8,.18) 26%,rgba(6,6,8,.18) 68%,rgba(6,6,8,.20) 100%)}
 body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:var(--bg) url("/assets/img/bg/bg-desktop.jpg?v=7") center center / cover no-repeat}
 @media (max-width:760px),(orientation:portrait){

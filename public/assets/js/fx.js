@@ -19,7 +19,7 @@
   var earthEl = el('div', 'earth-bg'); earthEl.setAttribute('aria-hidden', 'true');
   var earthImg = el('img', '', earthEl); earthImg.alt = ''; earthImg.decoding = 'async';
   function syncEarth() {
-    var next = root.getAttribute('data-theme') === 'light' ? '/assets/img/bg/earth-light.webp?v=3' : '/assets/img/bg/earth-dark.webp?v=1';
+    var next = root.getAttribute('data-theme') === 'light' ? '/assets/img/bg/earth-light.webp?v=4' : '/assets/img/bg/earth-dark.webp?v=2';
     if (earthImg.getAttribute('src') !== next) earthImg.src = next;
   }
   syncEarth();
