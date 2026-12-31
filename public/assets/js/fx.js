@@ -51,27 +51,13 @@
   /* particle network behind the page; nodes react to the cursor */
   var cv = el('canvas'); cv.id = 'fx'; cv.setAttribute('aria-hidden', 'true');
   document.body.insertBefore(cv, document.body.firstChild);
-  var g = cv.getContext('2d'), W = 0, H = 0, dpr = 1, pts = [];
-  var LINK = 130, REACH = 180, remScale = 1;
-  var PAL = {
-    dark: { link: 'rgba(250,250,250,', la: .10, reach: 'rgba(163,114,242,', near: '#A372F2', dotA: 'rgba(250,250,250,.42)', dotB: 'rgba(185,143,248,.48)' },
-    light: { link: 'rgba(11,11,13,', la: .10, reach: 'rgba(94,51,140,', near: '#5E338C', dotA: 'rgba(11,11,13,.38)', dotB: 'rgba(163,114,242,.45)' }
-  };
+  var g = cv.getContext('2d'), W = 0, H = 0, dpr = 1, remScale = 1;
   function resize() {
     dpr = Math.min(2, window.devicePixelRatio || 1);
     W = innerWidth; H = innerHeight;
     remScale = Math.max(1, (parseFloat(getComputedStyle(root).fontSize) || 16) / 16);
-    LINK = 130 * remScale;
-    REACH = 180 * remScale;
     cv.width = W * dpr; cv.height = H * dpr;
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var n = Math.round(Math.min(140, Math.max(36, (W / remScale) * (H / remScale) / 15000)));
-    while (pts.length < n) pts.push(spawn());
-    pts.length = n;
-  }
-  function spawn() {
-    var a = Math.random() * 6.283, s = .12 + Math.random() * .25;
-    return { x: Math.random() * W, y: Math.random() * H, vx: Math.cos(a) * s, vy: Math.sin(a) * s, bx: Math.cos(a) * s, by: Math.sin(a) * s, r: .8 + Math.random() * 1.6, hue: Math.random() < .6 ? 0 : 1 };
   }
   /* natural flock of silhouette birds gliding & flapping across the light-theme sky */
   var birds = [], birdT = 0;
@@ -131,38 +117,7 @@
   function frame() {
     if (document.hidden) { requestAnimationFrame(frame); return; }
     g.clearRect(0, 0, W, H);
-    var i, j, p, q, dx, dy, d;
-    for (i = 0; i < pts.length; i++) {
-      p = pts[i];
-      if (mouse.active) {
-        dx = p.x - mouse.x; dy = p.y - mouse.y; d = Math.sqrt(dx * dx + dy * dy);
-        if (d < REACH && d > .1) {
-          var f = (1 - d / REACH) * .6;
-          p.vx += dx / d * f; p.vy += dy / d * f;
-        }
-      }
-      p.vx += (p.bx - p.vx) * .04; p.vy += (p.by - p.vy) * .04;
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < -20) p.x = W + 20; else if (p.x > W + 20) p.x = -20;
-      if (p.y < -20) p.y = H + 20; else if (p.y > H + 20) p.y = -20;
-    }
-    var C = root.getAttribute('data-theme') === 'light' ? PAL.light : PAL.dark;
-    g.lineWidth = 1;
-    for (i = 0; i < pts.length; i++) {
-      p = pts[i];
-      for (j = i + 1; j < pts.length; j++) {
-        q = pts[j]; dx = p.x - q.x; dy = p.y - q.y;
-        if (Math.abs(dx) > LINK || Math.abs(dy) > LINK) continue;
-        d = Math.sqrt(dx * dx + dy * dy);
-        if (d < LINK) { g.strokeStyle = C.link + (C.la * (1 - d / LINK)) + ')'; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(q.x, q.y); g.stroke(); }
-      }
-    }
-    for (i = 0; i < pts.length; i++) {
-      p = pts[i];
-      var near = mouse.active && Math.abs(p.x - mouse.x) < REACH && Math.abs(p.y - mouse.y) < REACH;
-      g.fillStyle = near ? C.near : (p.hue ? C.dotB : C.dotA);
-      g.beginPath(); g.arc(p.x, p.y, (near ? p.r + 1 : p.r) * remScale, 0, 6.283); g.fill();
-    }
+    var i;
     if (root.getAttribute('data-theme') === 'light') {
       birdT += 1;
       for (i = 0; i < birds.length; i++) {
