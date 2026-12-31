@@ -55,10 +55,9 @@ section{padding:clamp(4.25rem,6.5vw,5.75rem) 0;position:relative}
 .bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--grad);z-index:60}
 
 /* background fx layers */
-.bg-stage{position:fixed;inset:-2%;z-index:-2;pointer-events:none;overflow:hidden;will-change:transform}
-.bg-layer{position:absolute;inset:0;background:center center / cover no-repeat;opacity:0;transform:scale(1.01);transition:opacity 1.8s ease;will-change:transform,opacity}
-.bg-layer.on{opacity:1;animation:bgdrift 18s ease-in-out infinite alternate}
-@keyframes bgdrift{0%{transform:scale(1.01) translate3d(-.6%,-0.4%,0)}100%{transform:scale(1.06) translate3d(.8%,.6%,0)}}
+.bg-stage{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+.bg-layer{position:absolute;inset:0;background:center center / cover no-repeat;opacity:0;transition:opacity 1.8s ease}
+.bg-layer.on{opacity:1}
 .earth-bg{display:none;position:fixed;left:50%;bottom:0;z-index:-2;pointer-events:none;width:max(118vw,920px);height:max(118vw,920px);transform:translate(-50%,88%) rotate(0deg);will-change:transform}
 .earth-bg img{display:block;width:100%;height:100%;object-fit:contain;user-select:none}
 [data-theme="light"] .earth-bg{display:block;animation:earthspin 360s linear infinite}

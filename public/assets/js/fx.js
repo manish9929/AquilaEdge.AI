@@ -130,10 +130,6 @@
         drawBird(b.x, b.yFrac * H + Math.sin(birdT * 0.015 + b.ph) * 6, b.s, wave * glide, b.op);
       }
     }
-    var tx = mouse.active ? ((mouse.x / (W || 1)) - .5) * -28 : 0;
-    var ty = (mouse.active ? ((mouse.y / (H || 1)) - .5) * -20 : 0) - Math.min(48, (window.scrollY || 0) * .045);
-    bx += (tx - bx) * .06; by += (ty - by) * .06;
-    stage.style.transform = 'translate3d(' + bx.toFixed(2) + 'px,' + by.toFixed(2) + 'px,0)';
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
