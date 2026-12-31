@@ -322,6 +322,9 @@ a.rotwrap:hover::after{opacity:1;height:.11em}
 .scene canvas.pan-mode,.cv-wrap canvas.pan-mode{cursor:move}
 .scene canvas.zooming,.cv-wrap canvas.zooming{cursor:ns-resize}
 .cv-ctrl{position:absolute;top:10px;right:10px;z-index:5;display:flex;align-items:center;gap:3px;padding:4px 6px;border-radius:0;background:var(--panel);border:1px solid var(--line)}
+.cv-sw{position:absolute;left:10px;top:40px;z-index:5;display:flex;gap:3px;padding:3px;background:var(--panel);border:1px solid var(--line)}
+.cv-sw button{border:0;border-radius:0;background:transparent;color:var(--ink2);font:600 12px/1 "Inter",sans-serif;padding:6px 10px;cursor:pointer;transition:background .15s,color .15s}
+.cv-sw button.on,.cv-sw button:hover{background:rgba(163,114,242,.24);color:var(--c1)}
 .cv-ctrl button{min-width:30px;height:32px;padding:0 7px;border:0;border-radius:0;background:transparent;color:var(--ink);font:600 14px/1 "Inter",sans-serif;cursor:pointer;display:grid;place-items:center;transition:background .15s,color .15s}
 .cv-ctrl button.cv-txt{padding:0 10px;font-size:13px;letter-spacing:.01em}
 .cv-ctrl button:hover{background:rgba(163,114,242,.18);color:var(--c1)}
@@ -534,6 +537,7 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.625
   .panel{grid-template-columns:1fr;gap:24px;padding:22px}
   .scene{width:100%;max-width:520px;margin-inline:auto}
   .cv-ctrl{position:static;width:100%;justify-content:center;flex-wrap:wrap;gap:2px;margin-bottom:6px;padding:4px}
+  .cv-sw{position:static;width:100%;justify-content:center;margin-bottom:6px}
   .cv-ctrl button{min-width:28px;height:30px;padding:0 6px;font-size:13px}
   .cv-ctrl button.cv-txt{padding:0 8px;font-size:12px}
   .cv-zoom{font-size:11.5px;min-width:40px}
