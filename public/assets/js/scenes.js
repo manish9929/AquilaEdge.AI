@@ -770,7 +770,7 @@
   }
 
   var plastic = {
-    items: [], sp: 0, nextSp: 0.38, total: 0, flash: 0,
+    items: [], sp: 0, nextSp: 0.38, total: 0, pet: 0, hdpe: 0, pp: 0, flash: 0,
     step: function (dt) {
       var m = this; m.sp += dt;
       if (m.sp > (m.nextSp || 0.42)) {
@@ -788,7 +788,14 @@
       m.flash = Math.max(0, m.flash - dt * 2.4);
       m.items.forEach(function (it) {
         it.x += dt * 1.25;
-        if (!it.counted && it.x > 5.15) { it.counted = true; m.total++; m.flash = 1; }
+        if (!it.counted && it.x > 5.15) {
+          it.counted = true;
+          m.total++;
+          if (it.kind === 0) m.pet++;
+          else if (it.kind === 1) m.hdpe++;
+          else m.pp++;
+          m.flash = 1;
+        }
       });
       m.items = m.items.filter(function (it) { return it.x < 11.45; });
     },
@@ -836,7 +843,15 @@
       if (fx >= 0) drawCountBin();
       camHead(5.15, 1.6, m.flash > 0 ? P.ok : P.sky, 6.85);
 
-      hmiMonitor('COUNTED', pad(m.total, 4), P.ok, 'IN ZONE', pad(inView, 2), P.sky);
+      hmiMonitor('COUNTED', pad(m.total, 4), P.ok, '', '', P.sky);
+      var lblF = '600 ' + Math.round(9.5 * FS) + 'px "JetBrains Mono",monospace';
+      var valF = '700 ' + Math.round(13 * FS) + 'px "JetBrains Mono",monospace';
+      g.font = lblF; g.fillStyle = '#94A3B8';
+      g.fillText('PET', 154, 394); g.fillText('HDPE', 190, 394); g.fillText('PP', 231, 394);
+      g.font = valF;
+      g.fillStyle = '#38BDF8'; g.fillText(pad(m.pet || 0, 3), 154, 413);
+      g.fillStyle = '#F8FAFC'; g.fillText(pad(m.hdpe || 0, 3), 190, 413);
+      g.fillStyle = '#F59E0B'; g.fillText(pad(m.pp || 0, 3), 231, 413);
       g.save();
       g.beginPath(); g.rect(27, 331, 110, 86); g.clip();
       var beltOff = ((t * 0.04) % 16);
@@ -848,8 +863,9 @@
         if (it.x < 3.5 || it.x > 6.8) return;
         var mx = 26 + ((it.x - 3.5) / 3.3) * 112;
         var my = 366 + (it.y / 1.0) * 23;
+        var kCol = it.kind === 0 ? '#38BDF8' : (it.kind === 1 ? '#F8FAFC' : '#F59E0B');
         drawPlastic(mx, my, .68, it.kind, it.ang);
-        g.strokeStyle = it.counted ? P.ok : P.sky; g.lineWidth = 1.2;
+        g.strokeStyle = it.counted ? kCol : P.sky; g.lineWidth = 1.2;
         brk(mx - 9, my - 8, 18, 16, 4);
       });
       g.fillStyle = P.monIn; g.fillRect(27, 399, 110, 18);
