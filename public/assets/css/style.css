@@ -459,8 +459,8 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.625
   color-scheme:light
 }
 [data-theme="light"] body{background:transparent}
-[data-theme="light"] body::before{background:linear-gradient(180deg,#CBE5FF 0%,#DCEEFF 42%,#E8F4FF 100%)}
-[data-theme="light"] body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#CBE5FF 0%,rgba(214,236,255,.85) 34%,rgba(226,242,255,.18) 56%,rgba(226,242,255,0) 72%)}
+[data-theme="light"] body::before{z-index:-3;background:#DCEEFF url("/assets/img/bg/sky-light.webp?v=1") center top / cover no-repeat}
+[data-theme="light"] body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.08) 45%,rgba(255,255,255,0) 72%)}
 [data-theme="light"] .lead{color:#27272A;text-shadow:none}
 [data-theme="light"] h1,[data-theme="light"] h2,[data-theme="light"] h3,[data-theme="light"] h4,[data-theme="light"] .eyebrow,[data-theme="light"] .hero p.sub{text-shadow:none}
 [data-theme="light"] .eyebrow{color:var(--c1)}
