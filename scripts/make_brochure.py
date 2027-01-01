@@ -6,6 +6,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 
 OUT = r"public/assets/docs/avloktra-inspection-kit.pdf"
+LOGO = r"public/assets/img/logo-mark.png"
 
 pdfmetrics.registerFont(TTFont("Body", r"C:\Windows\Fonts\segoeui.ttf"))
 pdfmetrics.registerFont(TTFont("BodyBold", r"C:\Windows\Fonts\segoeuib.ttf"))
@@ -20,13 +21,14 @@ c.rect(0, 0, W, H, fill=1, stroke=0)
 c.setFillColorRGB(0.37, 0.20, 0.55)
 c.rect(0, H - 8 * mm, W, 8 * mm, fill=1, stroke=0)
 
-y = H - 22 * mm
+y = H - 23 * mm
+c.drawImage(LOGO, 16 * mm, y - 2.5 * mm, width=10 * mm, height=10 * mm, mask="auto", preserveAspectRatio=True)
 c.setFillColorRGB(0.06, 0.07, 0.10)
 c.setFont("BodyBold", 18)
-c.drawString(16 * mm, y, "AVLOKTRA")
+c.drawString(28.5 * mm, y, "AVLOKTRA")
 c.setFont("BodyBold", 10)
 c.setFillColorRGB(0.37, 0.20, 0.55)
-c.drawRightString(W - 16 * mm, y + 1, "Founding pilot  |  first 3 plants")
+c.drawRightString(W - 16 * mm, y + 1.5, "Founding pilot  |  first 3 plants")
 
 y -= 12 * mm
 c.setFillColorRGB(0.06, 0.07, 0.10)
