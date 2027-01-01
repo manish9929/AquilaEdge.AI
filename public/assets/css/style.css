@@ -383,7 +383,7 @@ a.rotwrap:hover::after{opacity:1;height:.11em}
 .faq a{color:var(--c1)}
 
 /* contact */
-.contact{background:var(--bandbg);border-top:1px solid var(--line);border-radius:0;margin-top:1.25rem;overflow:hidden}
+.contact{border-top:1px solid var(--line);border-radius:0;overflow:hidden}
 .contact h2{max-width:24ch}
 .cform{margin-top:2.125rem;display:grid;grid-template-columns:1fr 1fr;gap:.75rem;max-width:51.25rem}
 .cform .full{grid-column:1/-1}
