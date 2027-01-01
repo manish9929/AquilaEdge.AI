@@ -15,26 +15,26 @@ c = canvas.Canvas(OUT, pagesize=A4)
 c.setTitle("AVLOKTRA Plug-and-Play Inspection Kit")
 c.setAuthor("AVLOKTRA")
 
-c.setFillColorRGB(0.04, 0.04, 0.05)
+c.setFillColorRGB(1, 1, 1)
 c.rect(0, 0, W, H, fill=1, stroke=0)
-c.setFillColorRGB(0.64, 0.45, 0.95)
+c.setFillColorRGB(0.37, 0.20, 0.55)
 c.rect(0, H - 8 * mm, W, 8 * mm, fill=1, stroke=0)
 
 y = H - 22 * mm
-c.setFillColorRGB(1, 1, 1)
+c.setFillColorRGB(0.06, 0.07, 0.10)
 c.setFont("BodyBold", 18)
 c.drawString(16 * mm, y, "AVLOKTRA")
-c.setFont("Body", 10)
-c.setFillColorRGB(0.82, 0.71, 1)
+c.setFont("BodyBold", 10)
+c.setFillColorRGB(0.37, 0.20, 0.55)
 c.drawRightString(W - 16 * mm, y + 1, "Founding pilot  |  first 3 plants")
 
 y -= 12 * mm
-c.setFillColorRGB(1, 1, 1)
+c.setFillColorRGB(0.06, 0.07, 0.10)
 c.setFont("BodyBold", 16)
 c.drawString(16 * mm, y, "Plug-and-play line inspection kit")
 y -= 7 * mm
 c.setFont("Body", 10)
-c.setFillColorRGB(0.91, 0.89, 0.85)
+c.setFillColorRGB(0.22, 0.25, 0.30)
 text = c.beginText(16 * mm, y)
 text.setFont("Body", 10)
 text.setLeading(14)
@@ -47,11 +47,11 @@ for line in [
 c.drawText(text)
 
 y = text.getY() - 8 * mm
-c.setFillColorRGB(0.64, 0.45, 0.95)
+c.setFillColorRGB(0.37, 0.20, 0.55)
 c.setFont("BodyBold", 11)
 c.drawString(16 * mm, y, "What we install")
 y -= 6 * mm
-c.setFillColorRGB(0.93, 0.91, 0.87)
+c.setFillColorRGB(0.18, 0.20, 0.25)
 c.setFont("Body", 10)
 for line in [
     "Compact edge AI box  —  NVIDIA Jetson, low power, processes the camera on site.",
@@ -63,11 +63,11 @@ for line in [
     y -= 5.4 * mm
 
 y -= 3 * mm
-c.setFillColorRGB(0.64, 0.45, 0.95)
+c.setFillColorRGB(0.37, 0.20, 0.55)
 c.setFont("BodyBold", 11)
 c.drawString(16 * mm, y, "Founding pilot")
 y -= 6 * mm
-c.setFillColorRGB(0.93, 0.91, 0.87)
+c.setFillColorRGB(0.18, 0.20, 0.25)
 c.setFont("Body", 10)
 for line in [
     "Test the kit on 1 conveyor or table for 7 days. No hardware charge for the trial.",
@@ -79,11 +79,11 @@ for line in [
     y -= 5.4 * mm
 
 y -= 3 * mm
-c.setFillColorRGB(0.64, 0.45, 0.95)
+c.setFillColorRGB(0.37, 0.20, 0.55)
 c.setFont("BodyBold", 11)
 c.drawString(16 * mm, y, "What this brochure does not claim")
 y -= 6 * mm
-c.setFillColorRGB(0.93, 0.91, 0.87)
+c.setFillColorRGB(0.18, 0.20, 0.25)
 c.setFont("Body", 10)
 for line in [
     "No client logos, and no published FPS, power, or install-time figure until measured on this kit.",
@@ -94,21 +94,23 @@ for line in [
     y -= 5.4 * mm
 
 y -= 4 * mm
-c.setFillColorRGB(0.64, 0.45, 0.95)
+c.setFillColorRGB(0.37, 0.20, 0.55)
 c.setFont("BodyBold", 11)
 c.drawString(16 * mm, y, "Who you talk to")
 y -= 6 * mm
-c.setFillColorRGB(0.93, 0.91, 0.87)
+c.setFillColorRGB(0.18, 0.20, 0.25)
 c.setFont("Body", 10)
 for line in [
-    "Manish Sharma, Co-Founder  —  +91 98285 80290  —  computer vision and industrial deployment",
-    "Dharmik Patel, Co-Founder and CTO  —  +91 70462 94746  —  MTech, IIT Kharagpur",
+    "Manish Sharma, Founder & CTO  —  +91 98285 80290  —  computer vision and industrial deployment",
+    "Dharmik Patel, Technical Advisor  —  MTech, Vision & Intelligent Systems (IIT Kharagpur)",
     "NDA before any footage is shared. Detection on the line kit is designed to stay on the box.",
 ]:
     c.drawString(16 * mm, y, line)
     y -= 5.4 * mm
 
-c.setFillColorRGB(0.55, 0.55, 0.58)
+c.setStrokeColorRGB(0.86, 0.88, 0.91)
+c.line(16 * mm, 18 * mm, W - 16 * mm, 18 * mm)
+c.setFillColorRGB(0.42, 0.45, 0.50)
 c.setFont("Body", 8)
 c.drawString(16 * mm, 12 * mm, "AVLOKTRA  ·  2027  ·  Forward this page on WhatsApp to the person who owns the line.")
 c.save()
