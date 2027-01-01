@@ -49,7 +49,6 @@ section{padding:clamp(4.25rem,6.5vw,5.75rem) 0;position:relative}
 .eyebrow::before{content:"";width:.44rem;height:.44rem;border-radius:50%;background:#B98FF8;box-shadow:0 0 12px rgba(185,143,248,.7)}
 .lead{color:var(--muted);max-width:58ch;margin-top:1.125rem;font-size:1.2rem;line-height:1.6;text-shadow:0 1px 12px rgba(0,0,0,.75)}
 .grad{background:var(--hi);-webkit-background-clip:text;background-clip:text;color:transparent}
-.bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--grad);z-index:60}
 
 /* background fx layers */
 .bg-stage{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}

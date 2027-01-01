@@ -111,12 +111,10 @@
     $$('.rv', grid).forEach(function (el, i) { el.style.transitionDelay = (i % 4) * .1 + 's'; });
   });
 
-  /* progress bar + nav border */
-  var bar = $('#bar'), nav = $('nav');
+  /* nav border */
+  var nav = $('nav');
   addEventListener('scroll', function () {
-    var h = document.documentElement;
-    if (bar) bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
-    if (nav) nav.classList.toggle('scrolled', h.scrollTop > 10);
+    if (nav) nav.classList.toggle('scrolled', document.documentElement.scrollTop > 10);
   }, { passive: true });
 
   /* rotating hero word (touchable/clickable link to matching section + tab) */
