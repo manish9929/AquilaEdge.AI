@@ -46,5 +46,8 @@ docker run -d -p 80:80 --name avloktra-web avloktra-web
 
 ## Before going live
 
-- Replace `https://avloktra.vercel.app` with your custom domain in both HTML files (`canonical`, `og:url`, JSON-LD), `robots.txt` and `sitemap.xml`.
+- `avloktra.in` and `avloktra.com` did not resolve when this page was updated. Buy one, point it at the host, then replace `https://avloktra.vercel.app` in both HTML files (`canonical`, `og:url`, JSON-LD), `robots.txt` and `sitemap.xml`.
+- Keep the current Gmail addresses until `hello@` on that domain actually receives mail.
 - The WhatsApp number and contact email are set at the top of `public/assets/js/main.js`.
+- Add real photos of the assembled Jetson kit, and a bench screen recording, before calling the demo a live camera test.
+- Brochure source: `scripts/make_brochure.py`. Output: `public/assets/docs/avloktra-inspection-kit.pdf`.

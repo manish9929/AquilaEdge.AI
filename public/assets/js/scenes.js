@@ -1042,7 +1042,7 @@
     });
 
     /* Full Blender viewport controls: MMB/Drag=Orbit, Shift+MMB/RMB/Move=Pan, Ctrl+MMB=Dolly, Wheel=Zoom to Cursor, 1/3/7/0=Views */
-    var ptrs = new Map(), pinch0 = 0, zoom0 = 1, mid0 = null, pan0 = { x: 0, y: 0 }, mode = '';
+    var ptrs = new Map(), pinch0 = 0, zoom0 = 1, mid0 = null, pan0 = { x: 0, y: 0 }, dragMode = '';
     var sx = 0, sy = 0, mx0 = 330, my0 = 235, yaw0 = 0, pitch0 = 0, moved = false;
 
     function toCanvas(clientX, clientY) {
@@ -1063,15 +1063,15 @@
         yaw0 = c.ty; pitch0 = c.tp; zoom0 = c.tz;
         pan0 = { x: c.tpx, y: c.tpy };
         moved = false;
-        if (e.button === 1 && e.ctrlKey || (e.button === 0 && e.ctrlKey) || (e.button === 2 && e.altKey)) mode = 'zoom';
-        else if (e.button === 2 || e.shiftKey || (e.button === 0 && c.tool === 'pan')) mode = 'pan';
-        else mode = 'orbit';
+        if (e.button === 1 && e.ctrlKey || (e.button === 0 && e.ctrlKey) || (e.button === 2 && e.altKey)) dragMode = 'zoom';
+        else if (e.button === 2 || e.shiftKey || (e.button === 0 && c.tool === 'pan')) dragMode = 'pan';
+        else dragMode = 'orbit';
         if (e.button === 1) e.preventDefault();
         c.classList.add('dragging');
-        c.classList.toggle('pan-mode', mode === 'pan');
-        c.classList.toggle('zooming', mode === 'zoom');
+        c.classList.toggle('pan-mode', dragMode === 'pan');
+        c.classList.toggle('zooming', dragMode === 'zoom');
       } else if (ptrs.size === 2) {
-        mode = 'pinch';
+        dragMode = 'pinch';
         var arr = Array.from(ptrs.values());
         pinch0 = Math.hypot(arr[0].x - arr[1].x, arr[0].y - arr[1].y);
         zoom0 = c.tz;
@@ -1088,16 +1088,16 @@
       if (Math.hypot(e.clientX - sx, e.clientY - sy) > 4) moved = true;
       var r = c.getBoundingClientRect();
       if (ptrs.size === 1) {
-        if (mode === 'pan') {
+        if (dragMode === 'pan') {
           c.tpx = pan0.x + (e.clientX - sx) * (W / (r.width || 1));
           c.tpy = pan0.y + (e.clientY - sy) * (H / (r.height || 1));
           clampView();
-        } else if (mode === 'zoom') {
+        } else if (dragMode === 'zoom') {
           var dyZ = (e.clientY - sy) / Math.max(120, r.height);
           var newZ = zoom0 * Math.exp(-dyZ * 2.6);
           c.tz = zoom0; c.tpx = pan0.x; c.tpy = pan0.y;
           zoomAt(newZ, mx0, my0);
-        } else if (mode === 'orbit') {
+        } else if (dragMode === 'orbit') {
           var dx = (e.clientX - sx) / Math.max(200, r.width);
           var dy = (e.clientY - sy) / Math.max(150, r.height);
           c.ty = yaw0 + dx * 2.2;
@@ -1129,7 +1129,7 @@
       ptrs.delete(e.pointerId);
       if (ptrs.size < 2) pinch0 = 0;
       if (ptrs.size === 0) {
-        mode = '';
+        dragMode = '';
         c.classList.remove('dragging', 'zooming');
         c.classList.toggle('pan-mode', c.tool === 'pan');
       }
