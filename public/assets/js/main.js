@@ -252,17 +252,6 @@
     });
   });
 
-  /* animated pipelines */
-  $$('.flow').forEach(function (flow) {
-    var nodes = $$('.node', flow), chips = $$('.inner .c', flow), k = 1;
-    if (!nodes.length || reduced) return;
-    setInterval(function () {
-      nodes.forEach(function (n, i) { n.classList.toggle('on', i == k % nodes.length); });
-      chips.forEach(function (c, i) { c.classList.toggle('on', i == k % chips.length); });
-      k++;
-    }, 1400);
-  });
-
   /* real project slideshows (click dots or swipe on touch devices) */
   $$('[data-shots]').forEach(function (s) {
     var figs = $$('figure', s), dots = $$('.dots button', s), i = 0, timer, sx = 0, sy = 0;
