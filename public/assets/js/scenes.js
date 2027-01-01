@@ -880,6 +880,7 @@
   };
 
   function freshCount() { return { ap: [], sp: 0, n: 0, total: 0, flash: 0, step: count.step, draw: count.draw }; }
+  function freshPlastic() { return { items: [], sp: 0, nextSp: 0.38, total: 0, pet: 0, hdpe: 0, pp: 0, flash: 0, step: plastic.step, draw: plastic.draw }; }
   var S = { inspect: inspect, safety: safety, count: count, plastic: plastic };
 
   function syncGlobals(c) {
@@ -892,7 +893,7 @@
   }
 
   cvs.forEach(function (c) {
-    var sc = c.closest('.feed') && c.dataset.k === 'count' ? freshCount() : S[c.dataset.k];
+    var sc = c.closest('.feed') ? (c.dataset.k === 'count' ? freshCount() : (c.dataset.k === 'plastic' ? freshPlastic() : S[c.dataset.k])) : S[c.dataset.k];
     if (!sc) return;
     c.sc = sc; c.g = c.getContext('2d'); c.g.scale(2, 2);
     c.yaw = 0; c.pitch = 0; c.ty = 0; c.tp = 0;
