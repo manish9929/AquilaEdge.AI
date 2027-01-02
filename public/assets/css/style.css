@@ -784,3 +784,26 @@ section{padding:clamp(4rem,6vw,5.5rem) 0}
 .steps .badge{border-radius:999px;padding:.25rem .7rem;font-size:.625rem}
 .svc .badge{border-radius:999px;padding:.25rem .7rem;font-size:.625rem}
 @media (max-width:960px){.pilotbox>a.btn{justify-self:stretch;text-align:center}}
+
+/* ===== Simulated counting demo ===== */
+.cdemo{margin-top:2.25rem;background:var(--panel);border:1px solid var(--panel-line);border-radius:8px;overflow:hidden}
+.cdemo-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:.8rem 1.1rem;border-bottom:1px solid var(--panel-line);font:600 .9rem "Space Grotesk"}
+.cdemo-head span{font:500 .78rem "Inter";color:var(--ink2);opacity:.8}
+.cdemo-head b{display:flex;align-items:center;gap:.5rem}
+.cdemo-body{display:grid;grid-template-columns:1.6fr 1fr}
+.cdemo canvas{display:block;width:100%;height:auto;aspect-ratio:2/1;background:#0D0D10}
+.cdemo-side{padding:1.25rem 1.4rem;display:flex;flex-direction:column;gap:1rem;border-left:1px solid var(--panel-line)}
+.cd-big small,.cd-evi small{display:block;font:700 .68rem "Inter";letter-spacing:.14em;text-transform:uppercase;color:var(--c1)}
+.cd-big b{font:700 3.4rem/1 "Space Grotesk";letter-spacing:-.04em;color:var(--ink)}
+.cd-big span{margin-left:.5rem;color:var(--ink2);font-size:.95rem}
+.cd-bar{height:8px;background:var(--soft2);border-radius:99px;overflow:hidden}
+.cd-bar i{display:block;height:100%;width:0;background:var(--grad);transition:width .25s ease}
+.cd-status{font:600 1rem "Space Grotesk";padding:.55rem .8rem;border-radius:6px;background:var(--soft);border:1px solid var(--line);color:var(--ink)}
+.cdemo.ok .cd-status{color:#34D399;border-color:#1F6E52;background:rgba(52,211,153,.08)}
+.cdemo.ok .cd-bar i{background:#34D399}
+.cdemo.short .cd-status{color:#FBBF24;border-color:#7A5A12;background:rgba(251,191,36,.08)}
+.cdemo.short .cd-bar i{background:#FBBF24}
+#cd-strip{display:flex;gap:.4rem;margin-top:.5rem;min-height:2.3rem}
+#cd-strip span{flex:1;max-width:3.6rem;display:grid;place-items:end start;padding:.2rem .3rem;height:2.3rem;border-radius:4px;background:linear-gradient(135deg,var(--c),#0D0D10);color:#fff;font:700 .62rem "JetBrains Mono",monospace;animation:cdin .3s ease}
+@keyframes cdin{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+@media (max-width:760px){.cdemo-body{grid-template-columns:1fr}.cdemo-side{border-left:0;border-top:1px solid var(--panel-line)}.cd-big b{font-size:2.8rem}}

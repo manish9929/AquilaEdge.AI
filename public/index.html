@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=82">
+<link rel="stylesheet" href="/assets/css/style.css?v=83">
 <script src="/assets/js/theme.js?v=3"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"AVLOKTRA","url":"https://avloktra.vercel.app/","email":"manishsharma29841@gmail.com","telephone":"+91-9828580290","areaServed":"Worldwide","knowsAbout":["Object counting","Computer vision","Edge AI","Data annotation","Image labeling","Robotic sorting","Automated visual inspection"]}
@@ -94,6 +94,18 @@
 <div class="card rv"><div class="blobi sm"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chart-column-increasing"/></svg></div><h3>Count at the source</h3><p>Conveyors, packing tables, chutes, and loading bays. Cartons, sacks and bags, bottles, cups, pallets, produce, and small parts.</p></div>
 <div class="card rv"><div class="blobi sm"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#scan-search"/></svg></div><h3>Photo evidence</h3><p>Each count can keep snapshots or short clips, so a shortage claim has something to check against.</p></div>
 <div class="card rv"><div class="blobi sm"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#file-text"/></svg></div><h3>Reports and alerts</h3><p>Live total on a monitor, a shift summary by CSV or WhatsApp, and an alert when the count does not match the order or challan you give us.</p></div>
+</div>
+<div class="cdemo rv" id="cdemo" aria-label="Simulated counting demo">
+<div class="cdemo-head"><b><span class="live"></span>Live count demo</b><span>Simulated animation, not a customer feed</span></div>
+<div class="cdemo-body">
+<canvas width="640" height="320" aria-hidden="true"></canvas>
+<div class="cdemo-side">
+<div class="cd-big"><small>Counted</small><b id="cd-n">0</b><span>of <i id="cd-t" style="font-style:normal">12</i> ordered</span></div>
+<div class="cd-bar"><i></i></div>
+<div class="cd-status" id="cd-s" role="status" aria-live="off">Counting…</div>
+<div class="cd-evi"><small>Saved evidence</small><div id="cd-strip"></div></div>
+</div>
+</div>
 </div>
 <div class="flow rv">
 <h3>How a count works</h3>
@@ -311,5 +323,6 @@
 <script src="/assets/js/fx.js?v=30" defer></script>
 <script src="/assets/js/main.js?v=11" defer></script>
 <script src="/assets/js/scenes.js?v=45" defer></script>
+<script src="/assets/js/demo-count.js?v=1" defer></script>
 </body>
 </html>
