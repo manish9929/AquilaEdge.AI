@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AVLOKTRA | Plug-and-Play Line Inspection and Counting</title>
-<meta name="description" content="AVLOKTRA installs a compact NVIDIA Jetson box and a mounted camera above your conveyor or packing table to count items and flag defects. Founding pilot for the first 3 plants. Data annotation for AI teams.">
+<title>AVLOKTRA | AI Object Counting, Data Annotation and Robotic Sorting</title>
+<meta name="description" content="AVLOKTRA counts cartons, bags, bottles and parts with a camera and a Jetson edge box, with photo proof for every count. Also: data annotation for AI teams, and robotic sorting on our roadmap. Founding pilot for the first 3 plants.">
 <link rel="canonical" href="https://avloktra.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AVLOKTRA">
 <meta property="og:url" content="https://avloktra.vercel.app/">
-<meta property="og:title" content="AVLOKTRA | Plug-and-Play Line Inspection and Counting">
-<meta property="og:description" content="A Jetson edge box and mounted camera for conveyor counting and inspection. Test it on one line before you pay.">
+<meta property="og:title" content="AVLOKTRA | AI Object Counting, Data Annotation and Robotic Sorting">
+<meta property="og:description" content="Every item counted, every count provable. Jetson edge counting kit, data annotation, and robotic sorting next. Test it on one line before you pay.">
 <meta property="og:image" content="https://avloktra.vercel.app/assets/img/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="/assets/css/style.css?v=81">
 <script src="/assets/js/theme.js?v=3"></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"AVLOKTRA","url":"https://avloktra.vercel.app/","email":"manishsharma29841@gmail.com","telephone":"+91-9828580290","areaServed":"Worldwide","knowsAbout":["Computer vision","Automated visual inspection","Object counting","Edge AI","Data annotation","Image labeling"]}
+{"@context":"https://schema.org","@type":"Organization","name":"AVLOKTRA","url":"https://avloktra.vercel.app/","email":"manishsharma29841@gmail.com","telephone":"+91-9828580290","areaServed":"Worldwide","knowsAbout":["Object counting","Computer vision","Edge AI","Data annotation","Image labeling","Robotic sorting","Automated visual inspection"]}
 </script>
 </head>
 <body>
@@ -44,10 +44,10 @@
 <nav aria-label="Main"><div class="wrap">
 <a class="brand" href="/" aria-label="AVLOKTRA home"><img src="/assets/img/logo-mark.svg?v=8" alt=""><span>AVLOKTRA</span></a>
 <ul id="menu">
-<li><a href="#kit">The kit</a></li>
-<li><a href="#solutions">See the setup</a></li>
-<li><a href="#deploy">How we install</a></li>
+<li><a href="#counting">Counting</a></li>
 <li><a href="/data-annotation">Data annotation</a></li>
+<li><a href="#roadmap">Robotic sorting</a></li>
+<li><a href="#kit">The kit</a></li>
 <li><a href="#faq">FAQ</a></li>
 <li class="only-m"><a href="#contact">Contact us</a></li>
 </ul>
@@ -59,14 +59,14 @@
 <main id="main">
 <header class="hero" id="top"><div class="wrap">
 <div>
-<span class="eyebrow">Plug-and-play line kit</span>
-<h1><span class="w" style="animation-delay:.05s">AI</span> <span class="w" style="animation-delay:.12s">that</span> <a class="w rotwrap" id="rotlink" href="#solutions" style="animation-delay:.22s"><span class="rot" id="rot" data-words="counts items|spots defects|guards safety|labels data" data-targets="#solutions:2|#solutions:0|#solutions:1|/data-annotation">counts items</span></a><br><span class="w" style="animation-delay:.32s">on your line.</span></h1>
-<p class="sub">We mount our own camera and a compact NVIDIA Jetson box above your conveyor or packing table, so angle, distance, and focus stay under our control. Counting and defect checks run on the box. Existing CCTV is for safety and gates, not for the first line.</p>
-<div class="cta"><a class="btn pri" href="#contact" data-service="Founding pilot">Apply for a founding pilot</a><a class="btn sec" href="/assets/docs/avloktra-inspection-kit.pdf">Download the 1-page brochure</a></div>
+<span class="eyebrow">AI counting · annotation · robotic sorting</span>
+<h1><span class="w" style="animation-delay:.05s">AI</span> <span class="w" style="animation-delay:.12s">that</span> <a class="w rotwrap" id="rotlink" href="#solutions" style="animation-delay:.22s"><span class="rot" id="rot" data-words="counts every item|labels your data|will sort it too" data-targets="#counting|/data-annotation|#roadmap">counts every item</span></a><br><span class="w" style="animation-delay:.32s">with proof.</span></h1>
+<p class="sub">A camera and a compact NVIDIA Jetson box count the cartons, bags, bottles, or parts on your conveyor, packing table, or loading bay. Every count comes with a photo, a shift total, and a mismatch alert. The same vision work feeds our data annotation service, and robotic sorting is next.</p>
+<div class="cta"><a class="btn pri" href="#contact" data-service="Counting and tracking">Get a free count trial</a><a class="btn sec" href="/assets/docs/avloktra-inspection-kit.pdf">Download the 1-page brochure</a></div>
 <p class="trustline">Built by IIT Kharagpur and computer vision engineers · Real industrial edge experience · NDA protected</p>
 </div>
 <div class="feed">
-<header><b><span class="live"></span>3D Setup Preview</b><span>Plastic waste counting</span></header>
+<header><b><span class="live"></span>3D Setup Preview</b><span>Live item counting</span></header>
 <canvas data-k="plastic" width="1280" height="960" aria-label="3D setup preview of a camera counting plastic items on a conveyor"></canvas>
 </div>
 </div></header>
@@ -81,17 +81,48 @@
 </div></div>
 
 <div class="trust"><div class="wrap">
-<div><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#cpu"/></svg><div><b>We bring the camera</b><span>Angle, distance, and focus are set for your line, not a dusty ceiling CCTV</span></div></div>
-<div><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#flask-conical"/></svg><div><b>7-day founding pilot</b><span>One line or table. Pay only if the agreed accuracy target is met</span></div></div>
+<div><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#cpu"/></svg><div><b>Every count has proof</b><span>A saved photo per count, so a disputed number can be checked, not argued</span></div></div>
+<div><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#flask-conical"/></svg><div><b>Try it on your own video</b><span>Send 30 seconds of your belt. Pay only if the agreed accuracy target is met</span></div></div>
 <div><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#lock-keyhole"/></svg><div><b>Runs on the box</b><span>Counting and inspection do not need the internet. NDA before any footage</span></div></div>
 </div></div>
 
+<section id="counting"><div class="wrap">
+<span class="eyebrow rv">Service 1 · Object counting</span>
+<h2 class="rv">Every item counted. Every count provable.</h2>
+<p class="lead rv">Once a truck leaves or a carton is sealed, nobody can recount it. Our camera counts while the work happens, and keeps a picture, so the number you invoice on is the number that moved.</p>
+<div class="cols c3">
+<div class="card rv"><div class="blobi sm"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chart-column-increasing"/></svg></div><h3>Count at the source</h3><p>Conveyors, packing tables, chutes, and loading bays. Cartons, sacks and bags, bottles, cups, pallets, produce, and small parts.</p></div>
+<div class="card rv"><div class="blobi sm"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#scan-search"/></svg></div><h3>Photo evidence</h3><p>Each count can keep snapshots or short clips, so a shortage claim has something to check against.</p></div>
+<div class="card rv"><div class="blobi sm"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#file-text"/></svg></div><h3>Reports and alerts</h3><p>Live total on a monitor, a shift summary by CSV or WhatsApp, and an alert when the count does not match the order or challan you give us.</p></div>
+</div>
+<div class="flow rv">
+<h3>How a count works</h3>
+<div class="nodes"><span class="pk" aria-hidden="true"></span>
+<div class="node"><span class="n">01</span><b>Capture</b><span>Our camera watches the belt, chute, or loading point</span></div>
+<div class="node"><span class="n">02</span><b>Detect and track</b><span>The Jetson box finds each item and follows it across the frame</span></div>
+<div class="node"><span class="n">03</span><b>Count</b><span>Each item is counted once, as it crosses the counting line</span></div>
+<div class="node"><span class="n">04</span><b>Match</b><span>Total is saved with photos and compared to your target quantity</span></div>
+</div>
+</div>
+<div class="specs rv" aria-label="Where counting is used">
+<div><b>Packing and sorting lines</b><span>Bottles, boxes, cups, and produce on a belt.</span></div>
+<div><b>Warehouses and dispatch</b><span>Cartons and bags counted as they are loaded or unloaded.</span></div>
+<div><b>Manufacturing</b><span>What the shift actually produced, without a tally sheet.</span></div>
+<div><b>Recycling and waste</b><span>Plastic items counted and classified on a sorting belt.</span></div>
+</div>
+<div class="kitnote rv">
+<b>Not sure your product will count cleanly?</b>
+<p>Send a 30-second video of the real items. We tell you plainly whether counting will work, before any hardware moves. Accuracy depends on the product, lighting, and how items sit on the belt, so we agree the target after seeing your line.</p>
+<div class="kit-actions"><a class="btn pri sm" href="#contact" data-service="Counting and tracking">Send a 30-sec video</a><a class="btn sec sm" href="#solutions" data-tab="0">See the setup preview</a></div>
+</div>
+</div></section>
+
 <section id="kit"><div class="wrap">
-<span class="eyebrow rv">What we install</span>
-<h2 class="rv">A small kit built for the first line</h2>
-<p class="lead rv">This is the offer for a first plant: hardware we control, installed above the belt or table. We are not asking you to trust a 720p camera that was aimed at a walkway.</p>
+<span class="eyebrow rv">The counting kit</span>
+<h2 class="rv">Plug-and-play hardware, installed above your line</h2>
+<p class="lead rv">Counting only works if the camera sees the items clearly. So we bring our own camera and a compact box, and set the angle, distance, and focus ourselves, instead of relying on a ceiling CCTV aimed at a walkway.</p>
 <div class="kitgrid">
-<article class="card rv"><div class="blobi"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#cpu"/></svg></div><div class="svc-who">Compute</div><h3>Compact edge AI box</h3><p>NVIDIA Jetson, low power, sized for one line. Counting and inspection run on the box, so the check does not depend on cloud video.</p></article>
+<article class="card rv"><div class="blobi"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#cpu"/></svg></div><div class="svc-who">Compute</div><h3>Compact edge AI box</h3><p>NVIDIA Jetson, low power, sized for one line. Counting runs on the box, so it does not depend on cloud video.</p></article>
 <article class="card rv"><div class="blobi"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#scan-search"/></svg></div><div class="svc-who">Camera</div><h3>Dedicated vision camera</h3><p>A close-up camera aimed at the items, not a wide factory CCTV. We set focus and distance for the product you actually run.</p></article>
 <article class="card rv"><div class="blobi"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#settings-2"/></svg></div><div class="svc-who">Mount</div><h3>Custom mount and enclosure</h3><p>A fabricated stand and protective box, built to sit over your conveyor or packing table. The 3D previews show this layout.</p></article>
 </div>
@@ -109,34 +140,36 @@
 </div></section>
 
 <section class="alt" id="services"><div class="wrap">
-<span class="eyebrow rv">What you get</span>
-<h2 class="rv">Start with the line. Add the rest later.</h2>
-<p class="lead rv">For a first plant, the useful question is what we put above your belt, and what you see at the end of the shift.</p>
+<span class="eyebrow rv">What we do</span>
+<h2 class="rv">Count first. Label next. Sort after that.</h2>
+<p class="lead rv">One vision stack, in the order factories actually need it. Counting is live today. Annotation is available now. Robotic sorting is what we are building toward.</p>
 <div class="svc">
 <article class="card rv">
+<span class="badge">Main service</span>
 <div class="blobi"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#chart-column-increasing"/></svg></div>
-<div class="svc-who">For packing, sorting, and counting lines</div>
-<h3>Live item counting</h3>
-<p>Count bottles, boxes, cups, or produce as they pass, without a person keeping tally.</p>
-<div class="io-box"><div><b>You share:</b> A short video of the belt, plus access to the line for the pilot</div><div><b>You get:</b> Live counts on a monitor, and shift totals you can forward</div></div>
-<div class="svc-foot"><a class="btn sec sm" href="#contact" data-service="Counting and tracking">Request counting pilot</a><a class="link" href="#solutions" data-tab="2">See setup preview</a></div>
+<div class="svc-who">For lines, packing, and dispatch</div>
+<h3>AI object counting</h3>
+<p>Count cartons, bags, bottles, or parts automatically, with photo proof and a mismatch alert.</p>
+<div class="io-box"><div><b>You share:</b> A 30-second video of the belt or bay</div><div><b>You get:</b> Live counts, shift totals, and saved evidence</div></div>
+<div class="svc-foot"><a class="btn sec sm" href="#contact" data-service="Counting and tracking">Request counting trial</a><a class="link" href="#counting">How counting works</a></div>
 </article>
 <article class="card rv">
-<div class="blobi p"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#scan-search"/></svg></div>
-<div class="svc-who">For factories and inspection tables</div>
-<h3>Quality checks</h3>
-<p>Flag damaged goods, wrong labels, or visible defects while the item is still on the line.</p>
-<div class="io-box"><div><b>You share:</b> Sample good and bad items, or a clip of the inspection point</div><div><b>You get:</b> A flag, a saved photo, and a reject or alert signal if the line can take one</div></div>
-<div class="svc-foot"><a class="btn sec sm" href="#contact" data-service="Visual inspection">Request inspection pilot</a><a class="link" href="#solutions">See setup preview</a></div>
-</article>
-<article class="card rv">
-<span class="badge">Secondary service</span>
-<div class="blobi g"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#square-dashed-mouse-pointer"/></svg></div>
+<span class="badge">Service 2</span>
+<div class="blobi p"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#square-dashed-mouse-pointer"/></svg></div>
 <div class="svc-who">For AI and ML teams</div>
 <h3>Data annotation</h3>
-<p>Bounding boxes, masks, and tracking labels, double-checked before delivery. Useful while a factory pilot is being set up.</p>
+<p>Bounding boxes, masks, and tracking labels, double-checked before delivery. The same team that trains our counting models.</p>
 <div class="io-box"><div><b>You share:</b> Raw images or video and the label rules</div><div><b>You get:</b> Reviewed COCO, YOLO, VOC, or mask files</div></div>
 <div class="svc-foot"><a class="btn sec sm" href="#contact" data-service="Data annotation">Request sample batch</a><a class="link" href="/data-annotation">Full details</a></div>
+</article>
+<article class="card rv">
+<span class="badge">Roadmap</span>
+<div class="blobi g"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#settings-2"/></svg></div>
+<div class="svc-who">For sorting and recycling lines</div>
+<h3>Robotic sorting</h3>
+<p>Counting and classification decide what an item is. A robotic picker will move it to the right bin. In development, not yet for sale.</p>
+<div class="io-box"><div><b>Today:</b> We count and classify items on the belt</div><div><b>Next:</b> Pick-and-place sorting, built with early partners</div></div>
+<div class="svc-foot"><a class="btn sec sm" href="#contact" data-service="Robotic sorting">Join the early list</a><a class="link" href="#roadmap">See the roadmap</a></div>
 </article>
 </div>
 </div></section>
@@ -144,13 +177,19 @@
 <section id="solutions"><div class="wrap">
 <span class="eyebrow rv">See the setup</span>
 <h2 class="rv">See where the kit sits on the line</h2>
-<p class="lead rv">The 3D view shows where the box, camera, and belt sit. It is a setup preview, not a live factory camera.</p>
+<p class="lead rv">Counting is the main job. The same camera can also flag defects, and existing CCTV can cover safety later. The 3D view is a setup preview, not a live factory camera.</p>
 <div class="tabs" role="tablist">
-<button role="tab" aria-selected="true" data-t="0">Quality checks</button>
-<button role="tab" aria-selected="false" data-t="1">Worker safety</button>
-<button role="tab" aria-selected="false" data-t="2">Auto counting</button>
+<button role="tab" aria-selected="true" data-t="0">Auto counting</button>
+<button role="tab" aria-selected="false" data-t="1">Quality checks</button>
+<button role="tab" aria-selected="false" data-t="2">Worker safety</button>
 </div>
-<div class="panel show"><div><h3>Automated quality checks</h3><p class="lead" style="margin-top:10px">The camera watches the inspection point. A bad part can be flagged and photographed instead of relying on someone staring at the belt all shift.</p>
+<div class="panel show"><div><h3>Automatic item counting</h3><p class="lead" style="margin-top:10px">Count and classify items as they pass: PET bottles, HDPE jugs, cups, boxes, or produce. The live total is for the shift, not a manual clipboard.</p>
+<ul><li><b>Count as they pass:</b> each item is classified on the mounted camera</li><li><b>Live total:</b> the screen updates while the belt runs</li><li><b>Shift log:</b> totals you can keep or forward</li></ul><p class="benefit">Built for packing, sorting, and counting lines.</p>
+<div class="specstrip"><b>What we install</b><span>Compact NVIDIA Jetson AI box + custom-mounted camera · low power, meant for a normal UPS or inverter · detection runs on the box, offline</span></div>
+<a class="btn pri sm panel-cta" href="#contact" data-service="Counting and tracking">Send a 30-sec video of your belt →</a>
+</div><div class="scene"><canvas data-k="plastic" width="1280" height="960" aria-label="3D setup preview of plastic item counting"></canvas></div></div>
+
+<div class="panel"><div><h3>Automated quality checks</h3><p class="lead" style="margin-top:10px">The camera watches the inspection point. A bad part can be flagged and photographed instead of relying on someone staring at the belt all shift.</p>
 <ul><li><b>Same check every item:</b> no fatigue across a long shift</li><li><b>Saved proof:</b> a flagged defect can keep a photo for review</li><li><b>Line action:</b> an alert or reject signal, if your line has a point we can trigger</li><li><b>Less staring:</b> staff are not the only inspection step</li></ul>
 <div class="specstrip"><b>What we install</b><span>Compact NVIDIA Jetson AI box + custom-mounted camera · low power, meant for a normal UPS or inverter · detection runs on the box, offline</span></div>
 <a class="btn pri sm panel-cta" href="#contact" data-service="Visual inspection">Send a 30-sec video of your belt →</a>
@@ -160,12 +199,6 @@
 <div class="specstrip"><b>What we connect</b><span>Your current IP or CCTV cameras, where the view is wide enough for people and zones · alerts stay on your network when the box is on site</span></div>
 <a class="btn pri sm panel-cta" href="#contact" data-service="Visual inspection">Ask about a safety camera check →</a>
 </div><div class="scene"><canvas data-k="safety" width="1280" height="960" aria-label="3D setup preview of worker safety monitoring"></canvas></div></div>
-<div class="panel"><div><h3>Automatic item counting</h3><p class="lead" style="margin-top:10px">Count and classify items as they pass: PET bottles, HDPE jugs, cups, boxes, or produce. The live total is for the shift, not a manual clipboard.</p>
-<ul><li><b>Count as they pass:</b> each item is classified on the mounted camera</li><li><b>Live total:</b> the screen updates while the belt runs</li><li><b>Shift log:</b> totals you can keep or forward</li></ul><p class="benefit">Built for packing, sorting, and counting lines.</p>
-<div class="specstrip"><b>What we install</b><span>Compact NVIDIA Jetson AI box + custom-mounted camera · low power, meant for a normal UPS or inverter · detection runs on the box, offline</span></div>
-<a class="btn pri sm panel-cta" href="#contact" data-service="Counting and tracking">Send a 30-sec video of your belt →</a>
-</div><div class="scene"><canvas data-k="plastic" width="1280" height="960" aria-label="3D setup preview of plastic item counting"></canvas></div></div>
-
 <div class="flow rv">
 <h3>How the line kit works</h3>
 <div class="nodes"><span class="pk" aria-hidden="true"></span>
@@ -178,35 +211,45 @@
 </div>
 </div></section>
 
-<section class="alt" id="deploy"><div class="wrap">
-<span class="eyebrow rv">How we install</span>
-<h2 class="rv">Two honest options</h2>
-<p class="lead rv">Day one is the line kit. Existing CCTV is the later option, and only where a wide camera is the right tool.</p>
-<div class="cols deploy2">
-<div class="card rv hl"><span class="badge">Ready for the first line</span><div class="blobi"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#cpu"/></svg></div><h3>Plug-and-play line kit</h3><p>We install our Jetson box and mounted camera above your conveyor or packing table.</p><ul><li><b>Controlled view:</b> we set angle, distance, and focus</li><li><b>Local screen:</b> live counts or defects on a monitor</li><li><b>Shift summary:</b> WhatsApp or CSV, once the pilot is tuned</li><li><b>Offline detection:</b> the box does not need the internet to keep counting</li></ul></div>
-<div class="card rv"><span class="badge">Scale-up</span><div class="blobi p"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#cctv"/></svg></div><h3>Existing CCTV integration</h3><p>For wide-area worker safety, or gate tracking, using IP cameras you already have.</p><ul><li><b>Helmets, vests, zones:</b> people and areas, not close-up defects</li><li><b>Factory gate:</b> vehicle or entry logs where the camera already sees the gate</li><li><b>Not the first line:</b> a badly angled 720p camera is a poor start for counting or inspection</li></ul></div>
-</div></div></section>
+<section class="alt" id="roadmap"><div class="wrap">
+<span class="eyebrow rv">Roadmap</span>
+<h2 class="rv">From counting to robotic sorting</h2>
+<p class="lead rv">Counting teaches the system what is on the belt. Annotation makes it accurate on your items. A robot arm is the natural last step: it acts on what the camera already knows.</p>
+<div class="steps" id="steps" style="--n:3">
+<div class="card"><div class="n">1</div><span class="badge">Live now</span><h3>Count and classify</h3><p>Jetson box and camera count items and tell types apart, such as PET, HDPE, cups, and cartons, with photo proof.</p></div>
+<div class="card"><div class="n">2</div><span class="badge">Available now</span><h3>Label your own items</h3><p>We annotate your footage so the model learns your products, your lighting, and your defects.</p></div>
+<div class="card"><div class="n">3</div><span class="badge">Next</span><h3>Sort with a robot</h3><p>A robotic picker reads the camera's decision and moves each item to the right bin. Prototype stage, built with early partners.</p></div>
+</div>
+<div class="pilotbox rv">
+<div>
+<span class="badge">Early partners</span>
+<h3>Have a sorting line you would automate?</h3>
+<ul><li>Tell us the items, the speed, and the bins you sort into</li><li>We start by counting and classifying that line</li><li>Robotic sorting is planned, with no delivery date promised yet</li></ul>
+</div>
+<a class="btn pri" href="#contact" data-service="Robotic sorting">Join the early list</a>
+</div>
+</div></section>
 
 <section id="industries"><div class="wrap">
 <span class="eyebrow rv">Who this is for</span>
-<h2 class="rv">Lines, packing, and warehouses</h2>
+<h2 class="rv">Lines, packing, warehouses, and recycling</h2>
 <p class="lead rv">The 3D setups match these floors. Other industries can wait until the first kit is running.</p>
 <div class="cols c3">
 <div class="card rv"><div class="blobi sm"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#factory"/></svg></div><h3>Manufacturing</h3><p>Inspect parts on a line or table, and count what the shift actually produced.</p></div>
-<div class="card rv"><div class="blobi sm"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#layers"/></svg></div><h3>Packaging and sorting</h3><p>Count and separate plastics, boxes, and packed goods as they pass the camera.</p></div>
-<div class="card rv"><div class="blobi sm"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#truck"/></svg></div><h3>Warehouses</h3><p>Count cartons on a belt. Gate and plate checks use existing cameras, as a later step.</p></div>
+<div class="card rv"><div class="blobi sm"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#layers"/></svg></div><h3>Packaging and sorting</h3><p>Count and classify plastics, boxes, and packed goods as they pass the camera. The step before robotic sorting.</p></div>
+<div class="card rv"><div class="blobi sm"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#truck"/></svg></div><h3>Warehouses</h3><p>Count cartons and bags as they are loaded, and match them to the order. Gate and plate checks use existing cameras, as a later step.</p></div>
 </div>
 <p class="note rv">Training a model of your own? <a href="/data-annotation">Data annotation</a> is a separate service, with a free sample batch.</p>
 </div></section>
 
 <section class="alt" id="process"><div class="wrap">
 <span class="eyebrow rv">How a pilot starts</span>
-<h2 class="rv">See the line before anyone pays</h2>
+<h2 class="rv">See your own count before anyone pays</h2>
 <p class="lead rv">A founder handles the setup and tuning. There is no account team in between.</p>
-<div class="steps" id="steps" style="--n:4">
-<div class="card"><div class="n">1</div><h3>Short call</h3><p>Tell us the product, the belt or table, and the count or defect you care about.</p></div>
+<div class="steps" id="steps2" style="--n:4">
+<div class="card"><div class="n">1</div><h3>Short call</h3><p>Tell us the product, the belt or bay, and what you need counted.</p></div>
 <div class="card"><div class="n">2</div><h3>30-second video</h3><p>Send a clip of the real items. We say plainly if the line kit is the right first step.</p></div>
-<div class="card"><div class="n">3</div><h3>7-day trial</h3><p>For a founding slot, we run the kit on one line or table and compare it with the target we agreed.</p></div>
+<div class="card"><div class="n">3</div><h3>7-day trial</h3><p>For a founding slot, we run the kit on one line or table and compare its count with a hand count.</p></div>
 <div class="card"><div class="n">4</div><h3>Pay only if it fits</h3><p>If the pilot misses the agreed accuracy, you do not pay for that trial. A wider rollout is a separate quote.</p></div>
 </div>
 <div class="pilotbox rv">
@@ -224,6 +267,9 @@
 <span class="eyebrow rv">FAQ</span>
 <h2 class="rv">Common questions</h2>
 <div class="faq rv">
+<details><summary>What can you count?</summary><p>Cartons, sacks and bags, bottles, cups, pallets, produce, and small parts, on a conveyor, packing table, or loading bay. If you can see it on a video, send us the video and we will say if it counts cleanly.</p></details>
+<details><summary>How accurate is the count?</summary><p>It depends on the product, lighting, camera position, and whether items overlap. We do not publish a blanket accuracy number. We measure against a hand count on your line and agree a target before you pay.</p></details>
+<details><summary>Do you do robotic sorting today?</summary><p>Not yet. Robotic sorting is on our roadmap. Today we count and classify items on the belt, which is the first half of any sorting system. Tell us about your line and we will add you to the early-partner list.</p></details>
 <details><summary>Do I need to buy new cameras?</summary><p>For the first conveyor or inspection table, we bring the camera and mount it ourselves. That is how we control angle and focus. Your existing CCTV is the later option, for safety zones and gates.</p></details>
 <details><summary>Does it work without internet?</summary><p>Detection and counting are designed to run on the Jetson box, so a dropped internet line should not stop the check. Internet is needed for WhatsApp summaries or viewing from outside the plant.</p></details>
 <details><summary>What does the founding pilot cost?</summary><p>The 7-day trial on one line or table has no hardware charge. If the kit must be shipped outstation, we agree a refundable security deposit before it leaves. You pay for the system only if it meets the accuracy target we set after seeing your line.</p></details>
@@ -236,14 +282,14 @@
 
 <section class="contact" id="contact"><div class="wrap">
 <span class="eyebrow rv" style="color:var(--matcha)">Get in touch</span>
-<h2 class="rv">Send a 30-second video of your belt</h2>
+<h2 class="rv">Send a 30-second video of what you want counted</h2>
 <p class="lead rv">Tap an option or write your own. We reply on WhatsApp or email within 1 working day. You can also call the founders directly.</p>
 <div class="quick-picks rv" aria-label="Quick problem examples">
-<button type="button" data-svc="Founding pilot" data-msg="We want a founding pilot of the line kit on 1 conveyor or packing table. I can send a 30-second video of the belt.">Founding line pilot</button>
 <button type="button" data-svc="Counting and tracking" data-msg="We want to count items automatically on our conveyor or packing line.">Count bottles, boxes, or fruit</button>
-<button type="button" data-svc="Visual inspection" data-msg="We want to flag defects or packaging problems on our line or inspection table.">Defect check on the line</button>
-<button type="button" data-svc="Visual inspection" data-msg="We want helmet, vest, or restricted-zone alerts on cameras we already have.">Safety on existing CCTV</button>
+<button type="button" data-svc="Counting and tracking" data-msg="We want to count cartons or bags during loading and match them to the order.">Count during loading</button>
+<button type="button" data-svc="Founding pilot" data-msg="We want a founding pilot of the line kit on 1 conveyor or packing table. I can send a 30-second video of the belt.">Founding line pilot</button>
 <button type="button" data-svc="Data annotation" data-msg="We have image or video data that needs labeling with QA.">Label images or video</button>
+<button type="button" data-svc="Robotic sorting" data-msg="We have a sorting line and want to hear about robotic sorting when it is ready.">Robotic sorting interest</button>
 </div>
 <form class="cform rv" id="cf">
 <input name="n" placeholder="Your name" aria-label="Your name" required autocomplete="name">
@@ -251,13 +297,14 @@
 <input name="p" placeholder="Phone or email (optional)" aria-label="Phone or email" autocomplete="tel">
 <select name="s" aria-label="Service">
 <option value="">Which service?</option>
-<option>Founding pilot</option>
-<option>Visual inspection</option>
 <option>Counting and tracking</option>
+<option>Founding pilot</option>
 <option>Data annotation</option>
+<option>Robotic sorting</option>
+<option>Visual inspection</option>
 <option>Not sure yet</option>
 </select>
-<textarea class="full" name="m" rows="3" placeholder="What should we count or inspect? Mention the product and the belt or table." aria-label="Your problem" required></textarea>
+<textarea class="full" name="m" rows="3" placeholder="What should we count? Mention the product and the belt, table, or loading bay." aria-label="Your problem" required></textarea>
 <div class="actions full"><button class="btn wa" type="submit">Send on WhatsApp</button><button class="btn mail" type="button">Send by email</button></div>
 </form>
 <div class="people">
@@ -268,9 +315,9 @@
 
 <footer><div class="wrap">
 <div class="cols4">
-<div><a class="brand" href="/" aria-label="AVLOKTRA home"><img src="/assets/img/logo-mark.svg?v=8" alt=""><span>AVLOKTRA</span></a><p style="margin-top:12px;max-width:34ch">Plug-and-play line inspection and counting, plus data annotation for teams training vision models.</p></div>
-<div><h4>Kit</h4><ul><li><a href="/#kit">What we install</a></li><li><a href="/#solutions">Setup preview</a></li><li><a href="/#deploy">How we install</a></li><li><a href="/assets/docs/avloktra-inspection-kit.pdf">1-page brochure</a></li></ul></div>
-<div><h4>Company</h4><ul><li><a href="/#process">Founding pilot</a></li><li><a href="/data-annotation">Data annotation</a></li><li><a href="/#faq">FAQ</a></li></ul></div>
+<div><a class="brand" href="/" aria-label="AVLOKTRA home"><img src="/assets/img/logo-mark.svg?v=8" alt=""><span>AVLOKTRA</span></a><p style="margin-top:12px;max-width:34ch">AI object counting, data annotation for vision teams, and robotic sorting on the roadmap.</p></div>
+<div><h4>Services</h4><ul><li><a href="/#counting">Object counting</a></li><li><a href="/data-annotation">Data annotation</a></li><li><a href="/#roadmap">Robotic sorting</a></li><li><a href="/#kit">The counting kit</a></li><li><a href="/assets/docs/avloktra-inspection-kit.pdf">1-page brochure</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="/#process">Founding pilot</a></li><li><a href="/#solutions">Setup preview</a></li><li><a href="/#faq">FAQ</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:manishsharma29841@gmail.com"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#mail"/></svg>Email Manish</a></li><li><a href="tel:+919828580290"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#phone"/></svg>+91 98285 80290</a></li></ul></div>
 </div>
 <div class="legal"><span>© <span data-year>2027</span> AVLOKTRA. All rights reserved.</span><span>India · founding pilots</span></div>
