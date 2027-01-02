@@ -1,4 +1,4 @@
-"""One-page AVLOKTRA line-kit brochure. Honest claims only: no invented FPS, clients, or kit photos."""
+"""One-page AVLOKTRA brochure (counting, annotation, robotic sorting roadmap). Honest claims only: no invented FPS, clients, or kit photos."""
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 from reportlab.pdfgen import canvas
@@ -13,7 +13,7 @@ pdfmetrics.registerFont(TTFont("BodyBold", r"C:\Windows\Fonts\segoeuib.ttf"))
 
 W, H = A4
 c = canvas.Canvas(OUT, pagesize=A4)
-c.setTitle("AVLOKTRA Plug-and-Play Inspection Kit")
+c.setTitle("AVLOKTRA AI Object Counting, Annotation and Robotic Sorting")
 c.setAuthor("AVLOKTRA")
 
 c.setFillColorRGB(1, 1, 1)
@@ -33,7 +33,7 @@ c.drawRightString(W - 16 * mm, y + 1.5, "Founding pilot  |  first 3 plants")
 y -= 12 * mm
 c.setFillColorRGB(0.06, 0.07, 0.10)
 c.setFont("BodyBold", 16)
-c.drawString(16 * mm, y, "Plug-and-play line inspection kit")
+c.drawString(16 * mm, y, "AI object counting, with proof for every count")
 y -= 7 * mm
 c.setFont("Body", 10)
 c.setFillColorRGB(0.22, 0.25, 0.30)
@@ -41,59 +41,50 @@ text = c.beginText(16 * mm, y)
 text.setFont("Body", 10)
 text.setLeading(14)
 for line in [
-    "A compact NVIDIA Jetson box and a camera we mount above your conveyor or packing table.",
-    "We set the angle, distance, and focus. Counting and defect checks run on the box.",
-    "Existing CCTV is the later option, for safety zones and gates, not for the first line.",
+    "A camera and a compact NVIDIA Jetson box count the cartons, bags, bottles, or parts on your",
+    "conveyor, packing table, or loading bay. Each count keeps a photo, a shift total, and a mismatch alert.",
 ]:
     text.textLine(line)
 c.drawText(text)
 
-y = text.getY() - 8 * mm
-c.setFillColorRGB(0.37, 0.20, 0.55)
-c.setFont("BodyBold", 11)
-c.drawString(16 * mm, y, "What we install")
-y -= 6 * mm
-c.setFillColorRGB(0.18, 0.20, 0.25)
-c.setFont("Body", 10)
-for line in [
-    "Compact edge AI box  —  NVIDIA Jetson, low power, processes the camera on site.",
-    "Dedicated vision camera  —  close-up view of the items, not a wide ceiling CCTV.",
-    "Custom mount and enclosure  —  built to sit over your line or inspection table.",
-    "Local screen  —  live counts or defect flags on a monitor. Shift summary after tuning.",
-]:
-    c.drawString(16 * mm, y, line)
-    y -= 5.4 * mm
+def section(title, lines):
+    global y
+    y -= 4 * mm
+    c.setFillColorRGB(0.37, 0.20, 0.55)
+    c.setFont("BodyBold", 11)
+    c.drawString(16 * mm, y, title)
+    y -= 6 * mm
+    c.setFillColorRGB(0.18, 0.20, 0.25)
+    c.setFont("Body", 10)
+    for line in lines:
+        c.drawString(16 * mm, y, line)
+        y -= 5.4 * mm
 
-y -= 3 * mm
-c.setFillColorRGB(0.37, 0.20, 0.55)
-c.setFont("BodyBold", 11)
-c.drawString(16 * mm, y, "Founding pilot")
-y -= 6 * mm
-c.setFillColorRGB(0.18, 0.20, 0.25)
-c.setFont("Body", 10)
-for line in [
+y = text.getY() - 2 * mm
+section("Object counting (main service)", [
+    "Count cartons, sacks and bags, bottles, cups, pallets, produce, and small parts.",
+    "Live total on a monitor, shift summary by CSV or WhatsApp, saved photo evidence.",
+    "Alert when the count does not match the order or challan quantity you give us.",
+    "Our own camera and Jetson box, mounted above the line. Counting runs on the box, offline.",
+])
+section("Data annotation", [
+    "Bounding boxes, polygons, masks, keypoints, and tracking, with a second-pass QA review.",
+    "Delivered as COCO, YOLO, VOC, or mask files. Free sample batch. NDA before any files.",
+])
+section("Robotic sorting (roadmap)", [
+    "Counting and classification come first. A robotic picker is planned as the next step.",
+    "Prototype stage, no delivery date promised. Early-partner list open for sorting lines.",
+])
+section("Founding pilot  |  first 3 plants", [
     "Test the kit on 1 conveyor or table for 7 days. No hardware charge for the trial.",
     "If the kit must travel outstation, a refundable security deposit is agreed before it ships.",
     "You pay only if the pilot hits the accuracy target set after we see your line.",
-    "Send a 30-second video of the belt. A founder handles setup and tuning.",
-]:
-    c.drawString(16 * mm, y, line)
-    y -= 5.4 * mm
-
-y -= 3 * mm
-c.setFillColorRGB(0.37, 0.20, 0.55)
-c.setFont("BodyBold", 11)
-c.drawString(16 * mm, y, "What this brochure does not claim")
-y -= 6 * mm
-c.setFillColorRGB(0.18, 0.20, 0.25)
-c.setFont("Body", 10)
-for line in [
-    "No client logos, and no published FPS, power, or install-time figure until measured on this kit.",
-    "The website 3D view is a setup preview. It is not a live factory camera.",
+    "Send a 30-second video of what you want counted. A founder handles setup and tuning.",
+])
+section("What this brochure does not claim", [
+    "No client logos, and no published accuracy, FPS, power, or install-time figure until measured.",
     "Accuracy depends on the product, lighting, and how items sit on the belt.",
-]:
-    c.drawString(16 * mm, y, line)
-    y -= 5.4 * mm
+])
 
 y -= 4 * mm
 c.setFillColorRGB(0.37, 0.20, 0.55)
@@ -105,7 +96,7 @@ c.setFont("Body", 10)
 for line in [
     "Manish Sharma, Founder & CTO  —  +91 98285 80290  —  computer vision and industrial deployment",
     "Dharmik Patel, Technical Advisor  —  MTech, Vision & Intelligent Systems (IIT Kharagpur)",
-    "NDA before any footage is shared. Detection on the line kit is designed to stay on the box.",
+    "NDA before any footage is shared. Counting on the line kit is designed to stay on the box.",
 ]:
     c.drawString(16 * mm, y, line)
     y -= 5.4 * mm
